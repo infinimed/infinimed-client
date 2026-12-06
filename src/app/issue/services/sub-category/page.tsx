@@ -13,6 +13,29 @@ import SearchBar from '../components/SearchBar';
 import { useAppSelector } from '@/lib/hooks';
 import CartIconTopbar from '@/components/CartIconTopbar';
 
+// Frequency-named services (e.g. "Once Daily", "Twice Daily", "Thrice Daily")
+// should always appear in ascending frequency. Others keep their API order.
+const FREQUENCY_ORDER: [RegExp, number][] = [
+  [/\bonce\b/i, 1],
+  [/\btwice\b/i, 2],
+  [/\b(thrice|three times)\b/i, 3],
+  [/\bfour times\b/i, 4],
+  [/\bfive times\b/i, 5],
+];
+
+const frequencyRank = (name: string) =>
+  FREQUENCY_ORDER.find(([re]) => re.test(name))?.[1] ?? Infinity;
+
+const sortByFrequency = <T extends { label: string }>(items: T[]) =>
+  items
+    .map((item, index) => ({ item, index }))
+    .sort(
+      (a, b) =>
+        frequencyRank(a.item.label) - frequencyRank(b.item.label) ||
+        a.index - b.index,
+    )
+    .map(({ item }) => item);
+
 const RadioButtonList: React.FC = () => {
   const searchParams = useSearchParams();
 
@@ -55,7 +78,7 @@ const RadioButtonList: React.FC = () => {
             category_name: service?.sub_category?.category_id?.name || '',
           }),
         );
-        setOptions(mappedOptions);
+        setOptions(sortByFrequency(mappedOptions));
         setLoading(false);
       } catch (error) {
         console.log(error);
@@ -92,22 +115,24 @@ const RadioButtonList: React.FC = () => {
           </p>
         )}
         {(searchResults.length > 0
-          ? searchResults.map(
-              (
-                item: ISubservice & {
-                  sub_category: {
-                    name: string;
-                    category_id?: { name: string };
-                  };
-                },
-              ) => ({
-                label: item.name,
-                value: item._id,
-                banner_image: item.banner_image,
-                price: item.price,
-                sub_category_name: item?.sub_category?.name,
-                category_name: item?.sub_category?.category_id?.name || '',
-              }),
+          ? sortByFrequency(
+              searchResults.map(
+                (
+                  item: ISubservice & {
+                    sub_category: {
+                      name: string;
+                      category_id?: { name: string };
+                    };
+                  },
+                ) => ({
+                  label: item.name,
+                  value: item._id,
+                  banner_image: item.banner_image,
+                  price: item.price,
+                  sub_category_name: item?.sub_category?.name,
+                  category_name: item?.sub_category?.category_id?.name || '',
+                }),
+              ),
             )
           : options
         ).map((option) => (
