@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { config } from '@/config';
 import {
   format,
   isBefore,
@@ -32,8 +33,25 @@ export default function SchedulePage() {
   const price = searchParams.get('price');
   const sub_category_name = searchParams.get('sub_category_name');
   const category_name = searchParams.get('category_name');
+  const service_id = searchParams.get('service_id');
 
   const dispatch = useAppDispatch();
+
+  const [serviceImage, setServiceImage] = useState<string | undefined>(
+    undefined,
+  );
+
+  useEffect(() => {
+    if (!service_id) return;
+    fetch(`${config.backendURL}/api/service/single/${service_id}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((service) => {
+        const image =
+          service?.banner_image || service?.sub_category?.banner_image;
+        if (image) setServiceImage(image);
+      })
+      .catch(() => {});
+  }, [service_id]);
 
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [selectedStartTime, setSelectedStartTime] = useState<
@@ -142,6 +160,7 @@ export default function SchedulePage() {
         service_name: service_name as string,
         sub_category_name: sub_category_name || undefined,
         category_name: category_name || undefined,
+        image: serviceImage,
       }),
     );
     router.push('/cart');

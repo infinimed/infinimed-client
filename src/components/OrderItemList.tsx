@@ -108,15 +108,18 @@ const OrderItemList: React.FC<OrderItemListProps> = () => {
                 key={item.cartKey ?? item.id}
               >
                 <Flex>
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={
+                      (item as IAppointment).image ||
                       'https://res.cloudinary.com/dsuiwxwkg/image/upload/v1740306044/appointment_qrpcom.png'
                     }
                     width={100}
                     height={100}
-                    alt="cart-item"
-                    style={{ objectFit: 'contain' }}
-                  ></Image>
+                    alt={(item as IAppointment).service_name || 'service'}
+                    className="w-[100px] h-[100px] rounded-md flex-shrink-0"
+                    style={{ objectFit: 'cover' }}
+                  />
                   <div className="ml-2">
                     <p className="font-poppins font-semibold">
                       {(item as IAppointment).category_name || 'Category'}
