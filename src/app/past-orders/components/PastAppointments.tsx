@@ -1,6 +1,5 @@
 'use client';
 import { Box, Flex } from '@radix-ui/themes';
-import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getPastAppointments } from '@/services/getPastAppointments';
@@ -79,15 +78,19 @@ const PastAppointmentsList: React.FC<PastOrdersListProps> = () => {
                 className="border-2 p-2 rounded-md mb-2 shadow-md"
               >
                 <Flex className="items-center">
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={
+                      item?.issue_id?.service_id?.banner_image ||
+                      item?.issue_id?.service_id?.sub_category?.banner_image ||
                       'https://res.cloudinary.com/dsuiwxwkg/image/upload/v1740306044/appointment_qrpcom.png'
                     }
-                    className="lg:w-[5vw] w-auto h-fit"
-                    width={50}
-                    height={50}
-                    alt="cart-item"
-                  ></Image>
+                    className="w-[64px] h-[64px] rounded-md flex-shrink-0"
+                    style={{ objectFit: 'cover' }}
+                    width={64}
+                    height={64}
+                    alt={item?.issue_id?.service_id?.name || 'service'}
+                  />
                   <div className="ml-2">
                     <p className="font-poppins font-bold">
                       {item?.issue_id?.service_id?.sub_category?.name}{' '}
