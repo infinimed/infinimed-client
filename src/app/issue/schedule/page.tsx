@@ -24,6 +24,14 @@ import { IoIosArrowBack } from 'react-icons/io';
 import { useAppDispatch } from '@/lib/hooks';
 import { addToCart } from '@/lib/features/cart/addToCart';
 import { X } from 'lucide-react';
+import {
+  chamberSlotEnd,
+  chamberSlotsForDate,
+  googleMapsLink,
+  IChamberFields,
+  isChamberService,
+  to12h,
+} from '@/lib/utils/chamberAvailability';
 
 export default function SchedulePage() {
   const searchParams = useSearchParams();
@@ -41,17 +49,32 @@ export default function SchedulePage() {
   const [serviceImage, setServiceImage] = useState<string | undefined>(
     undefined,
   );
+  // Chamber Visit services carry the doctor's hours; the picker must not show
+  // until we know whether this is one, or a 4-hour frame could slip through.
+  const [chamber, setChamber] = useState<IChamberFields | null>(null);
+  const [serviceStatus, setServiceStatus] = useState<
+    'loading' | 'ready' | 'error'
+  >(service_id ? 'loading' : 'ready');
 
   useEffect(() => {
-    if (!service_id) return;
+    if (!service_id) {
+      setServiceStatus('ready');
+      return;
+    }
+    setServiceStatus('loading');
     fetch(`${config.backendURL}/api/service/single/${service_id}`)
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      })
       .then((service) => {
         const image =
           service?.banner_image || service?.sub_category?.banner_image;
         if (image) setServiceImage(image);
+        setChamber(isChamberService(service) ? service : null);
+        setServiceStatus('ready');
       })
-      .catch(() => {});
+      .catch(() => setServiceStatus('error'));
   }, [service_id]);
 
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
@@ -69,6 +92,9 @@ export default function SchedulePage() {
   };
 
   const generateStartTimeOptions = () => {
+    if (chamber) {
+      return selectedDate ? chamberSlotsForDate(chamber, selectedDate) : [];
+    }
     const timeOptions: string[] = [];
     const now = new Date();
     let startTime = selectedDate
@@ -123,6 +149,7 @@ export default function SchedulePage() {
 
   const getEndTime = (startTime: string) => {
     if (!startTime) return undefined;
+    if (chamber) return chamberSlotEnd(chamber, startTime);
     const [startHour, startMinutes] = startTime.split(':').map(Number);
     const startDateTime = setHours(
       addMinutes(startOfDay(selectedDate!), startHour * 60 + startMinutes),
@@ -144,6 +171,16 @@ export default function SchedulePage() {
       return;
     }
 
+    // The page may have sat open past the chosen slot.
+    if (
+      chamber &&
+      !chamberSlotsForDate(chamber, selectedDate).includes(selectedStartTime)
+    ) {
+      alert('That visit time is no longer available. Please pick another.');
+      setSelectedStartTime(undefined);
+      return;
+    }
+
     const endTime = getEndTime(selectedStartTime);
 
     dispatch(
@@ -162,6 +199,7 @@ export default function SchedulePage() {
         sub_category_name: sub_category_name || undefined,
         category_name: category_name || undefined,
         image: serviceImage,
+        ...(chamber && { booking_type: 'chamber' as const }),
       }),
     );
     router.push('/cart');
@@ -196,90 +234,137 @@ export default function SchedulePage() {
             <h2 className="hidden lg:block text-[20px] leading-7 font-semibold lg:pr-10">
               Appointment
             </h2>
-            <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
-              <div className="flex flex-col gap-3 min-w-0 lg:flex-1">
-                <label className="t-sub text-gray-700">
-                  Select a Date for your appointment
-                </label>
-                <DayPicker
-                  mode="single"
-                  selected={selectedDate}
-                  onSelect={handleDateChange}
-                  disabled={{ before: getStartDate() }}
-                  className="schedule-calendar ui-flat p-4 bg-gray-50 w-full flex justify-center"
-                  defaultMonth={getDefaultMonth()}
-                />
+            {serviceStatus === 'loading' && (
+              <p className="ui-state">Loading availability…</p>
+            )}
+            {serviceStatus === 'error' && (
+              <p className="ui-state">
+                Couldn&apos;t load this service. Please refresh and try again.
+              </p>
+            )}
+            {serviceStatus === 'ready' && chamber?.location && (
+              <div className="flex items-start gap-2 ui-flat p-3 bg-gray-50 text-[13px] leading-[18px] text-gray-700">
+                <CiCircleInfo className="text-lg shrink-0" />
+                <span className="flex-1 min-w-0">
+                  Chamber visit
+                  {service_name ? ` with ${service_name}` : ''} at{' '}
+                  <a
+                    href={googleMapsLink(chamber.location)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    {chamber.location.name}, {chamber.location.address}
+                  </a>
+                  . Only the doctor&apos;s sitting days and hours can be booked.
+                </span>
               </div>
+            )}
+            {serviceStatus === 'ready' &&
+              chamber &&
+              (chamber.availability ?? []).length === 0 && (
+                <p className="ui-state">
+                  This doctor has no chamber hours listed yet.
+                </p>
+              )}
+            {serviceStatus === 'ready' && (
+              <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
+                <div className="flex flex-col gap-3 min-w-0 lg:flex-1">
+                  <label className="t-sub text-gray-700">
+                    Select a Date for your appointment
+                  </label>
+                  <DayPicker
+                    mode="single"
+                    selected={selectedDate}
+                    onSelect={handleDateChange}
+                    disabled={
+                      chamber
+                        ? (date: Date) =>
+                            chamberSlotsForDate(chamber, date).length === 0
+                        : { before: getStartDate() }
+                    }
+                    className="schedule-calendar ui-flat p-4 bg-gray-50 w-full flex justify-center"
+                    defaultMonth={chamber ? new Date() : getDefaultMonth()}
+                  />
+                </div>
 
-              <div className="flex flex-col gap-6 min-w-0 lg:flex-1">
-                {selectedDate && (
-                  <div className="flex flex-col gap-3">
-                    <label className="t-sub text-gray-700">
-                      Select a 4-hour Time Frame
-                    </label>
-                    <Select.Root
-                      value={selectedStartTime}
-                      onValueChange={handleStartTimeChange}
-                    >
-                      <Select.Trigger
-                        className="ui-input flex justify-between items-center t-num"
-                        aria-label="Start Time"
+                <div className="flex flex-col gap-6 min-w-0 lg:flex-1">
+                  {selectedDate && (
+                    <div className="flex flex-col gap-3">
+                      <label className="t-sub text-gray-700">
+                        {chamber
+                          ? 'Select a visit time'
+                          : 'Select a 4-hour Time Frame'}
+                      </label>
+                      <Select.Root
+                        value={selectedStartTime}
+                        onValueChange={handleStartTimeChange}
                       >
-                        <Select.Value placeholder="Select a start time" />
-                        <Select.Icon>
-                          <FiChevronDown />
-                        </Select.Icon>
-                      </Select.Trigger>
-                      <Select.Content className="bg-white shadow-lg rounded-lg">
-                        <Select.ScrollUpButton className="flex items-center justify-center p-2">
-                          <FiChevronUp />
-                        </Select.ScrollUpButton>
-                        <Select.Viewport className="p-2">
-                          <Select.Group>
-                            {generateStartTimeOptions().map((time, index) => (
-                              <Select.Item
-                                key={index}
-                                value={time}
-                                className="cursor-pointer select-none p-2 rounded-md hover:bg-blue-100"
-                              >
-                                <Select.ItemText>{time}</Select.ItemText>
-                              </Select.Item>
-                            ))}
-                          </Select.Group>
-                        </Select.Viewport>
-                        <Select.ScrollDownButton className="flex items-center justify-center p-2">
-                          <FiChevronDown />
-                        </Select.ScrollDownButton>
-                      </Select.Content>
-                    </Select.Root>
-                    {selectedStartTime && (
-                      <div className="flex items-baseline justify-between gap-3">
-                        <p className="t-body t-muted">End Time:</p>
-                        <p className="t-sub t-num text-gray-800">
-                          {getEndTime(selectedStartTime)}
-                        </p>
-                      </div>
-                    )}
-                    {selectedStartTime && (
-                      <div className="flex items-start gap-2 text-[13px] leading-[18px] text-gray-500">
-                        <CiCircleInfo className="text-lg shrink-0" />
-                        <span className="flex-1">
-                          We will send you an appropriate professional within
-                          this time-frame
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                )}
+                        <Select.Trigger
+                          className="ui-input flex justify-between items-center t-num"
+                          aria-label="Start Time"
+                        >
+                          <Select.Value placeholder="Select a start time" />
+                          <Select.Icon>
+                            <FiChevronDown />
+                          </Select.Icon>
+                        </Select.Trigger>
+                        <Select.Content className="bg-white shadow-lg rounded-lg">
+                          <Select.ScrollUpButton className="flex items-center justify-center p-2">
+                            <FiChevronUp />
+                          </Select.ScrollUpButton>
+                          <Select.Viewport className="p-2">
+                            <Select.Group>
+                              {generateStartTimeOptions().map((time, index) => (
+                                <Select.Item
+                                  key={index}
+                                  value={time}
+                                  className="cursor-pointer select-none p-2 rounded-md hover:bg-blue-100"
+                                >
+                                  <Select.ItemText>
+                                    {chamber ? to12h(time) : time}
+                                  </Select.ItemText>
+                                </Select.Item>
+                              ))}
+                            </Select.Group>
+                          </Select.Viewport>
+                          <Select.ScrollDownButton className="flex items-center justify-center p-2">
+                            <FiChevronDown />
+                          </Select.ScrollDownButton>
+                        </Select.Content>
+                      </Select.Root>
+                      {selectedStartTime && (
+                        <div className="flex items-baseline justify-between gap-3">
+                          <p className="t-body t-muted">End Time:</p>
+                          <p className="t-sub t-num text-gray-800">
+                            {chamber
+                              ? to12h(getEndTime(selectedStartTime) as string)
+                              : getEndTime(selectedStartTime)}
+                          </p>
+                        </div>
+                      )}
+                      {selectedStartTime && (
+                        <div className="flex items-start gap-2 text-[13px] leading-[18px] text-gray-500">
+                          <CiCircleInfo className="text-lg shrink-0" />
+                          <span className="flex-1">
+                            {chamber
+                              ? 'Please arrive at the chamber a few minutes before your visit time'
+                              : 'We will send you an appropriate professional within this time-frame'}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
-                <Button
-                  type="submit"
-                  className="w-full bg-blue-600 hover:bg-blue-700"
-                >
-                  Schedule
-                </Button>
+                  <Button
+                    type="submit"
+                    className="w-full bg-blue-600 hover:bg-blue-700"
+                  >
+                    Schedule
+                  </Button>
+                </div>
               </div>
-            </div>
+            )}
           </form>
         </div>
       </div>

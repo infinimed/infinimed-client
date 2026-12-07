@@ -45,7 +45,15 @@ export default function Layout({ children }: { children: ReactNode }) {
     });
     try {
       const response = await createOrder(processedOrderItems);
-      const order = await response.json();
+      const order = await response.json().catch(() => ({}));
+      // e.g. a chamber visit outside the doctor's hours: nothing was placed.
+      if (!response.ok) {
+        setLoading(false);
+        setError(
+          order?.message || 'Could not place your order. Please try again',
+        );
+        return;
+      }
       router.push(`/order-success?order_id = ${order._id}`);
     } catch (error) {
       setLoading(false);

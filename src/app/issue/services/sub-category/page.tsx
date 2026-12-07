@@ -12,6 +12,41 @@ import SearchBar from '../components/SearchBar';
 import ServiceCardSkeleton from '../components/ServiceCardSkeleton';
 import { useAppSelector } from '@/lib/hooks';
 import CartIconTopbar from '@/components/CartIconTopbar';
+import { FiClock, FiMapPin } from 'react-icons/fi';
+import {
+  IChamberFields,
+  isChamberService,
+  summarizeAvailability,
+} from '@/lib/utils/chamberAvailability';
+
+type ServiceFromApi = ISubservice &
+  IChamberFields & {
+    sub_category: { name: string; category_id?: { name: string } };
+  };
+
+type ServiceOption = {
+  value: string;
+  label: string;
+  banner_image: string;
+  price: number;
+  sub_category_name: string;
+  category_name: string;
+  hours?: string[];
+  location?: IChamberFields['location'];
+};
+
+const toOption = (service: ServiceFromApi): ServiceOption => ({
+  label: service.name,
+  value: service._id,
+  banner_image: service.banner_image,
+  price: service.price,
+  sub_category_name: service?.sub_category?.name,
+  category_name: service?.sub_category?.category_id?.name || '',
+  ...(isChamberService(service) && {
+    hours: summarizeAvailability(service.availability ?? []),
+    location: service.location,
+  }),
+});
 
 // Frequency-named services (e.g. "Once Daily", "Twice Daily", "Thrice Daily")
 // should always appear in ascending frequency. Others keep their API order.
@@ -42,16 +77,7 @@ const RadioButtonList: React.FC = () => {
   const sub_category_id = searchParams.get('sub_category_id');
   const searchResults = useAppSelector((state) => state.searchResults);
 
-  const [options, setOptions] = useState<
-    {
-      value: string;
-      label: string;
-      banner_image: string;
-      price: number;
-      sub_category_name: string;
-      category_name: string;
-    }[]
-  >([]);
+  const [options, setOptions] = useState<ServiceOption[]>([]);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -64,20 +90,7 @@ const RadioButtonList: React.FC = () => {
         );
         const data = await response.json();
         console.log(data);
-        const mappedOptions = data.services.map(
-          (
-            service: ISubservice & {
-              sub_category: { name: string; category_id?: { name: string } };
-            },
-          ) => ({
-            label: service.name,
-            value: service._id,
-            banner_image: service.banner_image,
-            price: service.price,
-            sub_category_name: service?.sub_category?.name,
-            category_name: service?.sub_category?.category_id?.name || '',
-          }),
-        );
+        const mappedOptions = data.services.map(toOption);
         setOptions(sortByFrequency(mappedOptions));
         setLoading(false);
       } catch (error) {
@@ -114,26 +127,7 @@ const RadioButtonList: React.FC = () => {
           {loading && <ServiceCardSkeleton showPrice={true} />}
           {!loading &&
             (searchResults.length > 0
-              ? sortByFrequency(
-                  searchResults.map(
-                    (
-                      item: ISubservice & {
-                        sub_category: {
-                          name: string;
-                          category_id?: { name: string };
-                        };
-                      },
-                    ) => ({
-                      label: item.name,
-                      value: item._id,
-                      banner_image: item.banner_image,
-                      price: item.price,
-                      sub_category_name: item?.sub_category?.name,
-                      category_name:
-                        item?.sub_category?.category_id?.name || '',
-                    }),
-                  ),
-                )
+              ? sortByFrequency(searchResults.map(toOption))
               : options
             ).map((option) => (
               <Link
@@ -157,6 +151,34 @@ const RadioButtonList: React.FC = () => {
                   <p className="text-cyan-600 t-sub t-num whitespace-nowrap">
                     {option.price} Tk
                   </p>
+                  {option.hours && (
+                    <div className="flex flex-col gap-0.5 text-[12px] leading-4 text-gray-600">
+                      {option.hours.length === 0 ? (
+                        <p className="text-gray-400">No chamber hours yet</p>
+                      ) : (
+                        option.hours.map((line) => (
+                          <p
+                            key={line}
+                            className="flex items-start gap-1 t-num min-w-0"
+                          >
+                            <FiClock className="mt-0.5 shrink-0" />
+                            <span className="min-w-0">{line}</span>
+                          </p>
+                        ))
+                      )}
+                      {option.location && (
+                        <p
+                          className="flex items-start gap-1 min-w-0"
+                          title={`${option.location.name}, ${option.location.address}`}
+                        >
+                          <FiMapPin className="mt-0.5 shrink-0" />
+                          <span className="min-w-0 line-clamp-2">
+                            {option.location.name}, {option.location.address}
+                          </span>
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
               </Link>
             ))}

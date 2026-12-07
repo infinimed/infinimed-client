@@ -10,6 +10,8 @@ export type IAppointment = {
   service_name?: string;
   category_name?: string; // populated for cart display
   sub_category_name?: string; // populated for cart display
+  // Chamber Visit: one fixed slot in Dhaka time, never repeated over days.
+  booking_type?: 'chamber';
   address?: {
     detail: string;
     lat: number;

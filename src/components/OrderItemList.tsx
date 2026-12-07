@@ -13,6 +13,7 @@ import {
   MedicineCartItem,
 } from '@/lib/features/cart/addToCart';
 import { TEST_FALLBACK_IMAGE } from '@/interfaces/ITest';
+import { to12h } from '@/lib/utils/chamberAvailability';
 
 type OrderItemListProps = {
   children?: string;
@@ -151,8 +152,17 @@ export const OrderItems: React.FC = () => {
                     {(item as IAppointment).time_frame.date}
                   </p>
                   <p className="t-body text-gray-700 t-num">
-                    between {(item as IAppointment).time_frame.start_time}-
-                    {(item as IAppointment).time_frame.end_time}
+                    {(item as IAppointment).booking_type === 'chamber' ? (
+                      <>
+                        Chamber visit at{' '}
+                        {to12h((item as IAppointment).time_frame.start_time)}
+                      </>
+                    ) : (
+                      <>
+                        between {(item as IAppointment).time_frame.start_time}-
+                        {(item as IAppointment).time_frame.end_time}
+                      </>
+                    )}
                   </p>
                   <p className="t-cap font-normal t-muted t-num">
                     Unit price: {Number(item.price).toFixed(2)}Tk
@@ -160,32 +170,51 @@ export const OrderItems: React.FC = () => {
                 </div>
               </div>
               <div className="flex justify-end shrink-0">
-                <Counter
-                  quantity={item.quantity}
-                  valuePrefix="days"
-                  increment={() =>
-                    dispatch(
-                      addToCart({
-                        ...(item as AppointmentCartItem),
-                        id: item.id,
-                        cartKey: item.cartKey,
-                        quantity: 1,
-                        type: 'appointment',
-                      } as AppointmentCartItem),
-                    )
-                  }
-                  decrement={() =>
-                    dispatch(
-                      addToCart({
-                        ...(item as AppointmentCartItem),
-                        id: item.id,
-                        cartKey: item.cartKey,
-                        quantity: -1,
-                        type: 'appointment',
-                      } as AppointmentCartItem),
-                    )
-                  }
-                />
+                {(item as IAppointment).booking_type === 'chamber' ? (
+                  <button
+                    type="button"
+                    className="t-sub text-red-600 px-2"
+                    onClick={() =>
+                      dispatch(
+                        addToCart({
+                          ...(item as AppointmentCartItem),
+                          cartKey: item.cartKey,
+                          quantity: -item.quantity,
+                          type: 'appointment',
+                        } as AppointmentCartItem),
+                      )
+                    }
+                  >
+                    Remove
+                  </button>
+                ) : (
+                  <Counter
+                    quantity={item.quantity}
+                    valuePrefix="days"
+                    increment={() =>
+                      dispatch(
+                        addToCart({
+                          ...(item as AppointmentCartItem),
+                          id: item.id,
+                          cartKey: item.cartKey,
+                          quantity: 1,
+                          type: 'appointment',
+                        } as AppointmentCartItem),
+                      )
+                    }
+                    decrement={() =>
+                      dispatch(
+                        addToCart({
+                          ...(item as AppointmentCartItem),
+                          id: item.id,
+                          cartKey: item.cartKey,
+                          quantity: -1,
+                          type: 'appointment',
+                        } as AppointmentCartItem),
+                      )
+                    }
+                  />
+                )}
               </div>
             </div>
           );

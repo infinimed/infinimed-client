@@ -1,6 +1,7 @@
 import { IAddress } from '@/interfaces/IAddress';
 import { IAppointment } from '@/interfaces/IAppointment';
 import { IMedicine } from '@/interfaces/IMedicine';
+import { dhakaISO } from './chamberAvailability';
 
 type IUnprocessedOrderItems = {
   items: {
@@ -42,7 +43,28 @@ export const changeOrderFormat = (
     // 2022-12-16T02:33:24Z
     // date.toISOString().split('T')[0]
 
-    if (orderItem.type === 'appointment') {
+    if (
+      orderItem.type === 'appointment' &&
+      (orderItem as IAppointment).booking_type === 'chamber'
+    ) {
+      // Doctor's hours are Dhaka time, whatever the customer's browser
+      // timezone; one visit only, so quantity/frequency rules don't apply.
+      const appointment = orderItem as IAppointment;
+      result.appointment.push({
+        time_frame: {
+          start_time: dhakaISO(
+            appointment.time_frame.date,
+            appointment.time_frame.start_time,
+          ),
+          end_time: dhakaISO(
+            appointment.time_frame.date,
+            appointment.time_frame.end_time,
+          ),
+        },
+        issue_id: appointment.id,
+        address: address,
+      });
+    } else if (orderItem.type === 'appointment') {
       const appointment = orderItem as IAppointment;
       const serviceName = appointment.service_name || '';
       const lowerServiceName = serviceName.toLowerCase();
