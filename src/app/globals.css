@@ -232,9 +232,6 @@ body .radix-themes {
   .ui-main {
     @apply w-full lg:pl-[296px] lg:pr-8 lg:pt-[88px] lg:pb-12;
   }
-  .ui-main > *:not(.ui-modal-backdrop) {
-    @apply lg:max-w-[1040px];
-  }
   /* desktop modal used by sign-in and booking forms */
   .ui-modal-backdrop {
     @apply lg:fixed lg:inset-0 lg:z-40 lg:bg-gray-900/55 lg:flex lg:items-start lg:justify-center lg:overflow-y-auto lg:px-6 lg:py-24;

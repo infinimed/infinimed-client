@@ -76,6 +76,7 @@ const Recommendation: React.FC<RecommendationProps> = () => {
                 width={400}
                 height={400}
                 className="w-full h-auto rounded-2xl object-cover"
+                sizes="(min-width: 1024px) calc(100vw - 328px), 100vw"
                 alt="service"
                 src={service.image}
               />

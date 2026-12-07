@@ -46,7 +46,7 @@ const ServiceList: React.FC<IServiceListProps> = () => {
       <Label className="t-title empty:hidden">
         {services.length > 0 && 'Services'}
       </Label>
-      <div className="w-full grid grid-cols-3 gap-x-3 gap-y-4 lg:flex lg:flex-wrap lg:gap-6">
+      <div className="w-full grid grid-cols-3 gap-x-3 gap-y-4 lg:flex lg:flex-wrap lg:justify-between lg:gap-6">
         {loading &&
           new Array(6)
             .fill(0)

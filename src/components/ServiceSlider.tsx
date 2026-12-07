@@ -92,7 +92,7 @@ const ServiceSlider: React.FC<ServiceSliderProps> = ({ services }) => {
           key={service._id}
           href={`/issue/service/${service._id}`}
           draggable={false}
-          className="ui-flat relative flex flex-col overflow-hidden w-[208px] lg:w-[220px] shrink-0 hover:shadow-lg transition-shadow"
+          className="ui-flat relative flex flex-col overflow-hidden w-[208px] lg:w-auto lg:flex-1 lg:min-w-[220px] lg:max-w-[420px] shrink-0 hover:shadow-lg transition-shadow"
         >
           <div className="relative aspect-video w-full overflow-hidden">
             <Image
