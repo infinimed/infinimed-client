@@ -51,24 +51,25 @@ const MedicineCategories: React.FC<MedicineCategoriesProps> = () => {
   ];
 
   return (
-    <div className="w-[90vw] lg:w-full flex flex-wrap gap-3 mt-4 ">
+    <div className="w-full flex flex-wrap items-center gap-2">
       {data.slice(0, showMore ? data.length : 3).map((category) => (
         <div
           key={category.id}
-          className="rounded-full bg-[#283b77] py-0.5 px-2.5 border border-transparent text-base text-white font-poppins transition-all shadow-lg "
+          className="ui-chip bg-[#283b77] text-white"
         >
           {category.label}
         </div>
       ))}
-      <p
-        className="font-poppins font-bold"
+      <button
+        type="button"
+        className="ui-link px-2"
         onClick={() => {
           setShowMore((prev) => !prev);
         }}
       >
         {' '}
         Show {showMore ? 'less' : 'more'}
-      </p>
+      </button>
     </div>
   );
 };

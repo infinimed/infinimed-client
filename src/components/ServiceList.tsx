@@ -1,7 +1,6 @@
 'use client';
 import React, { ReactNode, useEffect, useState } from 'react';
 import Image from 'next/image';
-import { Flex, Box, Text } from '@radix-ui/themes';
 import { Label } from '@radix-ui/react-label';
 import Link from 'next/link';
 import { config } from '@/config';
@@ -43,26 +42,23 @@ const ServiceList: React.FC<IServiceListProps> = () => {
   }, []);
 
   return (
-    <Box className="w-full sm:w-1/3 lg:w-[70vw] mt-3">
-      <Label className="font-poppins text-xl font-bold">
+    <div className="w-full flex flex-col gap-3 lg:gap-4">
+      <Label className="t-title empty:hidden">
         {services.length > 0 && 'Services'}
       </Label>
-      <Flex
-        justify={'between'}
-        className="w-full flex-wrap no-scrollbar justify-between mt-3 gap-y-3"
-      >
+      <div className="w-full grid grid-cols-3 gap-x-3 gap-y-4 lg:flex lg:flex-wrap lg:gap-6">
         {loading &&
           new Array(6)
             .fill(0)
             .map((item) => (
               <Skeleton
                 key={item}
-                className="w-[30vw] lg:w-[11vw] h-[30vw] lg:h-[11vw]"
+                className="w-full aspect-square rounded-2xl lg:w-[120px] lg:h-[120px]"
               />
             ))}
         {error && (
           <>
-            <p>Server Error please try again</p>
+            <p className="ui-state col-span-3">Server Error please try again</p>
           </>
         )}
         {services?.map((service: IService) => (
@@ -70,33 +66,22 @@ const ServiceList: React.FC<IServiceListProps> = () => {
             key={service._id}
             href={categoryHref(service)}
             onClick={() => startNavigation()}
+            className="flex flex-col items-center gap-2 min-w-0 lg:w-[120px]"
           >
-            <Box className="w-fit sm:w-[33vw] lg:w-[11vw] " key={service._id}>
-              <Flex className="w-[28vw] lg:w-full h-fit flex-col items-center">
-                <Image
-                  width={150}
-                  height={150}
-                  className="w-full h-auto rounded-2xl bg-white shadow-lg"
-                  alt="service"
-                  src={service.icon}
-                />
-                <Flex
-                  justify={'center'}
-                  className="w-full justify-center mt-2 font-bold"
-                >
-                  <Text
-                    as="p"
-                    className="text-black text-base font-poppins text-center"
-                  >
-                    {service.name}
-                  </Text>
-                </Flex>
-              </Flex>
-            </Box>
+            <Image
+              width={150}
+              height={150}
+              className="ui-card rounded-2xl w-full h-auto aspect-square object-cover lg:w-[120px] lg:h-[120px]"
+              alt="service"
+              src={service.icon}
+            />
+            <p className="w-full text-black text-[13px] leading-[18px] font-medium text-center">
+              {service.name}
+            </p>
           </Link>
         ))}
-      </Flex>
-    </Box>
+      </div>
+    </div>
   );
 };
 

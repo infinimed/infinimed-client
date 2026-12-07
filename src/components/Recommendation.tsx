@@ -37,7 +37,7 @@ const data: IRecommendation[] = [
       'https://res.cloudinary.com/dgayarw1f/image/upload/v1778841092/WhatsApp_Image_2026-05-15_at_16.13.39_jmarf0.jpg',
     title: '',
     link: '/issue',
-  }
+  },
 ];
 
 const settings = {
@@ -57,21 +57,17 @@ const Recommendation: React.FC<RecommendationProps> = () => {
   // );
 
   return (
-    <Box>
+    <Box className="w-full min-w-0">
       {/* <Label className="font-poppins no-scrollbar font-bold text-xl z-30 mb-[5vh] mt-3">
         Recommended For you
       </Label> */}
       {/* <Flex className="w-[95vw] overflow-scroll no-scrollbar mt-3"> */}
-      <Slider {...settings} className="lg:w-[70vw] mt-3">
+      <Slider {...settings} className="w-full rounded-2xl overflow-hidden">
         {data.map((service: IRecommendation) => (
-          <Box className="w-[95vw] lg:w-[70vw] mr-3" key={service.id}>
-            <Flex className="w-[95vw] lg:w-[70vw] h-fit justify-start items-end relative">
-              <Flex className="flex absolute w-[95vw] lg:w-[70vw] pl-4 pb-6 text-start justify-start items-center">
-                <Text
-                  as="p"
-                  weight="bold"
-                  className="text-white text-4xl font-poppins"
-                >
+          <Box className="w-full" key={service.id}>
+            <Flex className="w-full h-fit justify-start items-end relative">
+              <Flex className="flex absolute inset-x-0 bottom-0 px-4 pb-6 text-start justify-start items-center">
+                <Text as="p" className="text-white t-display">
                   {service.title}
                 </Text>
               </Flex>
@@ -79,7 +75,7 @@ const Recommendation: React.FC<RecommendationProps> = () => {
               <Image
                 width={400}
                 height={400}
-                className="w-[93vw] lg:w-[70vw] lg:h-full rounded-lg object-cover"
+                className="w-full h-auto rounded-2xl object-cover"
                 alt="service"
                 src={service.image}
               />

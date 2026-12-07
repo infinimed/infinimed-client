@@ -30,14 +30,17 @@ export default function Page() {
 
   return (
     <>
-      <Topbar
-        title="Upload Profile Picture"
-        leftIcon={<IoIosArrowBack fontSize={'24px'} />}
-      />
-      <div className="min-h-[90vh] lg:min-h-[70vh] w-full flex items-center justify-center bg-gray-100">
+      {/* data-page-topbar hides the profile layout's own bar via CSS, so only this one shows */}
+      <div data-page-topbar className="w-full">
+        <Topbar
+          title="Upload Profile Picture"
+          leftIcon={<IoIosArrowBack fontSize={'24px'} />}
+        />
+      </div>
+      <div className="ui-page pb-24 lg:pb-0 lg:max-w-[560px]">
         {successfullyUploaded ? (
           <>
-            <label className="block text-lg font-medium text-gray-700 mb-2">
+            <label className="ui-state text-gray-700">
               Your profile picture has been uploaded. Redirecting you to the
               Profile Page.
             </label>

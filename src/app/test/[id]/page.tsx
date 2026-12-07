@@ -1,5 +1,4 @@
 import React from 'react';
-import { Box, Flex } from '@radix-ui/themes';
 import { notFound } from 'next/navigation';
 
 import { config } from '@/config';
@@ -18,57 +17,53 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
     test.discounted_price !== undefined && test.discounted_price < test.price;
 
   return (
-    <>
-      <div className="w-full h-fit overflow-y-scroll no-scrollbar">
-        <div className="relative flex flex-col lg:flex-row w-full lg:w-[70vw] items-center lg:justify-evenly">
+    <div className="ui-page">
+      <div className="flex flex-col gap-6 lg:flex-row lg:gap-8 lg:items-start">
+        <div className="w-full min-w-0 flex flex-col rounded-2xl overflow-hidden bg-slate-300 lg:flex-1 lg:max-w-[460px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={test.image || TEST_FALLBACK_IMAGE}
             alt={test.name}
-            className="w-screen lg:w-[25vw] aspect-video lg:aspect-square object-cover lg:mt-10"
+            className="w-full h-[220px] lg:h-[280px] object-cover"
           />
-          <Flex
-            justify={'between'}
-            align={'center'}
-            className="absolute lg:relative bottom-[-7.5vh] bg-slate-300 w-[90vw] lg:w-[30vw] min-h-[15vh] rounded-3xl p-6 shadow-lg z-10 lg:z-0 gap-4"
-          >
-            <Flex direction={'column'}>
-              <p className="font-poppins font-bold break-words">{test.name}</p>
-              <p className="font-poppins">{test.test_category?.name}</p>
-            </Flex>
-            <Flex direction={'column'} align={'center'} className="flex-shrink-0">
+          <div className="p-4 flex flex-col gap-1">
+            <p className="t-title break-words">{test.name}</p>
+            <p className="text-[11px] leading-4 font-semibold tracking-[0.06em] uppercase">
+              {test.test_category?.name}
+            </p>
+            <div className="pt-1 flex flex-col">
               {discounted && (
-                <p className="line-through text-xl font-poppins font-bold">
+                <p className="line-through text-[15px] leading-[22px] font-semibold t-num">
                   Tk. {test.price}
                 </p>
               )}
-              <p className="text-2xl font-poppins font-bold">
+              <p className="text-[24px] leading-8 font-semibold t-num">
                 Tk. {testPrice(test)}
               </p>
-            </Flex>
-          </Flex>
+            </div>
+          </div>
         </div>
-        <Box className="pt-[10vh] pl-[5vw] pr-[5vw] bg-white w-full">
-          <p className="text-black font-bold font-poppins text-xl mt-6">
-            How it works
-          </p>
-          <p className="text-black font-poppins mt-3">
-            Add the test to your cart and place the order. Our team will call
-            you to arrange a convenient time to collect the sample from your
-            address.
-          </p>
+        <div className="min-w-0 flex flex-col gap-6 lg:flex-1">
+          <div className="flex flex-col gap-2">
+            <p className="text-black t-title">How it works</p>
+            <p className="t-body text-gray-700 lg:max-w-[52ch]">
+              Add the test to your cart and place the order. Our team will call
+              you to arrange a convenient time to collect the sample from your
+              address.
+            </p>
+          </div>
           {test.description && (
-            <>
-              <p className="text-black font-bold font-poppins text-xl mt-6">
-                Description
+            <div className="flex flex-col gap-2">
+              <p className="text-black t-title">Description</p>
+              <p className="t-body text-gray-700 lg:max-w-[52ch]">
+                {test.description}
               </p>
-              <p className="text-black font-poppins mt-3">{test.description}</p>
-            </>
+            </div>
           )}
-        </Box>
+          <AddTestButton test={test}></AddTestButton>
+        </div>
       </div>
-      <AddTestButton test={test}></AddTestButton>
-    </>
+    </div>
   );
 };
 export default Page;

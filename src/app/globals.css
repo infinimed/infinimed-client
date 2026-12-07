@@ -2,18 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
+/* One family, real weights. The files already ship in app/fonts. */
+@font-face {
+  font-family: 'Poppins';
+  src: url('./fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('./fonts/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('./fonts/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('./fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
 }
 
-@font-face {
-  font-family: 'Poppins-Regular';
-  src: url('./fonts/Poppins-Regular.ttf');
-}
-
-@font-face {
-  font-family: 'Poppins-Bold';
-  src: url('./fonts/Poppins-Bold.ttf');
+body,
+body .radix-themes {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --default-font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
 }
 
 @layer utilities {
@@ -114,4 +133,118 @@ body {
 .loading-bar-animate {
   animation: loading-bar-slide 1.2s ease-in-out infinite;
   will-change: transform;
+}
+
+/* ---------------------------------------------------------------------------
+   Design system: type scale, surfaces and controls shared by every screen.
+   Spacing follows a 4px grid: 16 gutter, 12 between cards, 24 between sections.
+--------------------------------------------------------------------------- */
+@layer components {
+  .t-display {
+    @apply text-[24px] leading-8 font-semibold tracking-[-0.01em];
+  }
+  .t-title {
+    @apply text-[18px] leading-[26px] font-semibold;
+  }
+  .t-sub {
+    @apply text-[15px] leading-[22px] font-semibold;
+  }
+  .t-body {
+    @apply text-sm leading-[21px] font-normal;
+  }
+  .t-cap {
+    @apply text-xs leading-4 font-medium;
+  }
+  .t-muted {
+    @apply text-gray-500;
+  }
+  .t-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-card {
+    @apply bg-white border border-gray-200 rounded-[14px];
+    box-shadow:
+      0 1px 2px rgba(17, 24, 39, 0.04),
+      0 6px 16px rgba(17, 24, 39, 0.06);
+  }
+  .ui-flat {
+    @apply bg-white border border-gray-200 rounded-[14px];
+  }
+  .ui-thumb {
+    @apply w-14 h-14 rounded-xl object-cover shrink-0;
+  }
+
+  .ui-btn {
+    @apply h-[52px] w-full px-5 rounded-xl inline-flex items-center justify-center gap-2 text-base leading-6 font-semibold text-white text-center cursor-pointer transition-colors select-none;
+  }
+  .ui-btn:disabled,
+  .ui-btn[aria-disabled='true'] {
+    @apply opacity-60 cursor-not-allowed;
+  }
+  .ui-btn-outline {
+    @apply bg-white border-[1.5px];
+  }
+  .ui-btn-sm {
+    @apply h-11 w-auto px-4 text-sm leading-5;
+  }
+  .ui-input {
+    @apply h-[52px] w-full px-4 rounded-xl border border-gray-300 bg-white text-base leading-6 text-gray-900 placeholder:text-gray-500 focus:outline-none focus:border-indigo-900 focus:ring-2 focus:ring-indigo-900/20;
+  }
+  .ui-label {
+    @apply text-[13px] leading-[18px] font-medium text-gray-700;
+  }
+  .ui-pill {
+    @apply inline-flex items-center h-[26px] px-3 rounded-full bg-[#283b77] text-white text-xs leading-4 font-semibold whitespace-nowrap shrink-0;
+  }
+  .ui-chip {
+    @apply inline-flex items-center h-9 px-3.5 rounded-full bg-[#283b77] text-white text-[13px] leading-[18px] font-medium whitespace-nowrap;
+  }
+  .ui-icon-btn {
+    @apply w-11 h-11 rounded-full bg-white border border-gray-100 flex items-center justify-center shrink-0;
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.1);
+  }
+  .ui-link {
+    @apply inline-flex items-center min-h-[44px] text-sm font-semibold cursor-pointer;
+  }
+  .ui-search {
+    @apply h-12 rounded-full border border-gray-200 bg-white;
+    box-shadow: 0 2px 10px rgba(17, 24, 39, 0.08);
+  }
+
+  /* page scaffolding */
+  .ui-page {
+    @apply w-full px-4 py-6 flex flex-col gap-6 lg:px-0 lg:py-0;
+  }
+  .ui-section {
+    @apply flex flex-col gap-3;
+  }
+  .ui-state {
+    @apply w-full py-12 px-6 flex flex-col items-center gap-2 text-center text-[15px] leading-[22px] font-medium text-gray-500;
+  }
+  .ui-form {
+    @apply w-full max-w-[440px] flex flex-col gap-6;
+  }
+  /* desktop shell: fixed sidebar + capped content column */
+  .ui-side {
+    @apply hidden lg:block fixed top-16 bottom-0 left-0 w-[264px] border-r border-gray-200 bg-white overflow-y-auto;
+  }
+  .ui-main {
+    @apply w-full lg:pl-[296px] lg:pr-8 lg:pt-[88px] lg:pb-12;
+  }
+  .ui-main > *:not(.ui-modal-backdrop) {
+    @apply lg:max-w-[1040px];
+  }
+  /* desktop modal used by sign-in and booking forms */
+  .ui-modal-backdrop {
+    @apply lg:fixed lg:inset-0 lg:z-40 lg:bg-gray-900/55 lg:flex lg:items-start lg:justify-center lg:overflow-y-auto lg:px-6 lg:py-24;
+  }
+  .ui-modal {
+    @apply w-full lg:bg-white lg:rounded-2xl lg:px-8 lg:pt-6 lg:pb-8 lg:relative;
+  }
+  @media (min-width: 1024px) {
+    .ui-modal {
+      box-shadow: 0 24px 64px rgba(17, 24, 39, 0.28);
+    }
+  }
 }

@@ -7,7 +7,12 @@ import { Select } from '@radix-ui/themes';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import React, { MouseEventHandler, useEffect, useState, useCallback } from 'react';
+import React, {
+  MouseEventHandler,
+  useEffect,
+  useState,
+  useCallback,
+} from 'react';
 import { config } from '@/config';
 
 type SelectAreaProps = {
@@ -124,21 +129,21 @@ const SelectArea: React.FC<SelectAreaProps> = () => {
   }
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center gap-2 min-w-0">
         <Image
           src="https://res.cloudinary.com/dgayarw1f/image/upload/v1793734789/location-icon_kzpg9y.svg"
           alt="marker"
           width={70}
           height={70}
-          className="h-12 w-auto mr-1 shadow-lg rounded-full"
+          className="w-11 h-11 shrink-0 shadow-md rounded-full"
         ></Image>
         <Select.Root
           onValueChange={onAreaChange}
           defaultValue="current-location"
           onOpenChange={onOpenChange}
         >
-          <Select.Trigger variant="ghost" />
-          <Select.Content className="font-poppins z-1000 absolute w-[70vw]">
+          <Select.Trigger variant="ghost" className="!min-w-0 !shrink !text-[15px] [&_.rt-SelectTriggerInner]:truncate" />
+          <Select.Content className="z-1000 absolute min-w-[220px]">
             <Select.Item className="font-poppins" value={'current-location'}>
               <p className="text-base font-poppins">
                 {area.area || currentArea.area || ''}

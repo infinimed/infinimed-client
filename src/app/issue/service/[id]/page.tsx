@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { Box, Flex } from '@radix-ui/themes';
 import SimilarItems from '@/components/SimilarItems';
 import { config } from '@/config';
 import { IServiceDetails } from '@/interfaces/IService';
@@ -56,20 +55,12 @@ const Page = ({ params }: { params: { id: string } }) => {
   }, [params.id]);
 
   if (isLoading) {
-    return (
-      <div className="w-full h-[60vh] flex items-center justify-center">
-        <p className="font-poppins text-lg">Loading service...</p>
-      </div>
-    );
+    return <p className="ui-state">Loading service...</p>;
   }
 
   if (error || !data) {
     return (
-      <div className="w-full h-[60vh] flex items-center justify-center">
-        <p className="font-poppins text-lg text-red-600">
-          {error ?? 'Service not found'}
-        </p>
-      </div>
+      <p className="ui-state text-red-600">{error ?? 'Service not found'}</p>
     );
   }
 
@@ -80,55 +71,54 @@ const Page = ({ params }: { params: { id: string } }) => {
         leftIcon={<IoIosArrowBack fontSize={'24px'} />}
         rightIcon={<CartIconTopbar></CartIconTopbar>}
       />
-      <div className="w-full h-fit overflow-y-scroll no-scrollbar">
-        <div className="relative flex flex-col lg:flex-row w-full lg:w-[70vw] items-center justify-evenly lg:h-fit">
-          <Image
-            width={300}
-            height={300}
-            src={data.banner_image}
-            alt="medicine-picture"
-            className="w-full lg:w-[25vw] p-2 lg:h-auto bg-indigo-900 lg:mt-10"
-          />
-          <Flex
-            justify={'between'}
-            align={'center'}
-            direction={'column'}
-            className="absolute lg:relative bottom-[-7.5vh] text-white  bg-indigo-900 w-[80vw] lg:w-[30vw] h-fit rounded-full p-6 shadow-lg z-10 lg:z-0"
-          >
-            <Flex direction={'column'} className="w-full">
-              <p className="font-poppins font-bold text-lg lg:text-xl text-center">
+      <div className="ui-page pt-4 lg:pt-0 pb-40 lg:pb-0">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+          <div className="flex flex-col min-w-0 rounded-2xl overflow-hidden bg-indigo-900 lg:flex-1 lg:max-w-[460px]">
+            <div className="px-2 pt-2">
+              <Image
+                width={300}
+                height={300}
+                src={data.banner_image}
+                alt="medicine-picture"
+                className="w-full h-[200px] lg:h-[260px] object-cover rounded-[10px]"
+              />
+            </div>
+            <div className="flex flex-col gap-2 p-4 text-white">
+              <p className="t-sub text-balance">
                 {data.name} | {data.sub_category.name} |{' '}
                 {data.sub_category.category_id.name}
               </p>
               {/* <p className="font-poppins font-bold"></p>
               <p className="font-poppins">{data.brand?.toUpperCase()}</p> */}
-            </Flex>
-            <Flex direction={'column'} align={'center'} className="">
-              <p
-                className={`${data.discountedPrice ? 'line-through text-xl' : 'lg:text-2xl text-2xl'} font-poppins font-bold`}
-              >
-                Tk. {data?.price}
-              </p>
+              <div className="flex flex-col">
+                <p
+                  className={`${data.discountedPrice ? 'line-through t-body' : 'text-[24px] leading-8 font-semibold'} t-num`}
+                >
+                  Tk. {data?.price}
+                </p>
 
-              <p className="text-2xl font-poppins">
-                {' '}
-                {(data.discountedPrice as number) > 0 &&
-                  `Tk. ${data?.discountedPrice}`}
+                <p className="text-[24px] leading-8 font-semibold t-num">
+                  {' '}
+                  {(data.discountedPrice as number) > 0 &&
+                    `Tk. ${data?.discountedPrice}`}
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-col gap-6 min-w-0 lg:flex-1">
+            {data?.dosage && (
+              <p className="t-body text-gray-700">{data?.dosage}</p>
+            )}
+            <section className="flex flex-col gap-2">
+              <h2 className="t-title text-black">Description</h2>
+              <p className="t-body text-gray-700 lg:max-w-[52ch]">
+                {data?.description}
               </p>
-            </Flex>
-          </Flex>
+            </section>
+            <ScheduleButton service={data} />
+          </div>
         </div>
-        <Box className="pt-[10vh] pl-[5vw] pr-[5vw] bg-white h-[60vh] w-full">
-          <p className="text-black font-poppins mt-3">{data?.dosage}</p>
-          <p className="text-black font-bold font-poppins text-xl mt-6">
-            Description
-          </p>
-          <p className="text-black font-poppins mt-3">{data?.description}</p>
-        </Box>
-        <div className="lg:w-[70vw]">
-          <SimilarItems serviceSlug="online-consultation"></SimilarItems>
-        </div>
-        <ScheduleButton service={data} />
+        <SimilarItems serviceSlug="online-consultation"></SimilarItems>
       </div>
     </>
   );

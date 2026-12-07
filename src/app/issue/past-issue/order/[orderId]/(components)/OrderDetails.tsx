@@ -3,7 +3,6 @@ import Timeline from '@/components/Timeline';
 import { IOrderDetails } from '@/interfaces/IOrderItem';
 
 import { getOrder } from '@/services/getOrder';
-import { Box, Flex } from '@radix-ui/themes';
 import Image from 'next/image';
 
 // import Image from 'next/image';
@@ -81,69 +80,62 @@ const OrderDetails: React.FC<DetailsProps> = () => {
   };
 
   return (
-    <>
-      <Flex
-        align={'center'}
-        width={'full'}
-        justify={'between'}
-        className="border-2 p-2 rounded-md mb-2 shadow-md font-poppins"
-      >
-        <Flex direction={'column'} className="ml-2 w-[90vw] lg:w-[40vw]">
-          <p className="font-bold">Cart Items</p>
-          <div className="">
-            {order?.cart_id.cartItems.map((cartItem) => {
-              const medicine =
-                cartItem.medicine_id &&
-                typeof cartItem.medicine_id !== 'string'
-                  ? cartItem.medicine_id
-                  : null;
-              const medicineKey =
-                typeof cartItem.medicine_id === 'string'
-                  ? cartItem.medicine_id
-                  : medicine?._id ?? cartItem._id;
+    <div className="w-full flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+      <section className="flex flex-col gap-3 min-w-0 lg:flex-[3]">
+        <h2 className="t-title">Cart Items</h2>
+        <div className="flex flex-col rounded-[14px] border-[1.5px] border-[#283891] px-3 py-1 lg:px-4">
+          {order?.cart_id.cartItems.map((cartItem) => {
+            const medicine =
+              cartItem.medicine_id && typeof cartItem.medicine_id !== 'string'
+                ? cartItem.medicine_id
+                : null;
+            const medicineKey =
+              typeof cartItem.medicine_id === 'string'
+                ? cartItem.medicine_id
+                : (medicine?._id ?? cartItem._id);
 
-              return (
-                <div
-                  key={medicineKey}
-                  className="flex items-center border-b-[1px] border-gray-400 mt-3"
-                >
+            return (
+              <div
+                key={medicineKey}
+                className="flex items-start gap-3 py-3 border-b border-gray-400 last:border-b-0 lg:gap-4 lg:py-4"
+              >
                 <Image
                   width={70}
                   height={70}
+                  className="w-16 h-16 rounded-xl object-cover shrink-0"
                   src={
                     'https://res.cloudinary.com/dsuiwxwkg/image/upload/v1727873184/medicine_883407_jolgrg.png'
                   }
                   alt="medicine"
                 />
-                <Box>
-                  <p>
-                    <span className="text-gray-500 font-bold">Generic </span>{' '}
-                    {medicine?.name ?? 'Unknown'}
-                  </p>
-
-                  <p>
-                    <span className="text-gray-500 font-bold">Brand </span>
-                    {medicine?.brand ?? 'Unknown'}
-                  </p>
-
-                  <p>
-                    <span className="text-gray-500 font-bold">Quantity </span>
-                    {cartItem.quantity}
-                  </p>
-                </Box>
+                <div className="flex flex-wrap gap-x-4 gap-y-2 flex-1 min-w-0 lg:gap-x-8">
+                  <div className="flex flex-col gap-0.5">
+                    <p className="t-cap text-gray-500">Generic</p>
+                    <p className="t-body">{medicine?.name ?? 'Unknown'}</p>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <p className="t-cap text-gray-500">Brand</p>
+                    <p className="t-body">{medicine?.brand ?? 'Unknown'}</p>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <p className="t-cap text-gray-500">Quantity</p>
+                    <p className="t-body t-num">{cartItem.quantity}</p>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
-        </Flex>
-      </Flex>
-      <Timeline
-        currentStatus={order?.status as IStatusOrder}
-        getStatusInfo={getStatusInfo as IGetOrderStatusInfo}
-        mainStatuses={mainStatuses}
-        finalStatuses={finalStatuses}
-      ></Timeline>
-    </>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+      <aside className="min-w-0 lg:flex-[2] lg:max-w-[360px]">
+        <Timeline
+          currentStatus={order?.status as IStatusOrder}
+          getStatusInfo={getStatusInfo as IGetOrderStatusInfo}
+          mainStatuses={mainStatuses}
+          finalStatuses={finalStatuses}
+        ></Timeline>
+      </aside>
+    </div>
   );
 };
 export default OrderDetails;

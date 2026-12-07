@@ -1,6 +1,5 @@
 import MedicineCategories from '@/components/MedicineCategories';
 import MedicineList from '@/components/MedicineList';
-import { Flex } from '@radix-ui/themes';
 import React from 'react';
 import SearchBar from './components/SearchBar';
 
@@ -8,11 +7,7 @@ type pageProps = object;
 
 const page: React.FC<pageProps> = () => {
   return (
-    <Flex
-      className="w-full overflow-y-scroll lg:mt-3 no-scrollbar"
-      direction={'column'}
-      align={'center'}
-    >
+    <div className="ui-page gap-4 pb-24 lg:pb-0">
       <SearchBar
         visibility={true}
         // purpose={`service category_id=${category_id}`}
@@ -20,7 +15,7 @@ const page: React.FC<pageProps> = () => {
       ></SearchBar>
       <MedicineCategories></MedicineCategories>
       <MedicineList></MedicineList>
-    </Flex>
+    </div>
   );
 };
 export default page;

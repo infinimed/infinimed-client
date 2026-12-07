@@ -6,10 +6,8 @@ type pageProps = object;
 
 const page: React.FC<pageProps> = () => {
   return (
-    <div className="p-[2vw] lg:p-0 relative w-full lg:flex">
-      <div className="lg:w-full lg:p-2">
-        <PastIssuesList />
-      </div>
+    <div className="ui-page pt-4 lg:pt-0 pb-24 lg:pb-0">
+      <PastIssuesList />
     </div>
   );
 };

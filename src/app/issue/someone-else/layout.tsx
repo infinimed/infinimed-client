@@ -6,13 +6,13 @@ import { IoIosArrowBack } from 'react-icons/io';
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <>
-      <div className="relative flex flex-col items-center">
+      <div className="lg:hidden">
         <Topbar
           title="Someone Else"
           leftIcon={<IoIosArrowBack fontSize={'24px'} />}
         ></Topbar>
-        <>{children}</>
       </div>
+      <>{children}</>
     </>
   );
 }

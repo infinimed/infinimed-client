@@ -23,6 +23,7 @@ import Topbar from '@/components/Topbar';
 import { IoIosArrowBack } from 'react-icons/io';
 import { useAppDispatch } from '@/lib/hooks';
 import { addToCart } from '@/lib/features/cart/addToCart';
+import { X } from 'lucide-react';
 
 export default function SchedulePage() {
   const searchParams = useSearchParams();
@@ -168,97 +169,121 @@ export default function SchedulePage() {
 
   return (
     <>
-      <Topbar
-        title="Appointment"
-        leftIcon={<IoIosArrowBack fontSize={'24px'} />}
-      />
-      <div className="min-h-screen lg:min-h-[70vh] flex items-center justify-center bg-gray-50">
-        <div className="max-w-sm w-full p-6 bg-white rounded-xl shadow-lg flex flex-col justify-evenly">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="flex flex-col items-center">
-              <label className="block text-lg font-medium text-gray-700 mb-2">
-                Select a Date for your appointment
-              </label>
-              <DayPicker
-                mode="single"
-                selected={selectedDate}
-                onSelect={handleDateChange}
-                disabled={{ before: getStartDate() }}
-                className="border rounded-lg p-2 bg-gray-50 w-full"
-                defaultMonth={getDefaultMonth()}
-              />
-            </div>
-
-            {selectedDate && (
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Select a 4-hour Time Frame
+      <div className="lg:hidden">
+        <Topbar
+          title="Appointment"
+          leftIcon={<IoIosArrowBack fontSize={'24px'} />}
+        />
+      </div>
+      <div className="ui-modal-backdrop lg:max-w-none">
+        <div
+          className="ui-modal lg:max-w-[800px]"
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => router.back()}
+            className="hidden lg:flex absolute top-4 right-4 w-11 h-11 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+          >
+            <X />
+          </button>
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-6 px-4 pt-6 pb-24 lg:p-0"
+          >
+            <h2 className="hidden lg:block text-[20px] leading-7 font-semibold lg:pr-10">
+              Appointment
+            </h2>
+            <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
+              <div className="flex flex-col gap-3 min-w-0 lg:flex-1">
+                <label className="t-sub text-gray-700">
+                  Select a Date for your appointment
                 </label>
-                <Select.Root
-                  value={selectedStartTime}
-                  onValueChange={handleStartTimeChange}
+                <DayPicker
+                  mode="single"
+                  selected={selectedDate}
+                  onSelect={handleDateChange}
+                  disabled={{ before: getStartDate() }}
+                  className="schedule-calendar ui-flat p-4 bg-gray-50 w-full flex justify-center"
+                  defaultMonth={getDefaultMonth()}
+                />
+              </div>
+
+              <div className="flex flex-col gap-6 min-w-0 lg:flex-1">
+                {selectedDate && (
+                  <div className="flex flex-col gap-3">
+                    <label className="t-sub text-gray-700">
+                      Select a 4-hour Time Frame
+                    </label>
+                    <Select.Root
+                      value={selectedStartTime}
+                      onValueChange={handleStartTimeChange}
+                    >
+                      <Select.Trigger
+                        className="ui-input flex justify-between items-center t-num"
+                        aria-label="Start Time"
+                      >
+                        <Select.Value placeholder="Select a start time" />
+                        <Select.Icon>
+                          <FiChevronDown />
+                        </Select.Icon>
+                      </Select.Trigger>
+                      <Select.Content className="bg-white shadow-lg rounded-lg">
+                        <Select.ScrollUpButton className="flex items-center justify-center p-2">
+                          <FiChevronUp />
+                        </Select.ScrollUpButton>
+                        <Select.Viewport className="p-2">
+                          <Select.Group>
+                            {generateStartTimeOptions().map((time, index) => (
+                              <Select.Item
+                                key={index}
+                                value={time}
+                                className="cursor-pointer select-none p-2 rounded-md hover:bg-blue-100"
+                              >
+                                <Select.ItemText>{time}</Select.ItemText>
+                              </Select.Item>
+                            ))}
+                          </Select.Group>
+                        </Select.Viewport>
+                        <Select.ScrollDownButton className="flex items-center justify-center p-2">
+                          <FiChevronDown />
+                        </Select.ScrollDownButton>
+                      </Select.Content>
+                    </Select.Root>
+                    {selectedStartTime && (
+                      <div className="flex items-baseline justify-between gap-3">
+                        <p className="t-body t-muted">End Time:</p>
+                        <p className="t-sub t-num text-gray-800">
+                          {getEndTime(selectedStartTime)}
+                        </p>
+                      </div>
+                    )}
+                    {selectedStartTime && (
+                      <div className="flex items-start gap-2 text-[13px] leading-[18px] text-gray-500">
+                        <CiCircleInfo className="text-lg shrink-0" />
+                        <span className="flex-1">
+                          We will send you an appropriate professional within
+                          this time-frame
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <Button
+                  type="submit"
+                  className="w-full bg-blue-600 hover:bg-blue-700"
                 >
-                  <Select.Trigger
-                    className="w-full flex justify-between items-center px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white"
-                    aria-label="Start Time"
-                  >
-                    <Select.Value placeholder="Select a start time" />
-                    <Select.Icon>
-                      <FiChevronDown />
-                    </Select.Icon>
-                  </Select.Trigger>
-                  <Select.Content className="bg-white shadow-lg rounded-lg">
-                    <Select.ScrollUpButton className="flex items-center justify-center p-2">
-                      <FiChevronUp />
-                    </Select.ScrollUpButton>
-                    <Select.Viewport className="p-2">
-                      <Select.Group>
-                        {generateStartTimeOptions().map((time, index) => (
-                          <Select.Item
-                            key={index}
-                            value={time}
-                            className="cursor-pointer select-none p-2 rounded-md hover:bg-blue-100"
-                          >
-                            <Select.ItemText>{time}</Select.ItemText>
-                          </Select.Item>
-                        ))}
-                      </Select.Group>
-                    </Select.Viewport>
-                    <Select.ScrollDownButton className="flex items-center justify-center p-2">
-                      <FiChevronDown />
-                    </Select.ScrollDownButton>
-                  </Select.Content>
-                </Select.Root>
+                  Schedule
+                </Button>
               </div>
-            )}
-
-            {selectedStartTime && (
-              <div className="text-lg font-medium text-gray-800 mt-1">
-                End Time: {getEndTime(selectedStartTime)}
-              </div>
-            )}
-            {selectedStartTime && (
-              <div className="text-sm text-gray-500 mb-2 flex items-start">
-                <CiCircleInfo className="mr-1 text-lg" />
-                <span>
-                  We will send you an appropriate professional within this
-                  time-frame
-                </span>
-              </div>
-            )}
-
-            <div>
-              <Button
-                type="submit"
-                className="w-full py-3 px-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700"
-              >
-                Schedule
-              </Button>
             </div>
           </form>
         </div>
-        <FloatingCallButton phoneNumber="+880 1671-938184" />
       </div>
+      <FloatingCallButton phoneNumber="+880 1671-938184" />
     </>
   );
 }

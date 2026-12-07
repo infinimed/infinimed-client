@@ -22,17 +22,17 @@ const MedicineCategoriesSelect: React.FC<
   MedicineCategoriesSelectProps
 > = () => {
   return (
-    <div className="w-[45vw]">
+    <div className="w-full max-w-[200px]">
       <Select.Root defaultValue="1">
         <Select.Trigger variant="ghost" />
         <Select.Content>
           {data.map((category) => (
             <Select.Item
-              className="font-poppins "
+              className=""
               key={category.id}
               value={category.value.toString()}
             >
-              <p className="text-base font-poppins">{category.label}</p>
+              <p className="t-body">{category.label}</p>
             </Select.Item>
           ))}
         </Select.Content>

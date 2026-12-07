@@ -25,7 +25,7 @@ const SideNavbar: React.FC<SideNavbarProps> = () => {
   }, []);
 
   return (
-    <div className="">
+    <div className="p-4 flex flex-col gap-1">
       {services.map((service: IService) => (
         <Link
           key={service._id}
@@ -33,31 +33,31 @@ const SideNavbar: React.FC<SideNavbarProps> = () => {
         >
           <div
             key={service._id}
-            className="p-2 flex items-center border-gray-300 border-b-[1px] w-[18vw]"
+            className="h-14 px-4 flex items-center gap-3 rounded-xl hover:bg-indigo-50"
           >
             <Image
               src={service.icon}
-              width={60}
-              height={60}
+              width={36}
+              height={36}
               alt="service-icon"
-              className="shadow-md rounded-sm"
+              className="w-9 h-9 rounded-lg object-cover shrink-0"
             ></Image>
-            <p className="ml-5 font-bold">{service.name}</p>
+            <p className="text-sm leading-5 font-medium">{service.name}</p>
           </div>
         </Link>
       ))}
       <Link href={'/past-orders'}>
-        <div className="p-2 flex items-center border-gray-300 border-b-[1px] w-[18vw] ">
+        <div className="h-14 px-4 flex items-center gap-3 rounded-xl hover:bg-indigo-50">
           <Image
             src={
               'https://res.cloudinary.com/dgayarw1f/image/upload/v1745768380/Neomorphic_Icon_set_002-06_lemien.svg'
             }
-            width={60}
-            height={60}
-            className="shadow-md"
+            width={36}
+            height={36}
+            className="w-9 h-9 rounded-lg object-cover shrink-0"
             alt="service-icon"
           ></Image>
-          <p className="ml-5 font-bold">Orders</p>
+          <p className="text-sm leading-5 font-medium">Orders</p>
         </div>
       </Link>
     </div>

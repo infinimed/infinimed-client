@@ -2,7 +2,6 @@
 'use client';
 import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
-import { Box } from '@radix-ui/themes';
 import { useAppDispatch } from '@/lib/hooks';
 import { setArea } from '@/lib/features/area/area';
 import { useRouter } from 'next/navigation';
@@ -11,7 +10,7 @@ import dynamic from 'next/dynamic';
 import { config } from '@/config';
 
 const LocationMap = dynamic(() => import('@/components/MapView'), {
-  loading: () => <p>loading...</p>,
+  loading: () => <p className="ui-state">loading...</p>,
   ssr: false,
 });
 
@@ -129,70 +128,53 @@ const Page: React.FC = () => {
   };
 
   return (
-    <div className="search-place-component p-2 rounded-full w-[96vw] lg:w-[40vw]">
-      <input
-        type="text"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search for an address..."
-        className="search-input rounded-full"
-        style={{
-          width: '100%',
-          padding: '10px',
-          border: '1px solid #ccc',
-          marginBottom: '10px',
-        }}
-      />
-      {loading && <p>Loading...</p>}
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      <ul
-        className="results-list p-2"
-        style={{
-          listStyle: 'none',
-          padding: '0',
-          margin: '0',
-          border: results.length > 0 ? '1px solid #ccc' : 'none',
-          borderRadius: '5px',
-          maxHeight: '200px',
-          overflowY: 'auto',
-          backgroundColor: 'white',
-        }}
-      >
-        {results.map((place, index) => (
-          <li
-            key={index}
-            onClick={() => handleSelectPlace(place)}
-            style={{
-              padding: '10px',
-              cursor: 'pointer',
-              borderBottom: '1px solid #f0f0f0',
-            }}
+    <div className="search-place-component ui-page pb-24 lg:pb-0 gap-4 lg:flex-row lg:items-start lg:gap-8">
+      <div className="contents lg:flex lg:flex-col lg:gap-4 lg:flex-1 lg:min-w-0 lg:max-w-[400px]">
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search for an address..."
+          className="search-input ui-search w-full px-4 text-sm"
+        />
+        {loading && <p className="ui-state py-3">Loading...</p>}
+        {error && <p className="ui-state py-3 text-[red]">{error}</p>}
+        <ul className="results-list ui-flat overflow-hidden max-h-[200px] overflow-y-auto empty:hidden">
+          {results.map((place, index) => (
+            <li
+              key={index}
+              onClick={() => handleSelectPlace(place)}
+              className="px-4 py-3.5 t-body cursor-pointer border-b border-gray-100 last:border-b-0"
+            >
+              {place.address}
+            </li>
+          ))}
+        </ul>
+        {selectedPlace && (
+          <div className="selected-place-info ui-flat bg-gray-50 p-4 flex flex-col gap-3">
+            <div className="flex flex-col gap-0.5">
+              <p className="t-cap t-muted">Selected Address:</p>
+              <p className="t-body">{selectedPlace.address}</p>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <p className="t-cap t-muted">Place Code:</p>
+              <p className="t-body">{selectedPlace.place_code}</p>
+            </div>
+          </div>
+        )}
+        {latLong && (
+          <button
+            type="button"
+            onClick={handleAddAddress}
+            className="ui-btn ui-btn-outline order-2 lg:order-none text-[#283b77] border-[#283b77]"
           >
-            {place.address}
-          </li>
-        ))}
-      </ul>
-      {selectedPlace && (
-        <div
-          className="selected-place-info"
-          style={{
-            marginTop: '20px',
-            padding: '10px',
-            border: '1px solid #ccc',
-            borderRadius: '5px',
-          }}
-        >
-          <p>
-            <strong>Selected Address:</strong> {selectedPlace.address}
-          </p>
-          <p>
-            <strong>Place Code:</strong> {selectedPlace.place_code}
-          </p>
-        </div>
-      )}
+            Add Address
+          </button>
+        )}
+      </div>
 
       {latLong && (
-        <>
+        <div className="order-1 lg:order-none w-full min-w-0 lg:flex-1">
           <LocationMap
             latitude={parseFloat(latLong.lat)}
             longitude={parseFloat(latLong.long)}
@@ -201,15 +183,7 @@ const Page: React.FC = () => {
             setLatLong={setLatLong}
             setMarkerMoved={setMarkerMoved}
           />
-          <Box className="">
-            <Box
-              onClick={handleAddAddress}
-              className="w-[96vw] lg:w-[39vw]  bg-white mt-2 text-[#283b77] border-solid border-2 border-[#283b77] font-poppins font-bold text-xl text-center p-2 rounded-md mb-2 cursor-pointer"
-            >
-              Add Address
-            </Box>
-          </Box>
-        </>
+        </div>
       )}
       {/* <SavedAreas /> */}
     </div>

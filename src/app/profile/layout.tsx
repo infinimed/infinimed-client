@@ -13,23 +13,22 @@ export default function Layout({ children }: { children: ReactNode }) {
     <>
       <NavbarTop></NavbarTop>
 
-      <div className="hidden lg:block w-[20vw] fixed h-full border-gray-300 border-r-[1px]">
+      <div className="ui-side">
         <SideNavbar></SideNavbar>
       </div>
       {/* <SearchBarSpecific purpose="medicine" /> */}
-      <div className="lg:w-[70vw] lg:ml-[25vw] lg:mt-[50px]">
-        <div className="relative h-screen lg:h-full flex flex-col items-center">
-          <div className="lg:hidden">
-            <Topbar
-              title="Profile"
-              leftIcon={<IoIosArrowBack fontSize={'24px'} />}
-              rightIcon={<CartIconTopbar></CartIconTopbar>}
-            ></Topbar>
-          </div>
-          {/* <SearchBarSpecific purpose="medicine" /> */}
-          <>{children}</>
-          {/* <CartButton></CartButton> */}
+      <div className="ui-main">
+        {/* hidden by CSS when the page renders its own title bar (picture-change) */}
+        <div className="w-full [&:has(~[data-page-topbar])]:hidden">
+          <Topbar
+            title="Profile"
+            leftIcon={<IoIosArrowBack fontSize={'24px'} />}
+            rightIcon={<CartIconTopbar></CartIconTopbar>}
+          ></Topbar>
         </div>
+        {/* <SearchBarSpecific purpose="medicine" /> */}
+        <>{children}</>
+        {/* <CartButton></CartButton> */}
       </div>
     </>
   );

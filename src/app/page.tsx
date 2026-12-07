@@ -1,4 +1,3 @@
-import { Flex } from '@radix-ui/themes';
 import Recommendation from '@/components/Recommendation';
 import SelectArea from '@/components/SelectArea';
 import ServiceList from '@/components/ServiceList';
@@ -18,45 +17,41 @@ export default function Home() {
       {/* desktop navbar  */}
 
       <NavbarTop></NavbarTop>
-      <Flex
-        className="w-full overflow-x-hidden p-3 relative mb-[10vh]"
-        justify={'center'}
-        direction="column"
-      >
+      <div className="ui-side">
+        <SideNavbar></SideNavbar>
+      </div>
+      <div className="ui-main">
         {/* For Mobile */}
-        <div className="lg:hidden">
-          <Flex justify={'between'} align={'center'}>
-            <Flex className="" justify={'start'} align={'center'}>
-              <ProfilePicture></ProfilePicture>
-              <SelectArea></SelectArea>
-            </Flex>
+        <div className="lg:hidden px-4 pt-3 pb-24 flex flex-col gap-6">
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                <ProfilePicture></ProfilePicture>
+                <SelectArea></SelectArea>
+              </div>
 
-            <Flex className="" justify={'between'}>
-              <SearchIcon></SearchIcon>
-              <CartIconTopbar></CartIconTopbar>
-              <NotificationIcon></NotificationIcon>
-            </Flex>
-          </Flex>
-          <SearchBar></SearchBar>
+              <div className="flex items-center gap-1 shrink-0">
+                <SearchIcon></SearchIcon>
+                <CartIconTopbar compact></CartIconTopbar>
+                <NotificationIcon></NotificationIcon>
+              </div>
+            </div>
+            <SearchBar></SearchBar>
+          </div>
           <Recommendation></Recommendation>
           <UpcomingAppointment></UpcomingAppointment>
           <ServiceList></ServiceList>
           <ServiceSliders></ServiceSliders>
         </div>
 
-        <div className="hidden lg:flex pt-[70px]">
-          <div className="w-[20vw] fixed top-[66px] bottom-0 border-gray-300 border-r-[1px] overflow-y-auto">
-            <SideNavbar></SideNavbar>
-          </div>
-          <div className="w-[70vw] ml-[25vw]">
-            <Recommendation></Recommendation>
-            <UpcomingAppointment></UpcomingAppointment>
-            <ServiceList></ServiceList>
+        <div className="hidden lg:flex flex-col gap-8">
+          <Recommendation></Recommendation>
+          <UpcomingAppointment></UpcomingAppointment>
+          <ServiceList></ServiceList>
 
-            <ServiceSliders></ServiceSliders>
-          </div>
+          <ServiceSliders></ServiceSliders>
         </div>
-      </Flex>
+      </div>
     </>
   );
 }

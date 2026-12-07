@@ -31,36 +31,39 @@ const AddToCartButton: React.FC<AddToCartButtonProps> = ({ medicine }) => {
   }
 
   return (
-    <div className="fixed bottom-[12vh] left-1/2 transform -translate-x-1/2 w-[90vw] max-w-md lg:w-[28vw] lg:max-w-sm">
+    <div className="fixed bottom-[88px] left-4 right-4 z-30 lg:static lg:z-auto lg:max-w-[320px]">
       {cart[medicine._id]?.quantity ? (
-        <div className="flex items-center justify-center gap-4 bg-white rounded-2xl shadow-lg p-4 border border-gray-100">
+        <div className="h-[52px] flex items-center justify-between gap-4 px-1 bg-white rounded-xl shadow-lg lg:shadow-none border border-gray-100">
           <button
+            type="button"
+            aria-label="Decrease"
             onClick={() => handleAddToCart(-1)}
-            className="w-12 h-12 flex items-center justify-center text-xl font-bold text-white bg-primary rounded-full hover:bg-blue-600 active:scale-95 transition-all duration-150 shadow-md"
+            className="w-11 h-11 shrink-0 flex items-center justify-center text-xl leading-none text-white bg-primary rounded-full hover:bg-blue-600 active:scale-95 transition-all duration-150"
           >
             −
           </button>
-          
-          <div className="flex items-center justify-center min-w-[60px] px-4 py-2 text-lg font-semibold text-primary bg-gray-50 rounded-xl border border-gray-200">
+
+          <div className="flex-1 min-w-[60px] text-center text-base leading-6 font-semibold text-primary t-num">
             {cart[medicine._id as string].quantity}
           </div>
 
           <button
+            type="button"
+            aria-label="Increase"
             onClick={() => handleAddToCart(1)}
-            className="w-12 h-12 flex items-center justify-center text-xl font-bold text-white bg-primary rounded-full hover:bg-blue-600 active:scale-95 transition-all duration-150 shadow-md"
+            className="w-11 h-11 shrink-0 flex items-center justify-center text-xl leading-none text-white bg-primary rounded-full hover:bg-blue-600 active:scale-95 transition-all duration-150"
           >
             +
           </button>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100">
-          <button 
-            onClick={() => handleAddToCart(1)} 
-            className="w-full bg-primary text-white font-poppins font-bold text-xl py-4 rounded-2xl hover:bg-blue-600 active:scale-[0.98] transition-all duration-150 shadow-md"
-          >
-            Add to Cart
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => handleAddToCart(1)}
+          className="ui-btn bg-primary text-white hover:bg-blue-600 active:scale-[0.98] shadow-lg lg:shadow-none"
+        >
+          Add to Cart
+        </button>
       )}
     </div>
   );

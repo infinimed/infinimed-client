@@ -15,19 +15,17 @@ export default function Layout({ children }: { children: ReactNode }) {
     <>
       <NavbarTop></NavbarTop>
 
-      <div className="hidden lg:block w-[20vw] fixed top-[66px] bottom-0 border-gray-300 border-r-[1px] bg-white overflow-y-auto">
+      <div className="ui-side">
         <SideNavbar></SideNavbar>
       </div>
-      <div className="lg:w-[70vw] lg:ml-[25vw] lg:mt-[50px]">
-        <div className="relative flex flex-col items-center">
-          <div className="w-full lg:hidden">
-            <Topbar
-              title="Verify Phone"
-              leftIcon={<IoIosArrowBack fontSize={'24px'} />}
-            ></Topbar>
-          </div>
-          <>{children}</>
+      <div className="ui-main">
+        <div className="lg:hidden">
+          <Topbar
+            title="Verify Phone"
+            leftIcon={<IoIosArrowBack fontSize={'24px'} />}
+          ></Topbar>
         </div>
+        <>{children}</>
       </div>
     </>
   );

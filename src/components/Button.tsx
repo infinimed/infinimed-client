@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '@/lib/utils';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: 'small' | 'medium' | 'block';
@@ -21,9 +22,9 @@ const Button = ({
   ...props
 }: ButtonProps) => {
   const sizeClasses = {
-    small: 'py-1 px-2 text-sm',
-    medium: 'py-2 px-4',
-    block: 'w-full py-2 px-4 flex items-center',
+    small: 'h-11 px-4 text-sm',
+    medium: 'px-5',
+    block: 'w-full px-5',
   };
 
   const variantClasses = {
@@ -38,7 +39,14 @@ const Button = ({
   return (
     <button
       type={type}
-      className={`${className} rounded-[12px] h-[47px] text-white border font-medium shadow-sm transition-all duration-300 ease-in-out focus:outline-none flex items-center ${sizeClasses[size]} ${variantClasses[variant]} ${loading || disabled ? 'opacity-70 cursor-not-allowed' : ''}`}
+      className={cn(
+        'rounded-xl h-[52px] text-base leading-6 font-semibold border transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-900/40 flex items-center justify-center',
+        sizeClasses[size],
+        variantClasses[variant],
+        'text-white',
+        loading || disabled ? 'opacity-60 cursor-not-allowed' : '',
+        className,
+      )}
       disabled={loading || disabled}
       aria-busy={loading}
       {...props}
@@ -48,7 +56,7 @@ const Button = ({
           {icon}
         </span>
       )}
-      <span className="text-xl px-3 py-4 flex-1 text-center whitespace-nowrap">
+      <span className="flex-1 flex items-center justify-center text-center whitespace-nowrap">
         {children}
       </span>
     </button>

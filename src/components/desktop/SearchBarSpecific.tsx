@@ -70,50 +70,42 @@ const SearchBarSpecific: React.FC<
   };
 
   return (
-    <Box className={`w-[50vw] mt-2 rounded-full shadow-lg `}>
+    <Box className="relative flex-1 min-w-[200px] max-w-[520px]">
       <TextField.Root
         radius="full"
-        className="w-full h-9 rounded-full font-poppins"
+        className="ui-search w-full !h-12 !rounded-full !shadow-[0_2px_10px_rgba(17,24,39,0.08)] [&_input::placeholder]:text-sm"
         size="3"
         placeholder="Search"
         onChange={handleChange}
       >
         <TextField.Slot className="">
-          <Image src={magnifyingGlass} alt="search"></Image>
+          <Image src={magnifyingGlass} className="w-5 h-5" alt="search"></Image>
         </TextField.Slot>
       </TextField.Root>
 
       <ul
-        className="results-list p-2 drop-shadow-md"
-        style={{
-          listStyle: 'none',
-          padding: '0',
-          margin: '0',
-          marginTop: '2vh',
-          border: results.length > 0 ? '1px solid #ccc' : 'none',
-          borderRadius: '5px',
-          maxHeight: '200px',
-          overflowY: 'auto',
-          backgroundColor: 'white',
-          position: 'absolute',
-          width: '50vw',
-          boxShadow: '-moz-initial',
-        }}
+        className={
+          results.length > 0 || loading || error
+            ? 'ui-flat results-list list-none m-0 p-0 absolute left-0 right-0 top-full mt-2 z-10 max-h-[200px] overflow-y-auto drop-shadow-md'
+            : 'hidden'
+        }
       >
-        {loading && <li>Loading...</li>}
-        {error && <li style={{ color: 'red' }}>{error}</li>}
+        {loading && (
+          <li className="px-4 py-3.5 text-sm leading-[21px]">Loading...</li>
+        )}
+        {error && (
+          <li
+            className="px-4 py-3.5 text-sm leading-[21px]"
+            style={{ color: 'red' }}
+          >
+            {error}
+          </li>
+        )}
         {results.map((result) => (
           <li
             key={result.id}
             onClick={() => handleSelect(result)}
-            style={{
-              padding: '10px',
-              cursor: 'pointer',
-              borderBottom: '1px solid #f0f0f0',
-
-              background: '',
-              width: 'full',
-            }}
+            className="px-4 py-3.5 text-sm leading-[21px] cursor-pointer border-b border-[#f0f0f0] last:border-b-0"
           >
             {result.name}
           </li>

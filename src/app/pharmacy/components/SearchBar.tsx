@@ -64,11 +64,11 @@ const SearchBar: React.FC<SearchBarProps> = ({
     <>
       <Box
         display={searchBarVisibility || visibility ? 'block' : 'none'}
-        className={`mt-2 rounded-full shadow-lg m-auto ${visibility ? 'w-[94vw] lg:w-[70vw]' : ''}`}
+        className="ui-search w-full"
       >
         <TextField.Root
           radius="full"
-          className={` h-9 rounded-full font-poppins`}
+          className="!h-full w-full rounded-full !shadow-none !bg-transparent text-sm"
           size="3"
           placeholder="Search for Medicine and Medical Services"
           onChange={(e) => setQuery(e.target.value)}
@@ -78,8 +78,8 @@ const SearchBar: React.FC<SearchBarProps> = ({
           </TextField.Slot>
         </TextField.Root>
       </Box>
-      {loading ? <p>Loading</p> : <></>}
-      {error ? <p>An Error Occured</p> : <></>}
+      {loading ? <p className="ui-state">Loading</p> : <></>}
+      {error ? <p className="ui-state">An Error Occured</p> : <></>}
     </>
   );
 };

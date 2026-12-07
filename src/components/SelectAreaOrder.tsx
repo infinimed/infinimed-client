@@ -26,8 +26,8 @@ const SelectAreaOrder: React.FC<SelectAreaOrderProps> = () => {
   console.log(area);
 
   return (
-    <div className="mt-4 font-poppins">
-      <p className="text-xl mb-5 font-bold">Select Area</p>
+    <div className="w-full flex flex-col gap-3">
+      <p className="t-title">Select Area</p>
       <Box className="w-full">
         {/* {data.map((item) => (
           <Flex
@@ -35,7 +35,7 @@ const SelectAreaOrder: React.FC<SelectAreaOrderProps> = () => {
             width={'full'}
             direction={'column'}
             align={'start'}
-            className={`${item.id === selected ? 'border-[#283b77]' : 'border-gray-400'}  border-2 p-2 rounded-md mb-2 shadow-md`}
+            className={`${item.id === selected ? 'border-[#283b77]' : 'border-gray-400'} rounded-[14px] border-[1.5px] px-4 py-3.5`}
             key={item.id}
           >
             <p className="">{item.label}</p>
@@ -48,11 +48,11 @@ const SelectAreaOrder: React.FC<SelectAreaOrderProps> = () => {
           width={'full'}
           direction={'column'}
           align={'start'}
-          className={`${1 === selected ? 'border-[#283b77]' : 'border-gray-400'}  border-2 p-2 rounded-md mb-2 shadow-md`}
+          className={`${1 === selected ? 'border-[#283b77]' : 'border-gray-400'} rounded-[14px] border-[1.5px] px-4 py-3.5`}
           key={area._id}
         >
-          <p className="">{area.area}</p>
-          <p className="">{area.detail}</p>
+          <p className="t-sub">{area.area}</p>
+          <p className="t-body t-muted">{area.detail}</p>
         </Flex>
       </Box>
     </div>

@@ -13,7 +13,7 @@ type MedicineListProps = {
 const PAGE_SIZE = 10;
 
 const MedicineCardSkeleton = () => (
-  <div className="w-[45vw] lg:w-[15vw] lg:m-2">
+  <div className="w-full min-w-0">
     <Skeleton variant="card" className="w-full h-auto" />
   </div>
 );
@@ -71,7 +71,7 @@ const MedicineList: React.FC<MedicineListProps> = () => {
   // Show skeleton on initial load
   if (loading && medicines.length === 0 && medicineSearchResults.length === 0) {
     return (
-      <div className="flex flex-wrap w-[100vw] lg:w-full justify-evenly lg:justify-start gap-y-3 mt-3 pb-20">
+      <div className="w-full grid grid-cols-2 gap-3 lg:grid-cols-[repeat(auto-fill,minmax(170px,1fr))] lg:gap-4">
         {Array.from({ length: 6 }).map((_, i) => (
           <MedicineCardSkeleton key={i} />
         ))}
@@ -80,24 +80,24 @@ const MedicineList: React.FC<MedicineListProps> = () => {
   }
 
   return (
-    <div className="w-[100vw] lg:w-full mt-3 pb-20">
-      {error && <p className="w-full text-center text-red-600 font-poppins">Faced a server error. Please refresh</p>}
+    <div className="w-full flex flex-col gap-3 lg:gap-4">
+      {error && <p className="ui-state text-red-600">Faced a server error. Please refresh</p>}
 
       {/* auto-rows-fr makes every row as tall as the tallest card, so all cards
           share one height regardless of name/brand length. */}
-      <div className="grid grid-cols-[repeat(2,45vw)] lg:grid-cols-[repeat(auto-fill,15vw)] auto-rows-fr justify-evenly lg:justify-start gap-y-3 lg:gap-4 lg:p-2">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-[repeat(auto-fill,minmax(170px,1fr))] lg:gap-4 auto-rows-fr">
         {(medicineSearchResults.length > 0
           ? (medicineSearchResults as (IMedicine & { _id: string })[])
           : (medicines as (IMedicine & { _id: string })[])
         )?.map((medicine: IMedicine & { _id: string }) => (
-          <div key={medicine?._id} className="h-full">
+          <div key={medicine?._id} className="h-full min-w-0">
             <MedicineCard medicine={medicine} />
           </div>
         ))}
       </div>
       <div ref={setLoaderNode}></div>
       {loading && medicines.length > 0 && (
-        <div className="w-full flex justify-center">
+        <div className="w-full grid grid-cols-2 gap-3 lg:grid-cols-[repeat(auto-fill,minmax(170px,1fr))] lg:gap-4">
           {Array.from({ length: 3 }).map((_, i) => (
             <MedicineCardSkeleton key={i} />
           ))}

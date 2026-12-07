@@ -69,11 +69,11 @@ const SearchBar: React.FC<SearchBarProps> = ({ visibility }) => {
     <>
       <Box
         display={searchBarVisibility || visibility ? 'block' : 'none'}
-        className={`mt-2 rounded-full shadow-lg m-auto ${visibility ? 'w-[94vw] lg:w-[70vw]' : ''}`}
+        className="relative w-full"
       >
         <TextField.Root
           radius="full"
-          className={` h-9 rounded-full font-poppins`}
+          className="ui-search w-full !h-12 !rounded-full !shadow-[0_2px_10px_rgba(17,24,39,0.08)] [&_input::placeholder]:text-sm"
           size="3"
           placeholder="Search for Medicine and Medical Services"
           onChange={(e) => setQuery(e.target.value)}
@@ -83,21 +83,23 @@ const SearchBar: React.FC<SearchBarProps> = ({ visibility }) => {
               src="https://res.cloudinary.com/dgayarw1f/image/upload/v1742114434/Search_01_qopros.png"
               width={50}
               height={50}
+              className="w-6 h-6"
               alt="search"
             ></Image>
           </TextField.Slot>
         </TextField.Root>
 
         <ul
-          className="results-list lg:w-[70vw] w-[94vw] list-none z-10 m-0 mt-[1rem] rounded-sm max-h-[200px] overflow-y-auto bg-white absolute"
-          style={{
-            border: results.length > 0 || loading ? '1px solid #ccc' : 'none',
-          }}
+          className={
+            results.length > 0 || loading || error
+              ? 'ui-flat results-list list-none m-0 p-0 absolute left-0 right-0 top-full mt-2 z-10 max-h-[200px] overflow-y-auto'
+              : 'hidden'
+          }
         >
           {loading && (
             <>
               {Array.from({ length: 3 }).map((_, i) => (
-                <li key={i} className="p-[10px]">
+                <li key={i} className="px-4 py-3.5 text-sm leading-[21px]">
                   <div className="animate-pulse">
                     <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
                     <div className="h-3 bg-gray-200 rounded w-1/2"></div>
@@ -106,19 +108,21 @@ const SearchBar: React.FC<SearchBarProps> = ({ visibility }) => {
               ))}
             </>
           )}
-          {error && <li className="p-[10px] text-red-600">{error}</li>}
-          {!loading && results.map((result) => (
-            <li
-              className="p-[10px] cursor-pointer hover:bg-gray-50"
-              key={result.id}
-              onClick={() => handleSelect(result)}
-              style={{
-                borderBottom: '1px solid #f0f0f0',
-              }}
-            >
-              {result.name}
+          {error && (
+            <li className="px-4 py-3.5 text-sm leading-[21px] text-red-600">
+              {error}
             </li>
-          ))}
+          )}
+          {!loading &&
+            results.map((result) => (
+              <li
+                className="px-4 py-3.5 text-sm leading-[21px] cursor-pointer hover:bg-gray-50 border-b border-[#f0f0f0] last:border-b-0"
+                key={result.id}
+                onClick={() => handleSelect(result)}
+              >
+                {result.name}
+              </li>
+            ))}
         </ul>
       </Box>
     </>

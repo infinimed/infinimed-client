@@ -9,6 +9,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
 import Image from 'next/image';
 import loader from '@/assets/loader.svg';
+import { X } from 'lucide-react';
 
 function LoginForm() {
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -62,29 +63,41 @@ function LoginForm() {
   }
 
   return (
-    <div className="w-full flex justify-center px-4 py-10 lg:py-20">
-      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-sm">
-        <h1 className="text-2xl font-bold mb-2 text-center font-poppins">
-          Enter Phone Number
-        </h1>
-        <p className="text-sm text-gray-500 mb-6 text-center">
-          We&apos;ll text you a 6-digit verification code.
-        </p>
-        <PhoneInput handleChange={handleChange}></PhoneInput>
-        {error && <div className="text-red-500 text-sm mt-2 mb-2">{error}</div>}
-        <div className="flex flex-col items-end">
+    <div className="ui-modal-backdrop">
+      <div
+        className="ui-modal lg:max-w-[440px]"
+        role="dialog"
+        aria-modal="true"
+      >
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={() => router.back()}
+          className="hidden lg:flex absolute top-4 right-4 w-11 h-11 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+        >
+          <X size={22} />
+        </button>
+        <div className="ui-form mx-auto px-6 pt-8 pb-24 lg:p-0">
+          <div className="flex flex-col gap-2 lg:pr-10">
+            <h1 className="t-display lg:text-[20px] lg:leading-7">
+              Enter Phone Number
+            </h1>
+            <p className="t-body t-muted">
+              We&apos;ll text you a 6-digit verification code.
+            </p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <PhoneInput handleChange={handleChange}></PhoneInput>
+            {error && <div className="text-red-500 text-sm">{error}</div>}
+          </div>
           <Button
-            className="h-14 text-xl mt-2 w-full bg-indigo-900"
+            className="h-[52px] w-full px-5 rounded-xl text-base leading-6 font-semibold bg-indigo-900"
             type="submit"
             onClick={handleSubmit}
             disabled={loading}
           >
             {loading ? (
-              <Image
-                className="w-[2rem] h-[2rem] text-white"
-                src={loader}
-                alt="loader"
-              />
+              <Image className="w-8 h-8 text-white" src={loader} alt="loader" />
             ) : (
               'Submit'
             )}

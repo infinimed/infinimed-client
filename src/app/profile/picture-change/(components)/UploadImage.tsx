@@ -69,45 +69,33 @@ const UploadImage: React.FC<UploadImageProps> = ({
   };
 
   return (
-    <div className="flex flex-col items-center space-y-6">
-      <label className="cursor-pointer flex flex-col items-center justify-center py-4 px-6 bg-white text-primary rounded-lg shadow-md transition-all duration-300">
+    <div className="w-full flex flex-col gap-6">
+      <label className="cursor-pointer w-full h-[148px] lg:h-[180px] flex flex-col items-center justify-center gap-2 bg-white text-primary rounded-[14px] border-[1.5px] border-dashed border-gray-400 transition-all duration-300">
         <input
           type="file"
           accept="image/*"
           className="hidden"
           onChange={handleFileChange}
         />
-        <span className="flex">
-          <AiOutlinePlus className="text-3xl" />
-          <p className="font-poppins text-2xl">Upload</p>
-        </span>
+        <AiOutlinePlus className="text-2xl" />
+        <p className="text-base leading-6 font-semibold">Upload</p>
       </label>
-      {previewUrls.length === 0 && (
-        <label className="cursor-pointer flex flex-col items-center justify-center py-4 px-6  text-primary rounded-lg shadow-md transition-all duration-300 bg-primaryDark">
-          <span className="flex ">
-            <p
-              className="font-poppins text-2xl text-white"
-              onClick={handleSkip}
-            >
-              Cancel
-            </p>
-          </span>
-        </label>
-      )}
 
       {previewUrls.length > 0 && (
-        <div className="grid grid-cols-1 gap-4 mt-4">
+        <div className="flex flex-wrap gap-4">
           {previewUrls.map((url, index) => (
-            <div key={index} className="relative">
+            <div key={index} className="relative w-20 h-20">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={url}
                 alt={`Preview ${index}`}
-                className="w-20 h-20 object-cover rounded-md shadow-sm"
+                className="w-20 h-20 object-cover rounded-xl"
               />
               <button
+                type="button"
+                aria-label="Remove"
                 onClick={() => handleDelete(index)}
-                className="absolute top-1 right-1 bg-danger text-white rounded-full p-1 shadow hover:bg-red-600 transition-all"
+                className="absolute -top-2 -right-2 w-8 h-8 flex items-center justify-center bg-danger text-white rounded-full hover:bg-red-600 transition-all"
               >
                 <AiOutlineDelete />
               </button>
@@ -116,19 +104,30 @@ const UploadImage: React.FC<UploadImageProps> = ({
         </div>
       )}
 
-      {selectedFiles.length > 0 && (
-        <Button
-          type="button"
-          onClick={handleUpload}
-          size="medium"
-          variant="primary"
-          icon={<AiOutlineUpload />}
-          disabled={uploading}
-          className={`mt-4 transition-all duration-300 ${uploading ? 'cursor-not-allowed opacity-50' : ''}`}
-        >
-          {uploading ? 'Uploading...' : 'Submit'}
-        </Button>
-      )}
+      <div className="flex flex-col gap-3 empty:hidden">
+        {selectedFiles.length > 0 && (
+          <Button
+            type="button"
+            onClick={handleUpload}
+            size="block"
+            variant="primary"
+            icon={<AiOutlineUpload />}
+            disabled={uploading}
+            className={`transition-all duration-300 ${uploading ? 'cursor-not-allowed opacity-50' : ''}`}
+          >
+            {uploading ? 'Uploading...' : 'Submit'}
+          </Button>
+        )}
+        {previewUrls.length === 0 && (
+          <button
+            type="button"
+            onClick={handleSkip}
+            className="ui-btn bg-primaryDark transition-all duration-300"
+          >
+            Cancel
+          </button>
+        )}
+      </div>
     </div>
   );
 };

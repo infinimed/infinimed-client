@@ -46,70 +46,63 @@ const Timeline: React.FC<TimelineProps> = ({
   const finalStatus = getFinalStatus();
 
   return (
-    <div className="max-w-md mx-auto p-4">
-      <div className="relative">
-        {mainStatuses?.map((status, index) => {
-          const StatusIcon = getStatusInfo(
-            status as Status | IStatusOrder,
-          )?.icon;
-          const active = isActive(status as Status);
-          const isLast = index === mainStatuses.length - 1 && !finalStatus;
+    <div className="w-full flex flex-col">
+      {mainStatuses?.map((status, index) => {
+        const StatusIcon = getStatusInfo(
+          status as Status | IStatusOrder,
+        )?.icon;
+        const active = isActive(status as Status);
+        const isLast = index === mainStatuses.length - 1 && !finalStatus;
 
-          return (
-            <div key={status} className="flex items-start mb-8">
-              <div className="relative flex items-center justify-center">
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center
+        return (
+          <React.Fragment key={status}>
+            <div className="flex items-start gap-3">
+              <div
+                className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center
                   ${active ? getStatusInfo(status as Status)?.bg : 'bg-gray-100'}`}
-                >
-                  <StatusIcon
-                    className={`w-5 h-5 
+              >
+                <StatusIcon
+                  className={`w-5 h-5 
                     ${active ? getStatusInfo(status as Status)?.color : 'text-gray-400'}`}
-                  />
-                </div>
-                {!isLast && (
-                  <div
-                    className={`absolute top-8 left-4 w-0.5 h-12 
-                    ${active ? 'bg-blue-500' : 'bg-gray-200'}`}
-                  />
-                )}
+                />
               </div>
-              <div className="ml-4 mt-1">
+              <div className="min-w-0">
                 <h3
-                  className={`font-medium ${active ? 'text-gray-900' : 'text-gray-500'}`}
+                  className={`leading-8 ${active ? 't-sub text-gray-900' : 't-body text-gray-500'}`}
                 >
                   {status}
                 </h3>
-                <p className="font-bold">
+                <p className="t-sub t-num empty:hidden">
                   {statusDetails && (statusDetails[status as string] as string)}
                 </p>
               </div>
             </div>
-          );
-        })}
-
-        {/* Single Final Status */}
-        {finalStatus && (
-          <div className="flex items-start">
-            <div className="relative flex items-center justify-center">
+            {!isLast && (
               <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center
+                className={`w-0.5 h-7 my-1 ml-[15px] 
+                    ${active ? 'bg-blue-500' : 'bg-gray-200'}`}
+              />
+            )}
+          </React.Fragment>
+        );
+      })}
+
+      {/* Single Final Status */}
+      {finalStatus && (
+        <div className="flex items-start gap-3">
+          <div
+            className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center
                 ${getStatusInfo(finalStatus as Status)?.bg}`}
-              >
-                {React.createElement(
-                  getStatusInfo(finalStatus as Status)?.icon!,
-                  {
-                    className: `w-5 h-5 ${getStatusInfo(finalStatus as Status)?.color}`,
-                  },
-                )}
-              </div>
-            </div>
-            <div className="ml-4 mt-1">
-              <h3 className="font-medium text-gray-900">{finalStatus}</h3>
-            </div>
+          >
+            {React.createElement(getStatusInfo(finalStatus as Status)?.icon!, {
+              className: `w-5 h-5 ${getStatusInfo(finalStatus as Status)?.color}`,
+            })}
           </div>
-        )}
-      </div>
+          <h3 className="t-sub leading-8 text-gray-900 min-w-0">
+            {finalStatus}
+          </h3>
+        </div>
+      )}
     </div>
   );
 };

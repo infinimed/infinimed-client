@@ -42,26 +42,30 @@ const RatingPage = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto p-4 sm:p-6">
-      <h1 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-center">
-        Rate the Service
-      </h1>
+    <div className="max-w-[720px] mx-auto px-6 py-14 flex flex-col gap-6">
+      <h1 className="t-display">Rate the Service</h1>
 
-      {questions.map((q) => (
-        <div key={q.id} className="mb-4 sm:mb-6">
-          <h2 className="text-lg sm:text-xl mb-1 sm:mb-2">
-            {q.id}. {q.question}
-          </h2>
-          <StarRating
-            onRatingSelect={(rating) => handleRatingSelect(q.tag, rating)}
-          />
-        </div>
-      ))}
+      <div className="flex flex-col gap-4 lg:gap-0">
+        {questions.map((q) => (
+          <div
+            key={q.id}
+            className="flex flex-col gap-1 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-4 lg:border-b lg:border-gray-100 lg:py-3"
+          >
+            <h2 className="t-sub font-medium">
+              {q.id}. {q.question}
+            </h2>
+            <StarRating
+              onRatingSelect={(rating) => handleRatingSelect(q.tag, rating)}
+            />
+          </div>
+        ))}
+      </div>
 
       <Button
         type="submit"
         variant="primary"
         size="block"
+        className="lg:max-w-[320px]"
         onClick={() => console.log('Selected Ratings:', ratings)}
       >
         Submit Ratings

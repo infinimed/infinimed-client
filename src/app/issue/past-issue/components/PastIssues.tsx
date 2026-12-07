@@ -1,5 +1,4 @@
 'use client';
-import { Flex, Grid } from '@radix-ui/themes';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 
@@ -31,94 +30,76 @@ const PastIssuesList: React.FC<PastOrdersListProps> = () => {
   }, [page]);
 
   return (
-    <div className="w-full mt-4">
+    <div className="w-full flex flex-col gap-3">
       {loading && (
-        <Grid className="lg:grid-cols-3 grid-cols-1">
+        <div className="grid gap-3 grid-cols-1 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <Skeleton key={i} variant="card" className="h-48 mb-2 mr-2" />
+            <Skeleton key={i} variant="card" className="h-48" />
           ))}
-        </Grid>
+        </div>
       )}
 
       {!loading && issues.length === 0 && (
-        <Flex className="w-full p-3 justify-center">
-          <p>There are no past issues</p>
-        </Flex>
+        <p className="ui-state">There are no past issues</p>
       )}
-      {error !== '' && (
-        <Flex className="w-full p-3 justify-center">
-          <p>Server Error please refresh</p>
-        </Flex>
-      )}
+      {error !== '' && <p className="ui-state">Server Error please refresh</p>}
 
       {!loading && (
-        <Grid className="lg:grid-cols-3 grid-cols-1">
-        {issues.map((item: IIssueDetails) => {
-          const serviceName = item?.service_id?.name ?? '';
-          const subCategoryName = item?.service_id?.sub_category?.name ?? '';
-          const categoryName =
-            item?.service_id?.sub_category?.category_id?.name ?? '';
-          const issueHref = `/issue/schedule?issue_id=${encodeURIComponent(
-            item._id,
-          )}&service_id=${encodeURIComponent(
-            item?.service_id?._id ?? '',
-          )}&service_name=${encodeURIComponent(
-            serviceName,
-          )}&sub_category_name=${encodeURIComponent(
-            subCategoryName,
-          )}&category_name=${encodeURIComponent(categoryName)}`;
+        <div className="grid gap-3 grid-cols-1 lg:grid-cols-3">
+          {issues.map((item: IIssueDetails) => {
+            const serviceName = item?.service_id?.name ?? '';
+            const subCategoryName = item?.service_id?.sub_category?.name ?? '';
+            const categoryName =
+              item?.service_id?.sub_category?.category_id?.name ?? '';
+            const issueHref = `/issue/schedule?issue_id=${encodeURIComponent(
+              item._id,
+            )}&service_id=${encodeURIComponent(
+              item?.service_id?._id ?? '',
+            )}&service_name=${encodeURIComponent(
+              serviceName,
+            )}&sub_category_name=${encodeURIComponent(
+              subCategoryName,
+            )}&category_name=${encodeURIComponent(categoryName)}`;
 
-          return (
-            item.assets.length > 0 && (
-              <Flex
-                align={'center'}
-                key={item._id}
-                justify={'between'}
-                className="border-2 p-2 rounded-md mb-2 mr-2 shadow-md w-[98%]"
-              >
-                <Link href={issueHref}>
-                  <Flex
-                    direction={'column'}
-                    wrap={'wrap'}
-                    className="items-start"
-                  >
-                    <Flex
-                      align={'center'}
-                      justify={'start'}
-                      className="p-2 ml-2 w-full lg:w-full"
-                    >
-                      {item?.assets.slice(0, 2).map((asset) => (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          key={asset}
-                          src={asset}
-                          height={100}
-                          width={100}
-                          alt="service-asset"
-                          className="mr-2 w-1/3 h-[100px] object-contain"
-                        ></img>
-                      ))}
-                      <p>
-                        {item?.assets.length - 2 > 0 &&
-                          `See ${item.assets.length - 2} More`}
-                      </p>
-                    </Flex>
-                    <div className="ml-2">
-                      <p className="font-poppins font-bold text-gray-500 lg:text-sm text-lg">
-                        Uploaded for {serviceName} {subCategoryName} Service
-                      </p>
-                    </div>
-                  </Flex>
+            return (
+              item.assets.length > 0 && (
+                <Link
+                  key={item._id}
+                  href={issueHref}
+                  className="ui-card p-3 flex flex-col gap-3 min-w-0"
+                >
+                  <div className="grid grid-cols-3 gap-2">
+                    {item?.assets.slice(0, 2).map((asset) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        key={asset}
+                        src={asset}
+                        height={100}
+                        width={100}
+                        alt="service-asset"
+                        className="w-full h-[100px] rounded-[10px] object-cover"
+                      ></img>
+                    ))}
+                    {item?.assets.length - 2 > 0 && (
+                      <div className="h-[100px] rounded-[10px] bg-gray-100 flex items-center justify-center px-1">
+                        <p className="t-sub text-center">
+                          {`See ${item.assets.length - 2} More`}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                  <p className="text-[13px] leading-[18px] font-medium text-gray-500">
+                    Uploaded for {serviceName} {subCategoryName} Service
+                  </p>
                 </Link>
 
-                {/* <div className="rounded-full bg-[#283b77] lg:py-0.5 lg:px-2.5 px-1 border border-transparent text-base text-white font-poppins transition-all shadow-lg ">
+                /* <div className="rounded-full bg-[#283b77] lg:py-0.5 lg:px-2.5 px-1 border border-transparent text-base text-white font-poppins transition-all shadow-lg ">
                   {item.status}
-                </div> */}
-              </Flex>
-            )
-          );
-        })}
-        </Grid>
+                </div> */
+              )
+            );
+          })}
+        </div>
       )}
     </div>
   );

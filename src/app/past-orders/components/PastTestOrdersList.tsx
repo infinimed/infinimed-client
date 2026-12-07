@@ -1,5 +1,4 @@
 'use client';
-import { Box, Flex } from '@radix-ui/themes';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 
@@ -34,21 +33,20 @@ const PastTestOrdersList: React.FC = () => {
   }, []);
 
   return (
-    <div className="w-full mt-4 ">
-      <h2 className="font-poppins text-2xl mb-2 font-bold">Tests</h2>
-      <Box>
-        {loading && (
-          <div className="space-y-2">
-            {Array.from({ length: 3 }).map((_, i) => (
-              <Skeleton key={i} variant="list-item" className="mb-2" />
-            ))}
-          </div>
-        )}
-        {!loading && error && (
-          <p className="font-poppins text-red-600">{error}</p>
-        )}
+    <div className="w-full flex flex-col gap-3">
+      <h2 className="t-title">Tests</h2>
+      <div className="flex flex-col gap-3">
+        {loading &&
+          Array.from({ length: 3 }).map((_, i) => (
+            <Skeleton
+              key={i}
+              variant="list-item"
+              className="p-3 h-20 rounded-[14px]"
+            />
+          ))}
+        {!loading && error && <p className="ui-state text-red-600">{error}</p>}
         {!loading && !error && orders.length === 0 && (
-          <p className="font-poppins text-gray-600">No test orders yet.</p>
+          <p className="ui-state">No test orders yet.</p>
         )}
 
         {!loading &&
@@ -59,42 +57,32 @@ const PastTestOrdersList: React.FC = () => {
               <Link
                 key={order._id}
                 href={`/past-orders/test-order/${order._id}`}
+                className="ui-card p-3 flex items-center gap-3"
               >
-                <Flex
-                  align={'center'}
-                  width={'full'}
-                  justify={'between'}
-                  className="border-2 p-2 rounded-md mb-2 shadow-md"
-                >
-                  <Flex className="items-center min-w-0">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={TEST_FALLBACK_IMAGE}
-                      width={50}
-                      height={50}
-                      alt="test order"
-                      className="w-[50px] h-[50px] rounded-md flex-shrink-0"
-                    />
-                    <div className="ml-2 min-w-0">
-                      <p className="font-poppins font-bold">Tests at Home</p>
-                      <p className="font-poppins truncate">
-                        {items[0]?.name}
-                        {items.length > 1 && ` +${items.length - 1} more`}
-                      </p>
-                      <p className="font-poppins text-sm text-gray-500">
-                        {new Date(order.createdAt).toLocaleDateString('en-GB')}
-                      </p>
-                    </div>
-                  </Flex>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={TEST_FALLBACK_IMAGE}
+                  width={56}
+                  height={56}
+                  alt="test order"
+                  className="ui-thumb"
+                />
+                <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <p className="t-sub truncate">Tests at Home</p>
+                  <p className="t-body t-muted truncate">
+                    {items[0]?.name}
+                    {items.length > 1 && ` +${items.length - 1} more`}
+                  </p>
+                  <p className="t-cap t-muted t-num">
+                    {new Date(order.createdAt).toLocaleDateString('en-GB')}
+                  </p>
+                </div>
 
-                  <div className="rounded-full bg-[#283b77] lg:py-0.5 lg:px-2.5 px-1 border border-transparent text-base text-white font-poppins transition-all shadow-lg text-center flex-shrink-0">
-                    {order.status}
-                  </div>
-                </Flex>
+                <span className="ui-pill">{order.status}</span>
               </Link>
             );
           })}
-      </Box>
+      </div>
     </div>
   );
 };

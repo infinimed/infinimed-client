@@ -56,18 +56,18 @@ const ImageDetails: React.FC<ImageDetailsProps> = ({
   return (
     <Flex
       justify={'center'}
-      className="lg:fixed hidden lg:top-[20vh] lg:w-[40vw] w-[96vw]  lg:bg-white border-solid border-indigo-900 border-2 lg:pb-[7vh] rounded-lg"
+      className="hidden lg:fixed lg:top-24 lg:left-1/2 lg:-translate-x-1/2 lg:z-50 max-w-[640px] w-full p-4 pb-10 lg:bg-white border-solid border-indigo-900 border-2 rounded-2xl"
       ref={modalRef}
     >
-      <div className=" lg:w-fit lg:h-fit">
-        <Slider {...settings} className="w-[70w] lg:w-[30vw] mt-3">
+      <div className="w-full min-w-0">
+        <Slider {...settings} className="w-full">
           {assets.map((image: string) => (
-            <Box className="w-[80vw] lg:w-[30vw] mr-3" key={image}>
-              <Flex className="w-[80vw] lg:w-[30vw] lg:h-fit justify-start items-end relative">
+            <Box className="w-full" key={image}>
+              <Flex className="w-full justify-start items-end relative">
                 <Image
                   width={400}
                   height={400}
-                  className="w-[80vw] h-[20vw] lg:w-[30vw] lg:h-[40vh] rounded-lg object-cover"
+                  className="w-full h-[240px] lg:h-[400px] rounded-xl object-cover"
                   alt="service"
                   src={image}
                 />

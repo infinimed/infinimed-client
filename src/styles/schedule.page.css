@@ -1,4 +1,26 @@
 .rdp-caption_label {
-    z-index: 0;
-   
+  z-index: 0;
+}
+
+/* Appointment calendar: 40px day cells and the shared type scale. */
+.schedule-calendar {
+  --rdp-day-width: 40px;
+  --rdp-day-height: 40px;
+  --rdp-day_button-width: 40px;
+  --rdp-day_button-height: 40px;
+  margin: 0;
+}
+.schedule-calendar .rdp-caption_label {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.schedule-calendar .rdp-weekday {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+.schedule-calendar .rdp-day_button {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }

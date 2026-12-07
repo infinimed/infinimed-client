@@ -2,7 +2,6 @@
 import Timeline from '@/components/Timeline';
 import { IAppointmentDetails } from '@/interfaces/IAppointment';
 import { getAppointment } from '@/services/getAppointment';
-import { Box, Flex } from '@radix-ui/themes';
 import { format } from 'date-fns';
 import { useParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
@@ -138,35 +137,29 @@ const AppointmentDetails: React.FC<DetailsProps> = () => {
 
   return (
     <>
-      {error && <p>Faced a server error. Please refresh</p>}
-      {loading && <p>Fetching Appointment</p>}
+      {error && <p className="ui-state">Faced a server error. Please refresh</p>}
+      {loading && <p className="ui-state">Fetching Appointment</p>}
 
       {appointment?._id && (
-        <Flex className="lg:flex-row flex-col lg:items-start">
-          <Flex
-            align={'center'}
-            direction={'column'}
-            justify={'between'}
-            className="mt-[5vh] p-2 rounded-md shadow-md  mb-[5vh] border-[#283891] border-solid border-2 w-[90vw] lg:w-[30vw]"
-          >
-            <Flex className="items-center w-full">
-              <div className="ml-2">
-                <p className="font-poppins font-bold text-2xl">
-                  {appointment?.issue_id?.service_id?.sub_category?.name} -{' '}
-                  {appointment?.issue_id?.service_id?.name}
-                </p>
-                <p className="font-poppins mt-2">
-                  <span className="text-gray-700 font-bold">
-                    Appointment Date
-                  </span>{' '}
+        <div className="w-full flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+          <div className="rounded-[14px] border-[1.5px] border-[#283891] p-4 lg:p-5 flex flex-col gap-4 min-w-0 lg:flex-[3]">
+            <h2 className="t-title">
+              {appointment?.issue_id?.service_id?.sub_category?.name} -{' '}
+              {appointment?.issue_id?.service_id?.name}
+            </h2>
+            <div className="flex gap-6">
+              <div className="flex flex-col gap-0.5">
+                <p className="t-cap t-muted">Appointment Date</p>
+                <p className="t-body t-num">
                   {appointment?.time_frame &&
                     new Date(
                       appointment?.time_frame?.start_time as string,
                     ).toLocaleDateString('en-GB')}
-                  <br />
-                  <span className="text-gray-700 font-bold">
-                    Timeframe
-                  </span>{' '}
+                </p>
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <p className="t-cap t-muted">Timeframe</p>
+                <p className="t-body t-num">
                   {appointment?.time_frame &&
                     format(
                       new Date(appointment?.time_frame?.start_time as string),
@@ -180,35 +173,46 @@ const AppointmentDetails: React.FC<DetailsProps> = () => {
                     )}
                 </p>
               </div>
-            </Flex>
-            <Flex
-              align={'start'}
-              className="p-2 ml-4 font-poppins font-bold w-[90vw] lg:w-[30vw]"
-            >
+            </div>
+            {appointment?.issue_id?.assets &&
+            appointment?.issue_id?.assets?.length > 0 ? (
+              <hr className="border-gray-200" />
+            ) : (
+              ''
+            )}
+            <div className="flex items-center justify-between gap-3 empty:hidden">
               {appointment?.issue_id?.assets &&
-              appointment?.issue_id?.assets?.length > 0
-                ? 'Investigation documents'
-                : ''}
-            </Flex>
-            <Flex align={'center'} className="p-2 ml-2 w-[90vw] lg:w-[30vw]">
+              appointment?.issue_id?.assets?.length > 0 ? (
+                <p className="t-sub">Investigation documents</p>
+              ) : (
+                ''
+              )}
+              {appointment.issue_id.assets.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleExpand}
+                  className="ui-link text-indigo-900 px-1"
+                >
+                  Expand
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-2 empty:hidden">
               {appointment?.issue_id?.assets
                 ?.slice(0, 3)
                 .map((asset) => (
                   <Image
                     key={asset}
                     src={asset}
-                    height={50}
-                    width={50}
+                    height={96}
+                    width={96}
                     alt="service-asset"
-                    className="m-2"
+                    className="ui-thumb lg:w-24 lg:h-24"
                   />
                 ))}
-              {appointment.issue_id.assets.length > 0 && (
-                <div onClick={handleExpand}>Expand</div>
-              )}
-            </Flex>
+            </div>
             {expandPhotos && (
-              <div className="lg:hidden block">
+              <div className="lg:hidden flex flex-col gap-2">
                 {appointment?.issue_id?.assets
                   ?.slice(0, 3)
                   .map((asset) => (
@@ -218,76 +222,73 @@ const AppointmentDetails: React.FC<DetailsProps> = () => {
                       height={400}
                       width={400}
                       alt="service-asset"
-                      className=" w-[94vw] mb-2"
+                      className="w-full rounded-xl"
                     />
                   ))}
               </div>
             )}
-          </Flex>
-          <Timeline
-            currentStatus={appointment?.status as Status}
-            getStatusInfo={getStatusInfo as IGetStatusInfo}
-            mainStatuses={mainStatuses}
-            finalStatuses={finalStatuses}
-            statusDetails={
-              appointment?.apt_time
-                ? {
-                    ['Fixed Provider and Time' as string]: format(
-                      new Date(appointment?.apt_time as string),
-                      'hh:mm a',
-                    ) as string,
-                  }
-                : {
-                    ['Fixed Provider and Time' as string]: '',
-                  }
-            }
-          ></Timeline>
-        </Flex>
-      )}
-
-      {appointment?._id &&
-        appointment?.status === 'Pending' &&
-        !cancellationPrompt && (
-          <Box className="pb-[10vh]">
-            <Box
-              onClick={handleCancel}
-              className="w-[96vw] lg:w-[40vw] m-2 bg-red-900 text-white font-poppins font-bold text-xl p-3 text-center rounded-md cursor-pointer"
-            >
-              Cancel Appointment
-            </Box>
-          </Box>
-        )}
-      {cancellationPrompt && (
-        <Flex
-          direction={'column'}
-          className="pb-[10vh] w-[96vw]  lg:w-[40vw] items-center"
-        >
-          <p className="font-bold text-xl">
-            Are you sure you want to cancel this appointment?
-          </p>
-          <Flex width={'100%'}>
-            <Box
-              onClick={handleYes}
-              className="w-1/2 m-2 bg-indigo-900 text-white font-poppins font-bold text-xl p-3 text-center rounded-md cursor-pointer"
-            >
-              {loadingYes ? (
-                <Image
-                  className="w-[2rem] h-[2rem] text-white"
-                  src={loader}
-                  alt="loader"
-                />
-              ) : (
-                'Yes'
-              )}
-            </Box>
-            <Box
-              onClick={handleNo}
-              className="w-1/2 m-2 bg-red-900 text-white font-poppins font-bold text-xl p-3 text-center rounded-md cursor-pointer"
-            >
-              No
-            </Box>
-          </Flex>
-        </Flex>
+          </div>
+          <aside className="flex flex-col gap-6 min-w-0 lg:flex-[2] lg:max-w-[360px]">
+            <Timeline
+              currentStatus={appointment?.status as Status}
+              getStatusInfo={getStatusInfo as IGetStatusInfo}
+              mainStatuses={mainStatuses}
+              finalStatuses={finalStatuses}
+              statusDetails={
+                appointment?.apt_time
+                  ? {
+                      ['Fixed Provider and Time' as string]: format(
+                        new Date(appointment?.apt_time as string),
+                        'hh:mm a',
+                      ) as string,
+                    }
+                  : {
+                      ['Fixed Provider and Time' as string]: '',
+                    }
+              }
+            ></Timeline>
+            {appointment?.status === 'Pending' && !cancellationPrompt && (
+              <button
+                type="button"
+                onClick={handleCancel}
+                className="ui-btn bg-red-900"
+              >
+                Cancel Appointment
+              </button>
+            )}
+            {cancellationPrompt && (
+              <div className="flex flex-col gap-3">
+                <p className="t-sub">
+                  Are you sure you want to cancel this appointment?
+                </p>
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={handleYes}
+                    className="ui-btn flex-1 bg-indigo-900"
+                  >
+                    {loadingYes ? (
+                      <Image
+                        className="w-8 h-8 text-white"
+                        src={loader}
+                        alt="loader"
+                      />
+                    ) : (
+                      'Yes'
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNo}
+                    className="ui-btn flex-1 bg-red-900"
+                  >
+                    No
+                  </button>
+                </div>
+              </div>
+            )}
+          </aside>
+        </div>
       )}
 
       {expandPhotos && (
