@@ -33,12 +33,12 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ medicine }) => {
   const cart = useAppSelector((state) => state.addToCart.items);
 
   return (
-    <div className="w-[45vw] lg:w-[15vw] bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-700">
+    <div className="w-[45vw] lg:w-[15vw] h-full flex flex-col bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-700">
       <Link href={`/medicine/${medicine?._id}`}>
         <Image
           width={300}
           height={300}
-          className="w-full rounded-t-lg p-2 bg-gray-400"
+          className="w-full aspect-square object-contain rounded-t-lg p-2 bg-gray-400"
           src={
             medicine.image ||
             'https://res.cloudinary.com/dsuiwxwkg/image/upload/v1727873184/medicine_883407_jolgrg.png'
@@ -46,8 +46,11 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ medicine }) => {
           alt="medicine image"
         />
       </Link>
-      <div className="p-5 w-full bg-white">
-        <Link href={`/medicine/${medicine?._id}`}>
+      <div className="p-5 w-full flex-1 flex flex-col bg-white rounded-b-lg">
+        <Link
+          href={`/medicine/${medicine?._id}`}
+          className="flex-1 flex flex-col"
+        >
           <h5 className="mb-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white">
             {/* {medicine?.generic?.name} */}
             {medicine?.name} <br />
@@ -57,7 +60,7 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ medicine }) => {
             {' '}
             {medicine?.brand}
           </p>
-          <p className="font-poppins font-bold text-xl mb-4">
+          <p className="mt-auto font-poppins font-bold text-xl mb-4">
             {medicine?.price}Tk
           </p>
         </Link>

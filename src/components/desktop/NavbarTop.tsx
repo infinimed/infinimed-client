@@ -35,8 +35,8 @@ const NavbarTop: React.FC<NavbarTopProps> = () => {
 
         <SearchBarSpecific></SearchBarSpecific>
         <Flex className="w-[12vw]" justify={'between'} align={'center'}>
-          <NotificationIcon></NotificationIcon>
           <CartIconTopbar></CartIconTopbar>
+          <NotificationIcon></NotificationIcon>
           <ProfilePicture></ProfilePicture>
         </Flex>
       </Flex>

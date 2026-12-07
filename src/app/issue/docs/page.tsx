@@ -68,7 +68,7 @@ export default function Docs() {
 
     setSuccessfullyUploaded(true);
     router.push(
-      `./schedule?issue_id=${createdIssue._id}&service_name=${service_name}&price=${price}&sub_category_name=${sub_category_name || ''}&category_name=${category_name || ''}`,
+      `./schedule?issue_id=${createdIssue._id}&service_id=${service_id || ''}&service_name=${service_name}&price=${price}&sub_category_name=${sub_category_name || ''}&category_name=${category_name || ''}`,
     );
   }
 
@@ -89,7 +89,7 @@ export default function Docs() {
 
     setSuccessfullyUploaded(true);
     router.push(
-      `./schedule?issue_id=${createdIssue._id}&service_name=${service_name}&price=${price}&sub_category_name=${sub_category_name || ''}&category_name=${category_name || ''}`,
+      `./schedule?issue_id=${createdIssue._id}&service_id=${service_id || ''}&service_name=${service_name}&price=${price}&sub_category_name=${sub_category_name || ''}&category_name=${category_name || ''}`,
     );
   }
 

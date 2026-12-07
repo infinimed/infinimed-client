@@ -36,7 +36,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
     setError('');
     try {
       const response = await axios.get(
-        `${config.backendURL}/api/search${searchEndPoint}?searchTerm=${query}`,
+        `${config.backendURL}/api/search${searchEndPoint}?searchTerm=${encodeURIComponent(query)}`,
       );
 
       dispatch(setMedicineSearchResults(response.data));

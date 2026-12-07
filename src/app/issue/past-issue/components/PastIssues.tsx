@@ -60,6 +60,8 @@ const PastIssuesList: React.FC<PastOrdersListProps> = () => {
             item?.service_id?.sub_category?.category_id?.name ?? '';
           const issueHref = `/issue/schedule?issue_id=${encodeURIComponent(
             item._id,
+          )}&service_id=${encodeURIComponent(
+            item?.service_id?._id ?? '',
           )}&service_name=${encodeURIComponent(
             serviceName,
           )}&sub_category_name=${encodeURIComponent(

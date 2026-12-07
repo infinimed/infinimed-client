@@ -80,17 +80,21 @@ const MedicineList: React.FC<MedicineListProps> = () => {
   }
 
   return (
-    <div className="flex flex-wrap w-[100vw] lg:w-full justify-evenly lg:justify-start gap-y-3 mt-3 pb-20">
+    <div className="w-[100vw] lg:w-full mt-3 pb-20">
       {error && <p className="w-full text-center text-red-600 font-poppins">Faced a server error. Please refresh</p>}
 
-      {(medicineSearchResults.length > 0
-        ? (medicineSearchResults as (IMedicine & { _id: string })[])
-        : (medicines as (IMedicine & { _id: string })[])
-      )?.map((medicine: IMedicine & { _id: string }) => (
-        <div key={medicine?._id} className="w-[45vw] lg:w-[15vw] lg:m-2">
-          <MedicineCard medicine={medicine} />
-        </div>
-      ))}
+      {/* auto-rows-fr makes every row as tall as the tallest card, so all cards
+          share one height regardless of name/brand length. */}
+      <div className="grid grid-cols-[repeat(2,45vw)] lg:grid-cols-[repeat(auto-fill,15vw)] auto-rows-fr justify-evenly lg:justify-start gap-y-3 lg:gap-4 lg:p-2">
+        {(medicineSearchResults.length > 0
+          ? (medicineSearchResults as (IMedicine & { _id: string })[])
+          : (medicines as (IMedicine & { _id: string })[])
+        )?.map((medicine: IMedicine & { _id: string }) => (
+          <div key={medicine?._id} className="h-full">
+            <MedicineCard medicine={medicine} />
+          </div>
+        ))}
+      </div>
       <div ref={setLoaderNode}></div>
       {loading && medicines.length > 0 && (
         <div className="w-full flex justify-center">
