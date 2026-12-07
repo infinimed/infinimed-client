@@ -85,7 +85,12 @@ const addToCartSlice = createSlice({
       const existing = storeKey ? state.items[storeKey] : undefined;
 
       if (existing) {
-        const newQty = existing.quantity + delta;
+        // A chamber visit is a single slot; quantity ("days") doesn't apply.
+        const max =
+          (existing as AppointmentCartItem).booking_type === 'chamber'
+            ? 1
+            : Infinity;
+        const newQty = Math.min(existing.quantity + delta, max);
         if (newQty <= 0) {
           if (storeKey) delete state.items[storeKey];
         } else {
