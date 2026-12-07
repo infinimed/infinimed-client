@@ -33,8 +33,8 @@ export default function Home() {
 
             <Flex className="" justify={'between'}>
               <SearchIcon></SearchIcon>
-              <NotificationIcon></NotificationIcon>
               <CartIconTopbar></CartIconTopbar>
+              <NotificationIcon></NotificationIcon>
             </Flex>
           </Flex>
           <SearchBar></SearchBar>
