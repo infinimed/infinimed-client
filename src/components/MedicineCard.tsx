@@ -32,6 +32,11 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ medicine }) => {
 
   const cart = useAppSelector((state) => state.addToCart.items);
 
+  // "General" is the import placeholder for medicines with no known generic.
+  const rawGeneric = medicine?.generic?.name?.trim();
+  const genericName =
+    rawGeneric && rawGeneric.toLowerCase() !== 'general' ? rawGeneric : '';
+
   return (
     <div className="ui-flat overflow-hidden h-full min-w-0 flex flex-col dark:bg-gray-800 dark:border-gray-700">
       <Link href={`/medicine/${medicine?._id}`}>
@@ -53,9 +58,17 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ medicine }) => {
         >
           <div className="min-w-0 flex flex-col gap-0.5">
             <h5 className="t-sub truncate text-gray-900 dark:text-white">
-              {/* {medicine?.generic?.name} */}
               {medicine?.name}
             </h5>
+
+            {genericName && (
+              <p
+                className="t-cap font-normal truncate text-primary"
+                title={genericName}
+              >
+                {genericName}
+              </p>
+            )}
 
             <p className="t-cap font-normal t-muted truncate">
               {' '}
