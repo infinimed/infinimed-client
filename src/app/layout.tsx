@@ -5,6 +5,7 @@ import '@radix-ui/themes/styles.css';
 import { Theme } from '@radix-ui/themes';
 import ReduxProvider from '@/lib/redux-provider';
 import BottomNavbar from '@/components/BottomNavbar';
+import Footer from '@/components/Footer';
 import AuthProvider from '@/Providers/AuthProvider';
 import type { Metadata } from 'next';
 import { NavigationLoaderProvider } from '@/components/NavigationLoaderProvider';
@@ -40,7 +41,8 @@ export default function RootLayout({
           <AuthProvider>
             <NavigationLoaderProvider>
               <Theme accentColor="ruby" panelBackground="solid">
-                <main className="min-h-screen pb-24">{children}</main>
+                <main className="min-h-screen">{children}</main>
+                <Footer />
                 <BottomNavbar />
               </Theme>
             </NavigationLoaderProvider>
