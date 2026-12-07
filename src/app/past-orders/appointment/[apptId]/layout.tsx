@@ -9,7 +9,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <>
       {/* <SearchBarSpecific purpose="medicine" /> */}
 
-      <div className="relative flex flex-col items-center">
+      <div className="relative w-full">
         <>{children}</>
       </div>
     </>

@@ -23,7 +23,7 @@ const OTPInput = forwardRef<HTMLInputElement, OTPInputProps>(
       <Form.Field name={`otp-${index}`}>
         <Form.Control asChild>
           <input
-            className="w-12 h-12 border-2 rounded-lg text-center text-xl font-bold focus:border-blue-500 focus:outline-none"
+            className="w-12 h-14 lg:w-[52px] border border-gray-300 rounded-xl bg-white text-center text-[22px] leading-7 font-semibold t-num focus:border-2 focus:border-indigo-900 focus:outline-none"
             type="text"
             inputMode="numeric"
             autoComplete="one-time-code"

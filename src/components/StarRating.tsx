@@ -37,21 +37,28 @@ const StarRating = ({
   };
 
   return (
-    <div className="flex items-center space-x-1">
+    <div className="flex items-center -ml-2 lg:ml-0">
       {Array.from({ length: maxStars }, (_, index) => {
         const starValue = index + 1;
         return (
-          <FaStar
+          <button
+            type="button"
             key={starValue}
-            className={`cursor-pointer text-2xl ${
-              (hoverRating || currentRating) >= starValue
-                ? 'text-yellow-400'
-                : 'text-gray-300'
-            }`}
+            aria-label={`${starValue} stars`}
+            className="w-12 h-12 flex items-center justify-center cursor-pointer"
             onClick={() => handleClick(starValue)}
             onMouseEnter={() => handleMouseEnter(starValue)}
             onMouseLeave={handleMouseLeave}
-          />
+          >
+            <FaStar
+              aria-hidden="true"
+              className={`w-8 h-8 ${
+                (hoverRating || currentRating) >= starValue
+                  ? 'text-yellow-400'
+                  : 'text-gray-300'
+              }`}
+            />
+          </button>
         );
       })}
     </div>

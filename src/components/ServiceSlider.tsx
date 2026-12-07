@@ -83,7 +83,7 @@ const ServiceSlider: React.FC<ServiceSliderProps> = ({ services }) => {
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       onClickCapture={onClickCapture}
-      className={`w-full overflow-scroll no-scrollbar mt-3 h-full select-none ${
+      className={`w-full overflow-x-auto no-scrollbar gap-3 select-none ${
         isDragging ? 'cursor-grabbing' : 'cursor-grab'
       }`}
     >
@@ -92,33 +92,29 @@ const ServiceSlider: React.FC<ServiceSliderProps> = ({ services }) => {
           key={service._id}
           href={`/issue/service/${service._id}`}
           draggable={false}
-          className="relative flex flex-col my-6 mr-4 bg-white shadow-sm border border-slate-200 rounded-lg w-[60vw] sm:w-[33vw] lg:w-[22vw] shrink-0 hover:shadow-lg transition-shadow"
+          className="ui-flat relative flex flex-col overflow-hidden w-[208px] lg:w-[220px] shrink-0 hover:shadow-lg transition-shadow"
         >
-          <div className="relative p-2.5 aspect-video w-full overflow-hidden rounded-xl bg-clip-border">
+          <div className="relative aspect-video w-full overflow-hidden">
             <Image
               width={400}
               height={400}
-              className="h-full w-full object-cover rounded-md pointer-events-none"
+              className="h-full w-full object-cover pointer-events-none"
               alt={service.name}
               src={service.banner_image as string}
               draggable={false}
             />
           </div>
-          <div className="p-4">
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <p className="text-slate-800 text-lg font-poppins font-semibold truncate">
-                {service.name}
-              </p>
+          <div className="p-3 flex flex-col gap-1 min-w-0">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <p className="text-slate-800 t-sub truncate">{service.name}</p>
               {typeof service.price === 'number' && (
-                <p className="text-cyan-600 text-lg font-semibold whitespace-nowrap">
+                <p className="text-cyan-600 t-sub t-num whitespace-nowrap">
                   ${service.price.toFixed(2)}
                 </p>
               )}
             </div>
             {service.generic && (
-              <p className="text-slate-600 leading-normal font-light text-sm">
-                {service.generic}
-              </p>
+              <p className="text-slate-600 t-body">{service.generic}</p>
             )}
           </div>
         </Link>

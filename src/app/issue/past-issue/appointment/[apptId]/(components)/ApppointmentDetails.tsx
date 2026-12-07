@@ -2,7 +2,6 @@
 import Timeline from '@/components/Timeline';
 import { IAppointmentDetails } from '@/interfaces/IAppointment';
 import { getAppointment } from '@/services/getAppointment';
-import { Box, Flex } from '@radix-ui/themes';
 import { format } from 'date-fns';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
@@ -72,26 +71,22 @@ const AppointmentDetails: React.FC<DetailsProps> = () => {
   function handleOrderMore() {}
 
   return (
-    <>
-      <Flex
-        align={'center'}
-        direction={'column'}
-        justify={'between'}
-        className="mt-[5vh] p-2 rounded-md shadow-lg shadow-[#283891] mb-[5vh] border-[#283891] w-[90vw] lg:w-[50vw]"
-      >
-        <Flex className="items-center w-full">
-          <div className="ml-2">
-            <p className="font-poppins font-bold text-2xl">
-              {appointment?.issue_id.service_id.name}
-            </p>
-            <p className="font-poppins mt-2">
-              <span className="text-gray-700 font-bold">Appointment Date</span>{' '}
+    <div className="w-full flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+      <div className="flex flex-col gap-4 min-w-0 rounded-[14px] border-[1.5px] border-[#283891] p-4 lg:flex-[3] lg:p-5">
+        <h2 className="t-title">{appointment?.issue_id.service_id.name}</h2>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 lg:gap-x-8">
+          <div className="flex flex-col gap-0.5">
+            <p className="t-cap text-gray-700">Appointment Date</p>
+            <p className="t-body t-num">
               {appointment?.time_frame &&
                 new Date(
                   appointment?.time_frame.start_time as string,
                 ).toLocaleDateString('en-GB')}
-              <br />
-              <span className="text-gray-700 font-bold">Timeframe</span>{' '}
+            </p>
+          </div>
+          <div className="flex flex-col gap-0.5">
+            <p className="t-cap text-gray-700">Timeframe</p>
+            <p className="t-body t-num">
               {appointment?.time_frame &&
                 format(
                   new Date(appointment?.time_frame.start_time as string),
@@ -105,43 +100,42 @@ const AppointmentDetails: React.FC<DetailsProps> = () => {
                 )}
             </p>
           </div>
-        </Flex>
-        <Flex
-          align={'start'}
-          className="p-2 ml-4 font-poppins font-bold w-[90vw] lg:w-[50vw]"
-        >
-          Investigation documents
-        </Flex>
-        <Flex align={'start'} className="p-2 ml-2 w-[90vw] lg:w-[50vw]">
-          {appointment?.issue_id.assets.map((asset) => (
-            <Image
-              key={asset}
-              src={asset}
-              height={50}
-              width={50}
-              alt="service-asset"
-              className="m-2"
-            />
-          ))}
-        </Flex>
-      </Flex>
-      <Timeline
-        currentStatus={appointment?.status as Status}
-        getStatusInfo={getStatusInfo as IGetStatusInfo}
-        mainStatuses={mainStatuses}
-        finalStatuses={finalStatuses}
-      ></Timeline>
-      {appointment?.status === 'Pending' && (
-        <Box className="pb-[10vh]">
-          <Box
+        </div>
+        <hr className="border-gray-200" />
+        <div className="flex flex-col gap-3">
+          <p className="t-sub">Investigation documents</p>
+          <div className="flex flex-wrap gap-2 lg:gap-3">
+            {appointment?.issue_id.assets.map((asset) => (
+              <Image
+                key={asset}
+                src={asset}
+                height={50}
+                width={50}
+                alt="service-asset"
+                className="ui-thumb lg:w-24 lg:h-24"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <aside className="flex flex-col gap-6 min-w-0 lg:flex-[2] lg:max-w-[360px]">
+        <Timeline
+          currentStatus={appointment?.status as Status}
+          getStatusInfo={getStatusInfo as IGetStatusInfo}
+          mainStatuses={mainStatuses}
+          finalStatuses={finalStatuses}
+        ></Timeline>
+        {appointment?.status === 'Pending' && (
+          <button
+            type="button"
             onClick={handleOrderMore}
-            className="w-[96vw] lg:w-[40vw] m-2 bg-red-900 text-white font-poppins font-bold text-xl p-3 text-center rounded-md cursor-pointer"
+            className="ui-btn bg-red-900"
           >
             Cancel Order
-          </Box>
-        </Box>
-      )}
-    </>
+          </button>
+        )}
+      </aside>
+    </div>
   );
 };
 export default AppointmentDetails;

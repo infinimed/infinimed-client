@@ -17,31 +17,31 @@ const AddTestButton: React.FC<AddTestButtonProps> = ({ test }) => {
   );
 
   return (
-    <div className="fixed bottom-[12vh] left-1/2 transform -translate-x-1/2 w-[90vw] max-w-md lg:w-[28vw] lg:max-w-sm">
+    <div className="fixed bottom-[88px] left-4 right-4 z-30 lg:static lg:z-auto lg:max-w-[320px]">
       {inCart ? (
-        <div className="flex gap-3 bg-white rounded-2xl shadow-lg p-3 border border-gray-100">
+        <div className="flex gap-3">
           <button
+            type="button"
             onClick={() => dispatch(addToCart(testCartItem(test, -1)))}
-            className="flex-1 bg-white text-primary border-2 border-primary font-poppins font-bold text-xl py-3 rounded-2xl"
+            className="flex-1 ui-btn ui-btn-outline bg-white text-primary border-primary shadow-lg lg:shadow-none"
           >
             Remove
           </button>
           <Link
             href="/cart"
-            className="flex-1 bg-primary text-white font-poppins font-bold text-xl py-3 rounded-2xl text-center"
+            className="flex-1 ui-btn bg-primary text-white shadow-lg lg:shadow-none"
           >
             Go to Cart
           </Link>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100">
-          <button
-            onClick={() => dispatch(addToCart(testCartItem(test, 1)))}
-            className="w-full bg-primary text-white font-poppins font-bold text-xl py-4 rounded-2xl hover:bg-blue-600 active:scale-[0.98] transition-all duration-150 shadow-md"
-          >
-            Add to Cart
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => dispatch(addToCart(testCartItem(test, 1)))}
+          className="ui-btn bg-primary text-white hover:bg-blue-600 active:scale-[0.98] shadow-lg lg:shadow-none"
+        >
+          Add to Cart
+        </button>
       )}
     </div>
   );

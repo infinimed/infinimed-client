@@ -3,12 +3,12 @@ import Topbar from '@/components/Topbar';
 import UploadImage from '@/components/UploadImage';
 import { IGender } from '@/interfaces/IIssue';
 import { createIssue } from '@/services/createIssue';
-import { Flex } from '@radix-ui/themes';
 import { useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { IoIosArrowBack } from 'react-icons/io';
 import { config } from '@/config';
+import { X } from 'lucide-react';
 
 export default function Docs() {
   const searchParams = useSearchParams();
@@ -27,13 +27,13 @@ export default function Docs() {
   useEffect(() => {
     async function fetchServiceData() {
       if (!service_id) return;
-      
+
       try {
         const response = await fetch(
           `${config.backendURL}/api/service/single/${service_id}`,
         );
         const service = await response.json();
-        
+
         if (service?.sub_category) {
           setSubCategoryName(service.sub_category.name);
           if (service.sub_category.category_id) {
@@ -44,7 +44,7 @@ export default function Docs() {
         console.error('Error fetching service data:', error);
       }
     }
-    
+
     fetchServiceData();
   }, [service_id]);
 
@@ -95,32 +95,51 @@ export default function Docs() {
 
   return (
     <>
-      <Topbar
-        title="Upload Documents"
-        leftIcon={<IoIosArrowBack fontSize={'24px'} />}
-      />
-      <div className="min-h-[90vh] lg:min-h-[70vh] w-full flex items-center justify-center bg-gray-100">
-        {successfullyUploaded ? (
-          <>
-            <label className="block text-lg font-medium text-gray-700 mb-2 p-3">
-              Your History has been created Successfully. Redirecting you to the
-              Schedule Page.
-            </label>
-          </>
-        ) : (
-          <Flex direction={'column'}>
-            <p className="font-poppins w-full p-2 text-center mb-[5vh] text-lg">
-              Please upload your test reports or any other relevant
-              pictures/documents here
-            </p>
-            <UploadImage
-              cloudinaryUrl="https://api.cloudinary.com/v1_1/dgn4bscl4/upload"
-              uploadPreset="infinimed"
-              onUploadImage={onUploadImage}
-              handleSkip={handleSkip}
-            />
-          </Flex>
-        )}
+      <div className="lg:hidden">
+        <Topbar
+          title="Upload Documents"
+          leftIcon={<IoIosArrowBack fontSize={'24px'} />}
+        />
+      </div>
+      <div className="ui-modal-backdrop lg:max-w-none">
+        <div
+          className="ui-modal lg:max-w-[520px]"
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => router.back()}
+            className="hidden lg:flex absolute top-4 right-4 w-11 h-11 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+          >
+            <X />
+          </button>
+          <div className="flex flex-col gap-6 px-6 pt-8 pb-24 lg:p-0">
+            <h2 className="hidden lg:block text-[20px] leading-7 font-semibold lg:pr-10">
+              Upload Documents
+            </h2>
+            {successfullyUploaded ? (
+              <p className="ui-state text-gray-700">
+                Your History has been created Successfully. Redirecting you to
+                the Schedule Page.
+              </p>
+            ) : (
+              <>
+                <p className="t-sub font-medium text-balance">
+                  Please upload your test reports or any other relevant
+                  pictures/documents here
+                </p>
+                <UploadImage
+                  cloudinaryUrl="https://api.cloudinary.com/v1_1/dgn4bscl4/upload"
+                  uploadPreset="infinimed"
+                  onUploadImage={onUploadImage}
+                  handleSkip={handleSkip}
+                />
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </>
   );

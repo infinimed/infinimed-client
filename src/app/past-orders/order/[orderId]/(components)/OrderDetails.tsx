@@ -3,7 +3,6 @@ import Timeline from '@/components/Timeline';
 import { IOrderDetails } from '@/interfaces/IOrderItem';
 
 import { getOrder } from '@/services/getOrder';
-import { Box, Flex } from '@radix-ui/themes';
 import Image from 'next/image';
 import loader from '@/assets/loader.svg';
 import { useParams } from 'next/navigation';
@@ -123,118 +122,106 @@ const OrderDetails: React.FC<DetailsProps> = () => {
 
   return (
     <>
-      {error && <p>Faced a server error. Please refresh</p>}
-      {loading && <p>Fetching Order</p>}
+      {error && <p className="ui-state">Faced a server error. Please refresh</p>}
+      {loading && <p className="ui-state">Fetching Order</p>}
       {!loading && order?._id && (
-        <Flex className="flex-col lg:flex-row">
-          <Flex
-            align={'center'}
-            width={'full'}
-            justify={'between'}
-            className=" p-2 rounded-md mb-2 shadow-md font-poppins  border-[#283891] border-solid border-2 h-fit"
-          >
-            <Flex direction={'column'} className="ml-2 w-[90vw] lg:w-[30vw]">
-              <p className="font-bold">Cart Items</p>
-              <div className="">
-                {order?.cart_id.cartItems.map((cartItem) => {
-                  const medicine =
-                    cartItem.medicine_id &&
-                    typeof cartItem.medicine_id !== 'string'
-                      ? cartItem.medicine_id
-                      : null;
-                  const medicineKey =
-                    typeof cartItem.medicine_id === 'string'
-                      ? cartItem.medicine_id
-                      : medicine?._id ?? cartItem._id;
+        <div className="w-full flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+          <section className="flex flex-col gap-3 min-w-0 lg:flex-[3]">
+            <h2 className="t-title">Cart Items</h2>
+            <div className="rounded-[14px] border-[1.5px] border-[#283891] px-4 py-1">
+              {order?.cart_id.cartItems.map((cartItem) => {
+                const medicine =
+                  cartItem.medicine_id &&
+                  typeof cartItem.medicine_id !== 'string'
+                    ? cartItem.medicine_id
+                    : null;
+                const medicineKey =
+                  typeof cartItem.medicine_id === 'string'
+                    ? cartItem.medicine_id
+                    : medicine?._id ?? cartItem._id;
 
-                  return (
-                    <div
-                      key={medicineKey}
-                      className="flex items-center border-b-[1px] border-gray-400 mt-3"
-                    >
+                return (
+                  <div
+                    key={medicineKey}
+                    className="flex gap-3 py-3 items-start border-b border-gray-400 last:border-b-0"
+                  >
                     <Image
-                      width={70}
-                      height={70}
+                      width={64}
+                      height={64}
                       src={
                         'https://res.cloudinary.com/dsuiwxwkg/image/upload/v1727873184/medicine_883407_jolgrg.png'
                       }
                       alt="medicine"
+                      className="w-16 h-16 rounded-xl object-cover shrink-0"
                     />
-                    <Box>
-                      <p>
-                        <span className="text-gray-500 font-bold">
-                          Generic{' '}
-                        </span>{' '}
-                        {medicine?.name ?? 'Unknown'}
-                      </p>
-
-                      <p>
-                        <span className="text-gray-500 font-bold">Brand </span>
-                        {medicine?.brand ?? 'Unknown'}
-                      </p>
-
-                      <p>
-                        <span className="text-gray-500 font-bold">
-                          Quantity{' '}
-                        </span>
-                        {cartItem.quantity}
-                      </p>
-                    </Box>
+                    <div className="flex-1 min-w-0 flex flex-wrap gap-x-6 gap-y-2">
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <p className="t-cap t-muted">Generic</p>
+                        <p className="t-body">{medicine?.name ?? 'Unknown'}</p>
+                      </div>
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <p className="t-cap t-muted">Brand</p>
+                        <p className="t-body">{medicine?.brand ?? 'Unknown'}</p>
+                      </div>
+                      <div className="flex flex-col gap-0.5">
+                        <p className="t-cap t-muted">Quantity</p>
+                        <p className="t-body t-num">{cartItem.quantity}</p>
+                      </div>
                     </div>
-                  );
-                })}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+          <aside className="flex flex-col gap-6 min-w-0 lg:flex-[2] lg:max-w-[360px]">
+            <Timeline
+              currentStatus={order?.status as IStatusOrder}
+              getStatusInfo={getStatusInfo as IGetOrderStatusInfo}
+              mainStatuses={mainStatuses}
+              finalStatuses={finalStatuses}
+            ></Timeline>
+            {order?.status === 'Order Placed' && !cancellationPrompt && (
+              <button
+                type="button"
+                onClick={handleCancelOrder}
+                className="ui-btn bg-red-900"
+              >
+                Cancel Order
+              </button>
+            )}
+            {cancellationPrompt && (
+              <div className="flex flex-col gap-3">
+                <p className="t-sub">
+                  Are you sure you want to cancel this order?
+                </p>
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={handleYes}
+                    className="ui-btn flex-1 bg-indigo-900"
+                  >
+                    {loadingYes ? (
+                      <Image
+                        className="w-8 h-8 text-white"
+                        src={loader}
+                        alt="loader"
+                      />
+                    ) : (
+                      'Yes'
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNo}
+                    className="ui-btn flex-1 bg-red-900"
+                  >
+                    No
+                  </button>
+                </div>
               </div>
-            </Flex>
-          </Flex>
-          <Timeline
-            currentStatus={order?.status as IStatusOrder}
-            getStatusInfo={getStatusInfo as IGetOrderStatusInfo}
-            mainStatuses={mainStatuses}
-            finalStatuses={finalStatuses}
-          ></Timeline>
-        </Flex>
-      )}
-      {order?.status === 'Order Placed' && !cancellationPrompt && (
-        <Box className="pb-[10vh]">
-          <Box
-            onClick={handleCancelOrder}
-            className="w-[96vw] lg:w-[40vw] m-2 bg-red-900 text-white font-poppins font-bold text-xl p-3 text-center rounded-md cursor-pointer"
-          >
-            Cancel Order
-          </Box>
-        </Box>
-      )}
-      {cancellationPrompt && (
-        <Flex
-          direction={'column'}
-          className="pb-[10vh] w-[96vw]  lg:w-[40vw] items-center"
-        >
-          <p className="font-bold text-xl">
-            Are you sure you want to cancel this order?
-          </p>
-          <Flex width={'100%'}>
-            <Box
-              onClick={handleYes}
-              className="w-1/2 m-2 bg-indigo-900 text-white font-poppins font-bold text-xl p-3 text-center rounded-md cursor-pointer"
-            >
-              {loadingYes ? (
-                <Image
-                  className="w-[2rem] h-[2rem] text-white"
-                  src={loader}
-                  alt="loader"
-                />
-              ) : (
-                'Yes'
-              )}
-            </Box>
-            <Box
-              onClick={handleNo}
-              className="w-1/2 m-2 bg-red-900 text-white font-poppins font-bold text-xl p-3 text-center rounded-md cursor-pointer"
-            >
-              No
-            </Box>
-          </Flex>
-        </Flex>
+            )}
+          </aside>
+        </div>
       )}
     </>
   );

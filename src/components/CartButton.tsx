@@ -9,14 +9,14 @@ const CartButton: React.FC<CartButtonProps> = () => {
   const cart = useAppSelector((state) => state.addToCart.items);
 
   return (
-    <Box className="absolute bottom-0 mb-2">
+    <Box className="w-full">
       <Flex
         justify={'center'}
-        className="w-[96vw] bg-primary flex text-white font-poppins font-medium p-3 text-xl rounded-md"
+        className="w-full h-[52px] items-center px-5 bg-primary flex text-white text-base leading-6 font-semibold rounded-xl"
       >
         <p className="w-1/2 text-end pr-2">Cart</p>
         <p>|</p>
-        <p className="w-1/2 text-start pl-2">
+        <p className="w-1/2 text-start pl-2 t-num">
           {Object.values(cart).reduce(
             (accumulator, currentValue) =>
               accumulator + currentValue.price * currentValue.quantity,

@@ -7,12 +7,12 @@ type pageProps = object;
 
 const page: React.FC<pageProps> = () => {
   return (
-    <div className="p-[2vw] lg:p-0 relative w-full lg:flex pb-[9vh]">
-      <div className="lg:w-1/2 lg:p-2">
+    <div className="ui-page pb-24 lg:pb-0 lg:flex lg:flex-row lg:items-start lg:gap-8">
+      <div className="flex flex-col gap-6 min-w-0 lg:flex-1">
         <PastOrdersList></PastOrdersList>
         <PastTestOrdersList></PastTestOrdersList>
       </div>
-      <div className="lg:w-1/2 lg:p-2">
+      <div className="min-w-0 lg:flex-1">
         <PastAppointmentsList />
       </div>
     </div>

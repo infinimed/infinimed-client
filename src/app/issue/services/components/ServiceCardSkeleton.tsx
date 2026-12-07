@@ -10,14 +10,12 @@ const ServiceCardSkeleton: React.FC<{
       <div
         key={i}
         aria-hidden
-        className="relative flex flex-col my-3 mx-2 bg-white shadow-sm border border-slate-200 rounded-lg w-[95vw] sm:w-[33vw] lg:w-[30%] animate-pulse"
+        className="ui-flat overflow-hidden flex flex-col min-w-0 animate-pulse"
       >
-        <div className="p-2.5 aspect-video w-full">
-          <div className="h-full w-full rounded-md bg-gray-200" />
-        </div>
-        <div className="p-4 flex items-center justify-between gap-2">
-          <div className="h-6 w-2/3 rounded bg-gray-200" />
-          {showPrice && <div className="h-6 w-16 rounded bg-gray-200" />}
+        <div className="aspect-[16/10] w-full bg-gray-200" />
+        <div className="p-3 flex flex-col gap-1">
+          <div className="h-[22px] w-2/3 rounded bg-gray-200" />
+          {showPrice && <div className="h-[22px] w-16 rounded bg-gray-200" />}
         </div>
       </div>
     ))}

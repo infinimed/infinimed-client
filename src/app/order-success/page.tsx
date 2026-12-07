@@ -1,6 +1,7 @@
 // import Lottie from 'react-lottie';
 'use client';
 import React from 'react';
+import { Check } from 'lucide-react';
 // import * as successAnimation from '@/assets/success-animation.json';
 import { clearCart } from '@/lib/features/cart/addToCart';
 import { useAppDispatch } from '@/lib/hooks';
@@ -19,11 +20,15 @@ const Page: React.FC<pageProps> = () => {
   const dispatch = useAppDispatch();
   dispatch(clearCart());
   return (
-    <div className="p-[2vw] relative w-full h-[60vh] flex items-center">
-      <div className="w-full flex justify-center">
-        <p className="font-poppins text-2xl">We have received your order.</p>
+    <>
+      <div
+        aria-hidden="true"
+        className="w-[72px] h-[72px] rounded-full bg-[#283b77] text-white flex items-center justify-center"
+      >
+        <Check size={32} strokeWidth={2.5} />
       </div>
-    </div>
+      <p className="t-display">We have received your order.</p>
+    </>
   );
 };
 export default Page;

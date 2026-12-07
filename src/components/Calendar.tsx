@@ -37,10 +37,10 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         onClick={() => setIsOpen((prev) => !prev)}
         readOnly
         placeholder="Select Date"
-        className="w-full px-4 py-1 border h-14 text-xl border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="ui-input cursor-pointer focus:ring-blue-500"
       />
       {isOpen && (
-        <div className="absolute z-10 bg-white shadow-lg rounded-lg mt-2">
+        <div className="absolute z-10 mt-2 p-2 ui-card">
           <DayPicker
             mode="single"
             selected={selectedDate}

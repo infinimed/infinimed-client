@@ -27,32 +27,33 @@ const TestCard: React.FC<TestCardProps> = ({ test }) => {
   );
 
   return (
-    <div className="w-[45vw] lg:w-[15vw] h-full flex flex-col bg-white border border-gray-200 rounded-lg shadow-lg">
+    <div className="ui-flat overflow-hidden h-full min-w-0 flex flex-col">
       <Link href={`/test/${test._id}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          className="w-full aspect-square object-cover rounded-t-lg"
+          className="w-full aspect-square object-cover"
           src={test.image || TEST_FALLBACK_IMAGE}
           alt={test.name}
         />
       </Link>
-      <div className="p-5 w-full flex-1 flex flex-col bg-white rounded-b-lg">
-        <Link href={`/test/${test._id}`} className="flex-1 flex flex-col">
-          <h5 className="mb-2 text-xl font-bold tracking-tight text-gray-900 break-words">
-            {test.name}
-          </h5>
-          <p className="mb-3 font-normal text-gray-700">
-            {test.test_category?.name}
-          </p>
-          <p className="mt-auto font-poppins font-bold text-xl mb-4">
-            {testPrice(test)}Tk
-          </p>
+      <div className="p-3 w-full min-w-0 flex-1 flex flex-col gap-2 bg-white">
+        <Link
+          href={`/test/${test._id}`}
+          className="flex-1 min-w-0 flex flex-col gap-2"
+        >
+          <div className="min-w-0 flex flex-col gap-0.5">
+            <h5 className="t-sub truncate text-gray-900">{test.name}</h5>
+            <p className="t-cap font-normal t-muted truncate">
+              {test.test_category?.name}
+            </p>
+          </div>
+          <p className="mt-auto t-sub t-num">{testPrice(test)} Tk</p>
         </Link>
 
         <button
           type="button"
           onClick={() => dispatch(addToCart(testCartItem(test, inCart ? -1 : 1)))}
-          className={`w-full px-3 py-2 text-lg font-poppins text-center rounded-lg border-2 border-primary ${
+          className={`ui-btn ui-btn-sm w-full border-[1.5px] border-primary ${
             inCart ? 'bg-white text-primary' : 'bg-primary text-white'
           }`}
         >

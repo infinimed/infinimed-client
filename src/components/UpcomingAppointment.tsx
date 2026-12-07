@@ -1,5 +1,4 @@
 'use client';
-import { Box, Flex } from '@radix-ui/themes';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -33,59 +32,53 @@ const UpcomingAppointment: React.FC<PastOrdersListProps> = () => {
   }, [isLoggedIn]);
 
   return (
-    <div className="w-full mt-4 ">
-      {error && <p>Failed to fetch Upcoming Appointment please try again</p>}
-      <h2 className="font-poppins text-xl mb-2 font-bold">
+    <div
+      className={`w-full flex-col gap-3 ${
+        orders.length > 0 || error ? 'flex' : 'hidden'
+      }`}
+    >
+      {error && (
+        <p className="ui-state">
+          Failed to fetch Upcoming Appointment please try again
+        </p>
+      )}
+      <h2 className="t-title empty:hidden">
         {orders.length > 0 && 'Upcoming Appointment'}
       </h2>
-      <Box className="">
+      <div className="flex flex-col gap-3 empty:hidden">
         {isLoggedIn &&
           Object.values(orders).map((item: IUpcomingAppointment) => {
             return (
               <Link
                 key={item?._id}
                 href={`/past-orders/appointment/${item?._id}`}
+                className="ui-card p-3 lg:p-4 flex items-center gap-3 lg:gap-4 w-full lg:max-w-[560px]"
               >
-                <Flex
-                  align={'center'}
-                  // width={'full'}
-                  justify={'between'}
-                  className="border-2 p-2 rounded-md mb-2 shadow-md lg:w-2/3 w-full"
-                >
-                  <Flex className="items-center">
-                    <Image
-                      src={
-                        'https://res.cloudinary.com/dsuiwxwkg/image/upload/v1727873184/medicine_883407_jolgrg.png'
-                      }
-                      className="lg:w-[5vw] w-auto h-fit"
-                      width={50}
-                      height={50}
-                      alt="cart-item"
-                    ></Image>
-                    <div className="ml-2">
-                      <p className="font-poppins font-bold">
-                        {item?.issue_id?.service_id?.sub_category?.name}{' '}
-                        {item?.issue_id?.service_id?.name}
-                      </p>
-                      <p className="font-poppins">
-                        <span className="text-gray-700 font-bold">
-                          Date and Time
-                        </span>{' '}
-                        <br />
-                        {new Date(item?.apt_time).toLocaleString('en-GB')}
-                        <br />
-                      </p>
-                    </div>
-                  </Flex>
+                <Image
+                  src={
+                    'https://res.cloudinary.com/dsuiwxwkg/image/upload/v1727873184/medicine_883407_jolgrg.png'
+                  }
+                  className="ui-thumb"
+                  width={50}
+                  height={50}
+                  alt="cart-item"
+                ></Image>
+                <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <p className="t-sub truncate">
+                    {item?.issue_id?.service_id?.sub_category?.name}{' '}
+                    {item?.issue_id?.service_id?.name}
+                  </p>
+                  <p className="t-cap t-muted">Date and Time</p>
+                  <p className="t-body t-num">
+                    {new Date(item?.apt_time).toLocaleString('en-GB')}
+                  </p>
+                </div>
 
-                  <div className="lg:block hidden rounded-full bg-[#283b77] lg:py-0.5 lg:px-2.5 py-0.5  px-2 pl-2 pr-2 border border-transparent text-base text-white font-poppins transition-all shadow-lg justify-center text-center">
-                    {item?.status}
-                  </div>
-                </Flex>
+                <span className="ui-pill">{item?.status}</span>
               </Link>
             );
           })}
-      </Box>
+      </div>
     </div>
   );
 };

@@ -3,6 +3,8 @@
 import { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import NavbarTop from '@/components/desktop/NavbarTop';
+import SideNavbar from '@/components/desktop/SideNavbar';
 
 export const metadata: Metadata = {
   title: 'Issue',
@@ -14,7 +16,13 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <Suspense>
-      <>{children}</>
+      <NavbarTop></NavbarTop>
+      <div className="ui-side">
+        <SideNavbar></SideNavbar>
+      </div>
+      <div className="ui-main">
+        <>{children}</>
+      </div>
     </Suspense>
   );
 }

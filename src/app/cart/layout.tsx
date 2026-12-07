@@ -6,7 +6,8 @@ import { useAppSelector } from '@/lib/hooks';
 
 import { changeOrderFormat } from '@/lib/utils/changeOrderFormat.processing';
 import { createOrder } from '@/services/createOrder';
-import { Box, Flex } from '@radix-ui/themes';
+import { OrderTotals } from '@/components/OrderItemList';
+import SelectAreaOrder from '@/components/SelectAreaOrder';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ReactNode, useState } from 'react';
@@ -55,47 +56,55 @@ export default function Layout({ children }: { children: ReactNode }) {
     <>
       <NavbarTop></NavbarTop>
 
-      <div className="hidden lg:block w-[20vw] fixed h-full border-gray-300 border-r-[1px]">
+      <div className="ui-side">
         <SideNavbar></SideNavbar>
       </div>
-      <div className="lg:w-[70vw] lg:ml-[25vw] lg:mt-[50px]">
-        <div className="relative flex flex-col items-center">
-          <Topbar
-            title="Cart"
-            leftIcon={<IoIosArrowBack fontSize={'24px'} />}
-          ></Topbar>
+      <div className="ui-main">
+        <Topbar
+          title="Cart"
+          leftIcon={<IoIosArrowBack fontSize={'24px'} />}
+        ></Topbar>
+        <div className="ui-page pb-24 lg:pb-0 lg:flex lg:flex-row lg:gap-8 lg:items-start">
           <>{children}</>
+          <aside className="w-full min-w-0 flex flex-col gap-6 lg:flex-[2] lg:max-w-[380px]">
+            <OrderTotals></OrderTotals>
+            <div className="flex flex-col gap-3">
+              <SelectAreaOrder></SelectAreaOrder>
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => router.push('add-area')}
+                  className="flex-1 ui-btn ui-btn-outline px-2 text-[15px] bg-white text-[#283b77] border-[#283b77]"
+                >
+                  Change Area
+                </button>
+                <button
+                  type="button"
+                  onClick={handleOrderMore}
+                  className="flex-1 ui-btn ui-btn-outline px-2 text-[15px] bg-white text-[#283b77] border-[#283b77]"
+                >
+                  Order more
+                </button>
+              </div>
+            </div>
+            {error && <div className="text-sm text-red-600">{error}</div>}
+            <button
+              type="button"
+              onClick={handlePlaceOrder}
+              className="ui-btn bg-[#283b77] text-white"
+            >
+              {loading ? (
+                <Image
+                  className="w-8 h-8 text-white"
+                  src={loader}
+                  alt="loader"
+                />
+              ) : (
+                <p>Place Order</p>
+              )}
+            </button>
+          </aside>
         </div>
-        <Box className="pb-[10vh] lg:p-0">
-          <Box
-            onClick={() => router.push('add-area')}
-            className="w-[96vw] lg:w-[35vw] m-2 lg:m-0 lg:mt-1 bg-white text-[#283b77] border-solid border-2 border-[#283b77] font-poppins font-bold text-xl p-3 text-center rounded-md mb-2"
-          >
-            Change Area
-          </Box>
-          <Box
-            onClick={handleOrderMore}
-            className="w-[96vw] lg:w-[35vw] m-2 lg:m-0 lg:mt-1 bg-white text-[#283b77] border-solid border-2 border-[#283b77] font-poppins font-bold text-xl p-3 text-center rounded-md mb-2"
-          >
-            Order more
-          </Box>
-          <div>{error}</div>
-          <Flex
-            onClick={handlePlaceOrder}
-            justify={'center'}
-            className="w-[96vw] lg:w-[35vw] lg:m-0 lg:mt-1 bg-[#283b77] text-white font-poppins font-bold text-xl p-3 text-center rounded-md cursor-pointer m-auto justify-center"
-          >
-            {loading ? (
-              <Image
-                className="w-[2rem] h-[2rem] text-white"
-                src={loader}
-                alt="loader"
-              />
-            ) : (
-              <p>Place Order</p>
-            )}
-          </Flex>
-        </Box>
       </div>
     </>
   );

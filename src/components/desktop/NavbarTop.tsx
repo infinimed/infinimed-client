@@ -14,19 +14,19 @@ type NavbarTopProps = {
 
 const NavbarTop: React.FC<NavbarTopProps> = () => {
   return (
-    <div className="hidden lg:block fixed top-0 left-0 w-full h-[66px] px-4 bg-white z-20 shadow-sm">
-      <Flex className="h-full" justify={'between'} align={'center'}>
-        <Link href={'/'}>
+    <div className="hidden lg:block fixed top-0 left-0 w-full h-16 px-6 bg-white z-20 border-b border-gray-200">
+      <Flex className="h-full gap-6" justify={'between'} align={'center'}>
+        <Link href={'/'} className="shrink-0">
           <Image
             src="https://res.cloudinary.com/dgayarw1f/image/upload/v1730292454/dvhuah5tzhgysxl2lxds.png"
-            width={50}
-            height={50}
-            className="ml-2"
+            width={40}
+            height={40}
+            className="w-10 h-10 object-contain"
             alt=""
           ></Image>
           <p></p>
         </Link>
-        <p className="font-bold font-poppins">
+        <p className="text-[13px] leading-[18px] font-semibold text-gray-700 shrink-0">
           Hello,
           <br /> Welcome to IM Health
         </p>
@@ -34,7 +34,7 @@ const NavbarTop: React.FC<NavbarTopProps> = () => {
         <SelectArea></SelectArea>
 
         <SearchBarSpecific></SearchBarSpecific>
-        <Flex className="w-[12vw]" justify={'between'} align={'center'}>
+        <Flex className="gap-3 shrink-0" justify={'between'} align={'center'}>
           <CartIconTopbar></CartIconTopbar>
           <NotificationIcon></NotificationIcon>
           <ProfilePicture></ProfilePicture>

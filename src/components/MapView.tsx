@@ -69,11 +69,11 @@ const LocationMap: React.FC<Props> = ({
   );
 
   return (
-    <div style={{ height: '400px', width: '100%', marginTop: '1rem' }}>
+    <div className="w-full h-[280px] lg:h-[480px] rounded-[14px] overflow-hidden">
       <MapContainer
         center={[latitude, longitude]}
         zoom={15}
-        style={{ height: '100%', width: '100%' }}
+        className="w-full h-full"
       >
         <ClickHandler />
         <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />

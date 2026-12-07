@@ -1,17 +1,14 @@
-import OrderItemList from '@/components/OrderItemList';
-import SelectAreaOrder from '@/components/SelectAreaOrder';
+import { OrderItems } from '@/components/OrderItemList';
 import React from 'react';
 
 type pageProps = object;
 
+// The totals, area and action buttons sit in the layout's aside column.
 const page: React.FC<pageProps> = () => {
   return (
-    <div className="p-[2vw] lg:p-0 relative w-full">
-      <div className="w-full lg:w-1/2">
-        <p className="font-poppins text-xl font-bold">Order Details</p>
-        <OrderItemList></OrderItemList>
-        <SelectAreaOrder></SelectAreaOrder>
-      </div>
+    <div className="w-full min-w-0 flex flex-col gap-3 lg:flex-[3]">
+      <p className="t-title">Order Details</p>
+      <OrderItems></OrderItems>
     </div>
   );
 };

@@ -25,20 +25,20 @@ const SavedAreas: React.FC<SavedAreasProps> = () => {
   // const area = useAppSelector((state) => state.area);
 
   return (
-    <div className="mt-4 font-poppins">
-      <p className="text-xl mb-5 font-bold">Saved Areas</p>
-      <Box className="w-full">
+    <div className="flex flex-col gap-3">
+      <p className="t-title">Saved Areas</p>
+      <Box className="w-full flex flex-col gap-3">
         {data.map((item) => (
           <Flex
             justify={'center'}
             width={'full'}
             direction={'column'}
             align={'start'}
-            className={`${item._id === selected ? 'border-[#283b77]' : 'border-gray-400'}  border-2 p-2 rounded-md mb-2 shadow-md`}
+            className={`${item._id === selected ? 'border-[#283b77]' : 'border-gray-400'} ui-card border-[1.5px] p-3 gap-0.5`}
             key={item._id}
           >
-            <p className="">{item.label}</p>
-            <p className="">{item.details}</p>
+            <p className="t-sub">{item.label}</p>
+            <p className="t-body t-muted">{item.details}</p>
           </Flex>
         ))}
       </Box>

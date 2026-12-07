@@ -70,7 +70,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        poppins: ['Poppins-regular', 'sans-serif'],
+        poppins: ['Poppins', 'system-ui', 'sans-serif'],
+        sans: ['Poppins', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         xs: ['0.75rem', { lineHeight: '1rem' }],

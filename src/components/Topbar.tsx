@@ -12,22 +12,32 @@ const Topbar = ({ leftIcon, title, rightIcon }: TopbarProps) => {
   const router = useRouter();
 
   return (
-    <div className="w-screen lg:w-full flex items-center justify-between h-20 px-4 bg-white shadow-sm font-poppins">
+    <div className="w-full flex items-center justify-between h-14 px-2 bg-white border-b border-gray-100 lg:h-auto lg:px-0 lg:pb-6 lg:border-0 lg:justify-start lg:gap-2">
       {/* Left Icon Section */}
-      <div
-        onClick={() => {
-          router.back();
-        }}
-        className="w-12 flex justify-start"
-      >
-        {leftIcon ? <div>{leftIcon}</div> : <div></div>}
+      {leftIcon ? (
+        <button
+          type="button"
+          aria-label="Back"
+          onClick={() => {
+            router.back();
+          }}
+          className="w-11 h-11 flex items-center justify-center rounded-full lg:-ml-3 hover:bg-gray-100"
+        >
+          {leftIcon}
+        </button>
+      ) : (
+        <div className="w-11 lg:hidden"></div>
+      )}
+
+      <div className="flex-1 min-w-0 flex justify-center lg:justify-start">
+        {title && (
+          <h1 className="text-[17px] leading-6 font-semibold truncate lg:text-[24px] lg:leading-8 lg:tracking-[-0.01em]">
+            {title}
+          </h1>
+        )}
       </div>
 
-      <div className="flex-1 flex justify-center">
-        {title && <h1 className="text-lg font-semibold">{title}</h1>}
-      </div>
-
-      <div className="w-12 flex justify-end">
+      <div className="min-w-11 shrink-0 flex justify-end pl-1 lg:hidden">
         {rightIcon ? <div>{rightIcon}</div> : <div></div>}
       </div>
     </div>

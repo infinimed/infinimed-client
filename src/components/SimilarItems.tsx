@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Text } from '@radix-ui/themes';
+import { Button } from '@radix-ui/themes';
 import React from 'react';
 import * as subServiceList from '@/data/service.json';
 // import { ISubservice } from '@/interfaces/ISubservice';
@@ -15,66 +15,47 @@ const SimilarItems: React.FC<SimilarItemsProps> = ({ serviceSlug }) => {
     subServiceList;
 
   return (
-    <>
-      <p className="font-poppins font-bold text-lg ml-3">
+    <section className="flex flex-col gap-3 w-full min-w-0">
+      <p className="t-title">
         {data[serviceSlug as string] && 'Similar Items'}
       </p>
-      <Flex
-        justify={'start'}
-        align={'center'}
-        className="w-full overflow-scroll no-scrollbar mt-3 h-full"
-      >
+      <div className="flex items-stretch gap-3 w-full overflow-x-auto no-scrollbar lg:gap-4">
         {data[serviceSlug as string] &&
           data[serviceSlug as string]
             .slice(0, 4)
             .map((service: { [key: string]: string | number }) => (
-              <Box
-                className="w-[45vw] sm:w-[33vw] lg:w-[22vw] ml-3 mt-3 drop-shadow-lg"
+              <Link
                 key={service.id}
+                href={`/issue?sub-service=${service.id}`}
+                className="ui-flat overflow-hidden flex flex-col flex-none w-[164px] lg:w-[200px]"
               >
-                <Link href={`/issue?sub-service=${service.id}`}>
-                  <Flex
-                    direction={'column'}
-                    className="w-[45vw] lg:w-full h-fit justify-start items-end relative"
-                  >
-                    <Image
-                      width={200}
-                      height={200}
-                      className="w-[45vw] lg:w-full h-auto rounded-lg"
-                      alt="service"
-                      src={service.image as string}
-                    />
-                    <Flex
-                      justify={'between'}
-                      className="flex w-[45vw] lg:w-full pb-6 text-start justify-between items-center mt-3 pl-2 pr-2"
-                    >
-                      <Text
-                        as="p"
-                        weight={'bold'}
-                        className="text-black text-md font-poppins w-2/3"
-                      >
-                        {service.subserviceName}
-                      </Text>
-                      <Button className="w-1/3 rounded-full">+</Button>
-                    </Flex>
-                  </Flex>
-                </Link>
-              </Box>
+                <Image
+                  width={200}
+                  height={200}
+                  className="w-full h-24 lg:h-[110px] object-cover"
+                  alt="service"
+                  src={service.image as string}
+                />
+                <div className="flex items-center justify-between gap-2 py-2 pr-2 pl-3">
+                  <p className="text-black text-[13px] leading-[18px] font-semibold truncate min-w-0">
+                    {service.subserviceName}
+                  </p>
+                  <Button className="!w-11 !h-9 !p-0 !rounded-full shrink-0">
+                    +
+                  </Button>
+                </div>
+              </Link>
             ))}
-        <div className=" w-[45vw] lg:w-fit sm:w-[33vw] mr-3 mt-3 drop-shadow-lg h-full lg:hidden">
-          <Link href={(serviceSlug || '') as Url}>
-            <Flex
-              direction={'column'}
-              className="w-[45vw] lg:w-fit h-full justify-center items-center relative"
-            >
-              <p className="font-poppins font-semibold text-danger text-2xl lg:w-0 ">
-                See More
-              </p>
-            </Flex>
+        <div className="flex-none flex items-center px-2 lg:hidden">
+          <Link
+            href={(serviceSlug || '') as Url}
+            className="ui-link text-danger"
+          >
+            See More
           </Link>
         </div>
-      </Flex>
-    </>
+      </div>
+    </section>
   );
 };
 export default SimilarItems;

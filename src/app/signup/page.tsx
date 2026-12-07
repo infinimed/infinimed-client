@@ -13,6 +13,7 @@ import { useAppDispatch } from '@/lib/hooks';
 import { setIsLoggedIn } from '@/lib/features/auth/isLoggedIn';
 import Image from 'next/image';
 import loader from '@/assets/loader.svg';
+import { X } from 'lucide-react';
 
 const options = [
   {
@@ -96,56 +97,73 @@ export default function SignupPage() {
 
   return (
     <Suspense>
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div className="max-w-md w-[95vw] space-y-8 p-8 bg-white rounded-xl shadow-lg">
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900 text-center">
-            Create your account
-          </h2>
-          <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-            <div className="rounded-md shadow-sm space-y-4">
-              <Input
-                onChange={(e: React.FormEvent<HTMLInputElement>) =>
-                  setName(e.currentTarget.value)
-                }
-                className="h-14 text-xl "
-                type="name"
-                placeholder="Name"
-              />
-              <SelectComponent
-                handleChange={(e) => setGender(e)}
-                options={options}
-                placeholder="Select Gender"
-              />
-              <div>
-                <label htmlFor="dob" className="sr-only">
-                  Date of Birth
-                </label>
-                <DatePicker
-                  selectedDate={dob}
-                  onDateChange={setDob}
-                  allowPastDates={true}
+      <div className="ui-modal-backdrop">
+        <div
+          className="ui-modal lg:max-w-[440px]"
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => router.back()}
+            className="hidden lg:flex absolute top-4 right-4 w-11 h-11 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+          >
+            <X size={22} />
+          </button>
+          <div className="ui-form mx-auto px-6 pt-16 pb-24 lg:p-0">
+            <h2 className="t-display lg:text-[20px] lg:leading-7 lg:pr-10 text-gray-900">
+              Create your account
+            </h2>
+            <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
+              <div className="flex flex-col gap-4">
+                <Input
+                  onChange={(e: React.FormEvent<HTMLInputElement>) =>
+                    setName(e.currentTarget.value)
+                  }
+                  className="h-[52px] px-4 rounded-xl border-gray-300 bg-white text-base leading-6 shadow-none placeholder:text-gray-500 focus-visible:ring-2 focus-visible:ring-indigo-900/20 focus-visible:border-indigo-900"
+                  type="name"
+                  placeholder="Name"
                 />
-              </div>
-            </div>
-            <div>
-              <div>{error}</div>
-              <Button
-                type="submit"
-                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-900 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-                disabled={loading ? true : false}
-              >
-                {loading ? (
-                  <Image
-                    className="w-[2rem] h-[2rem] text-white"
-                    src={loader}
-                    alt="loader"
+                {/* select trigger / date trigger are sized from here: their components take no className */}
+                <div className="[&>button]:!h-[52px] [&>button]:!mb-0 [&>button]:!px-4 [&>button]:!rounded-xl [&>button]:!border-gray-300 [&>button]:!text-base">
+                  <SelectComponent
+                    handleChange={(e) => setGender(e)}
+                    options={options}
+                    placeholder="Select Gender"
                   />
-                ) : (
-                  'Create Account'
-                )}
-              </Button>
-            </div>
-          </form>
+                </div>
+                <div className="[&_input]:!h-[52px] [&_input]:!px-4 [&_input]:!py-0 [&_input]:!rounded-xl [&_input]:!text-base">
+                  <label htmlFor="dob" className="sr-only">
+                    Date of Birth
+                  </label>
+                  <DatePicker
+                    selectedDate={dob}
+                    onDateChange={setDob}
+                    allowPastDates={true}
+                  />
+                </div>
+              </div>
+              <div className="flex flex-col gap-2">
+                <div className="t-body empty:hidden">{error}</div>
+                <Button
+                  type="submit"
+                  className="w-full bg-indigo-900 hover:bg-blue-700 focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                  disabled={loading ? true : false}
+                >
+                  {loading ? (
+                    <Image
+                      className="w-8 h-8 text-white"
+                      src={loader}
+                      alt="loader"
+                    />
+                  ) : (
+                    'Create Account'
+                  )}
+                </Button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </Suspense>

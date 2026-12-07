@@ -11,7 +11,7 @@ import Skeleton from './Skeleton';
 const PAGE_SIZE = 10;
 
 const CardSkeleton = () => (
-  <div className="w-[45vw] lg:w-[15vw]">
+  <div className="w-full min-w-0">
     <Skeleton variant="card" className="w-full h-auto" />
   </div>
 );
@@ -107,7 +107,7 @@ const TestBrowser: React.FC = () => {
       type="button"
       key={value || 'all'}
       onClick={() => setParams((prev) => ({ ...prev, category: value, page: 1 }))}
-      className={`rounded-full py-0.5 px-2.5 border border-[#283b77] text-base font-poppins shadow-lg ${
+      className={`ui-chip border border-[#283b77] ${
         category === value ? 'bg-[#283b77] text-white' : 'bg-white text-[#283b77]'
       }`}
     >
@@ -117,10 +117,10 @@ const TestBrowser: React.FC = () => {
 
   return (
     <>
-      <Box className="mt-2 rounded-full shadow-lg m-auto w-[94vw] lg:w-[70vw]">
+      <Box className="ui-search w-full">
         <TextField.Root
           radius="full"
-          className="h-9 rounded-full font-poppins"
+          className="!h-full w-full rounded-full !shadow-none !bg-transparent text-sm"
           size="3"
           placeholder="Search for a test"
           value={query}
@@ -133,29 +133,29 @@ const TestBrowser: React.FC = () => {
       </Box>
 
       {categories.length > 1 && (
-        <div className="w-[90vw] lg:w-full flex flex-wrap gap-3 mt-4">
+        <div className="w-full flex flex-wrap items-center gap-2">
           {chip('', 'All')}
           {categories.map((c) => chip(c._id, c.name))}
         </div>
       )}
 
-      <div className="w-[100vw] lg:w-full mt-3 pb-20">
+      <div className="w-full flex flex-col gap-3 lg:gap-4">
         {error && (
-          <p className="w-full text-center text-red-600 font-poppins">
+          <p className="ui-state text-red-600">
             Faced a server error. Please refresh
           </p>
         )}
         {!loading && !error && tests.length === 0 && (
-          <p className="w-full text-center font-poppins text-gray-600 mt-6">
+          <p className="ui-state text-gray-600">
             {searchTerm
               ? `No tests match "${searchTerm}".`
               : 'No tests are available here yet. IM Health is working on it.'}
           </p>
         )}
 
-        <div className="grid grid-cols-[repeat(2,45vw)] lg:grid-cols-[repeat(auto-fill,15vw)] auto-rows-fr justify-evenly lg:justify-start gap-y-3 lg:gap-4 lg:p-2">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-[repeat(auto-fill,minmax(170px,1fr))] lg:gap-4 auto-rows-fr">
           {tests.map((test) => (
-            <div key={test._id} className="h-full">
+            <div key={test._id} className="h-full min-w-0">
               <TestCard test={test} />
             </div>
           ))}

@@ -3,7 +3,6 @@
 import Topbar from '@/components/Topbar';
 import { IoIosArrowBack } from 'react-icons/io';
 import React, { useEffect, useState } from 'react';
-import { Flex } from '@radix-ui/themes';
 import Link from 'next/link';
 import Image from 'next/image';
 import { config } from '@/config';
@@ -97,74 +96,72 @@ const RadioButtonList: React.FC = () => {
         leftIcon={<IoIosArrowBack fontSize={'24px'} />}
         rightIcon={<CartIconTopbar></CartIconTopbar>}
       />
-      <SearchBar
-        visibility={true}
-        searchEndPoint={`/service/${sub_category_id}`}
-      />
-      <Flex
-        wrap={'wrap'}
-        align={'start'}
-        justify={'center'}
-        className="min-h-screen lg:min-h-full lg:w-[70vw] w-full p-4 pb-[8vh]"
-      >
-        {error && <p>Faced a server error. Please refresh</p>}
-        {loading && <ServiceCardSkeleton showPrice={true} />}
+      <div className="ui-page pt-4 lg:pt-0 gap-4 pb-24 lg:pb-0">
+        <SearchBar
+          visibility={true}
+          searchEndPoint={`/service/${sub_category_id}`}
+        />
+        {error && (
+          <p className="ui-state">Faced a server error. Please refresh</p>
+        )}
         {options.length === 0 && !loading && (
-          <p>
+          <p className="ui-state">
             This service has no sub-service under it yet. IM Health is working
             on it.
           </p>
         )}
-        {!loading &&
-          (searchResults.length > 0
-            ? sortByFrequency(
-                searchResults.map(
-                  (
-                    item: ISubservice & {
-                      sub_category: {
-                        name: string;
-                        category_id?: { name: string };
-                      };
-                    },
-                  ) => ({
-                    label: item.name,
-                    value: item._id,
-                    banner_image: item.banner_image,
-                    price: item.price,
-                    sub_category_name: item?.sub_category?.name,
-                    category_name: item?.sub_category?.category_id?.name || '',
-                  }),
-                ),
-              )
-            : options
-          ).map((option) => (
-            <Link
-              key={option.value}
-              href={`/issue?service_id=${option.value}&service_name=${option.label}&price=${option.price}&sub_category_name=${option.sub_category_name}&category_name=${option.category_name}`}
-              className="relative flex flex-col my-3 mx-2 bg-white shadow-sm border border-slate-200 rounded-lg w-[95vw] sm:w-[33vw] lg:w-[30%] hover:shadow-lg transition-shadow"
-            >
-              <div className="relative p-2.5 aspect-video w-full overflow-hidden rounded-xl bg-clip-border">
-                <Image
-                  width={400}
-                  height={400}
-                  className="h-full w-full object-cover rounded-md"
-                  alt={option.label}
-                  src={option.banner_image}
-                />
-              </div>
-              <div className="p-4">
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <p className="text-slate-800 text-lg font-poppins font-semibold truncate">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] lg:gap-4">
+          {loading && <ServiceCardSkeleton showPrice={true} />}
+          {!loading &&
+            (searchResults.length > 0
+              ? sortByFrequency(
+                  searchResults.map(
+                    (
+                      item: ISubservice & {
+                        sub_category: {
+                          name: string;
+                          category_id?: { name: string };
+                        };
+                      },
+                    ) => ({
+                      label: item.name,
+                      value: item._id,
+                      banner_image: item.banner_image,
+                      price: item.price,
+                      sub_category_name: item?.sub_category?.name,
+                      category_name:
+                        item?.sub_category?.category_id?.name || '',
+                    }),
+                  ),
+                )
+              : options
+            ).map((option) => (
+              <Link
+                key={option.value}
+                href={`/issue?service_id=${option.value}&service_name=${option.label}&price=${option.price}&sub_category_name=${option.sub_category_name}&category_name=${option.category_name}`}
+                className="ui-flat overflow-hidden flex flex-col min-w-0"
+              >
+                <div className="relative aspect-[16/10] w-full">
+                  <Image
+                    width={400}
+                    height={400}
+                    className="h-full w-full object-cover"
+                    alt={option.label}
+                    src={option.banner_image}
+                  />
+                </div>
+                <div className="p-3 flex flex-col gap-1 min-w-0">
+                  <p className="text-slate-800 t-sub truncate">
                     {option.label}
                   </p>
-                  <p className="text-cyan-600 text-lg font-semibold whitespace-nowrap">
-                    {option.price}Tk
+                  <p className="text-cyan-600 t-sub t-num whitespace-nowrap">
+                    {option.price} Tk
                   </p>
                 </div>
-              </div>
-            </Link>
-          ))}
-      </Flex>
+              </Link>
+            ))}
+        </div>
+      </div>
     </>
   );
 };

@@ -32,29 +32,32 @@ const SearchBar: React.FC<SearchBarProps> = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const search = useCallback(async (query: string) => {
-    setLoading(true);
-    setError('');
-    try {
-      const response = await axios.get(
-        `${config.backendURL}/api/search${searchEndPoint}?searchTerm=${encodeURIComponent(query)}`,
-      );
-      // .then((res) => {
-      //   return res.data.map((item: ISubservice) => ({
-      //     label: item.name,
-      //     value: item._id,
-      //     banner_image: item.banner_image,
-      //   }));
-      // });
-      dispatch(setSearchResults(response.data));
-      // console.log(response);
-    } catch (err: unknown) {
-      console.log(err);
-      setError('Failed to fetch place details. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  }, [dispatch, searchEndPoint]);
+  const search = useCallback(
+    async (query: string) => {
+      setLoading(true);
+      setError('');
+      try {
+        const response = await axios.get(
+          `${config.backendURL}/api/search${searchEndPoint}?searchTerm=${encodeURIComponent(query)}`,
+        );
+        // .then((res) => {
+        //   return res.data.map((item: ISubservice) => ({
+        //     label: item.name,
+        //     value: item._id,
+        //     banner_image: item.banner_image,
+        //   }));
+        // });
+        dispatch(setSearchResults(response.data));
+        // console.log(response);
+      } catch (err: unknown) {
+        console.log(err);
+        setError('Failed to fetch place details. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [dispatch, searchEndPoint],
+  );
 
   useEffect(() => {
     if (query.trim() === '') {
@@ -72,11 +75,11 @@ const SearchBar: React.FC<SearchBarProps> = ({
     <>
       <Box
         display={searchBarVisibility || visibility ? 'block' : 'none'}
-        className={`mt-2 rounded-full shadow-lg m-auto ${visibility ? 'w-[94vw] lg:w-[70vw]' : ''}`}
+        className="ui-search w-full"
       >
         <TextField.Root
           radius="full"
-          className={` h-9 rounded-full font-poppins`}
+          className="!h-12 w-full rounded-full !shadow-none"
           size="3"
           placeholder="Search for Medicine and Medical Services"
           onChange={(e) => setQuery(e.target.value)}
@@ -86,8 +89,8 @@ const SearchBar: React.FC<SearchBarProps> = ({
           </TextField.Slot>
         </TextField.Root>
       </Box>
-      {loading ? <p>Loading</p> : <></>}
-      {error ? <p>An Error Occured</p> : <></>}
+      {loading ? <p className="ui-state">Loading</p> : <></>}
+      {error ? <p className="ui-state">An Error Occured</p> : <></>}
     </>
   );
 };

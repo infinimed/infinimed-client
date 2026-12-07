@@ -22,7 +22,9 @@ const OTPForm: React.FC<OTPFormProps> = ({
   const [otp, setOtp] = useState<string[]>(Array(length).fill(''));
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const hiddenOtpRef = useRef<HTMLInputElement | null>(null);
-  const isIOS = typeof navigator !== 'undefined' && /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const isIOS =
+    typeof navigator !== 'undefined' &&
+    /iPhone|iPad|iPod/i.test(navigator.userAgent);
   const [isPasting, setIsPasting] = useState(false);
 
   useEffect(() => {
@@ -51,13 +53,13 @@ const OTPForm: React.FC<OTPFormProps> = ({
   useEffect(() => {
     // Guard: only run in browser and when the API is present
     if (typeof window === 'undefined') return;
-    
+
     // Check if Web OTP API is available
     if (!('OTPCredential' in window)) return;
-    
+
     const ac = new AbortController();
     const timeoutId = window.setTimeout(() => ac.abort(), 60_000); // abort after 60s
-    
+
     // Wrapper for the Web OTP API
     async function getOTPCode() {
       try {
@@ -66,12 +68,12 @@ const OTPForm: React.FC<OTPFormProps> = ({
           otp: { transport: string[] };
           signal: AbortSignal;
         }) => Promise<{ code: string } | null>;
-        
+
         const credential = await getCredential({
           otp: { transport: ['sms'] },
           signal: ac.signal,
         });
-        
+
         const code = credential?.code || '';
         if (code) {
           applyCodeToInputs(code);
@@ -81,10 +83,10 @@ const OTPForm: React.FC<OTPFormProps> = ({
         console.log('Web OTP API error (non-critical):', err);
       }
     }
-    
+
     // Start the OTP retrieval process
     getOTPCode();
-    
+
     return () => {
       window.clearTimeout(timeoutId);
       ac.abort();
@@ -119,7 +121,7 @@ const OTPForm: React.FC<OTPFormProps> = ({
       .getData('text/plain')
       .replace(/\D/g, '')
       .slice(0, length);
-  distributeAndFocus(pastedData, 0);
+    distributeAndFocus(pastedData, 0);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -180,7 +182,7 @@ const OTPForm: React.FC<OTPFormProps> = ({
   // applyCodeToInputs defined above with useCallback
 
   return (
-    <Form.Root onSubmit={handleSubmit}>
+    <Form.Root onSubmit={handleSubmit} className="flex flex-col gap-6">
       {/* Hidden unified input for SMS AutoFill (iOS) and Web OTP API (Android) */}
       <input
         ref={hiddenOtpRef}
@@ -193,11 +195,13 @@ const OTPForm: React.FC<OTPFormProps> = ({
         aria-hidden="true"
         tabIndex={-1}
         onChange={(e) => {
-          const digits = e.currentTarget.value.replace(/\D/g, '').slice(0, length);
+          const digits = e.currentTarget.value
+            .replace(/\D/g, '')
+            .slice(0, length);
           if (digits) applyCodeToInputs(digits);
         }}
       />
-      <div className="flex justify-between mb-3">
+      <div className="flex justify-between">
         {otp.map((data, index) => (
           <OTPInput
             key={index}
@@ -210,12 +214,12 @@ const OTPForm: React.FC<OTPFormProps> = ({
           />
         ))}
       </div>
-      <div className="flex items-center justify-between mb-6 text-sm">
-        <span className="text-gray-500">Enter the 6-digit code</span>
+      <div className="flex items-center justify-between gap-3">
+        <span className="t-body t-muted">Enter the 6-digit code</span>
         {typeof navigator !== 'undefined' && navigator.clipboard && (
           <button
             type="button"
-            className="text-indigo-700 hover:text-indigo-900 disabled:opacity-50"
+            className="ui-link text-indigo-700 hover:text-indigo-900 disabled:opacity-50"
             onClick={async () => {
               try {
                 setIsPasting(true);
@@ -239,19 +243,17 @@ const OTPForm: React.FC<OTPFormProps> = ({
           </button>
         )}
       </div>
-      {error && (
-        <div className="mb-4 text-sm text-red-500 font-medium">{error}</div>
-      )}
+      {error && <div className="text-sm text-red-500 font-medium">{error}</div>}
       <Form.Submit asChild>
         <Button
-          className="flex w-full bg-indigo-900 text-white py-2 rounded-lg hover:bg-blue-600 transition-colors justify-center"
+          className="w-full bg-indigo-900 hover:bg-blue-600"
           type="submit"
-          disabled={loading || otp.some(digit => !digit)}
+          disabled={loading || otp.some((digit) => !digit)}
           loading={loading}
         >
           {loading ? (
             <Image
-              className="w-[2rem] h-[2rem] text-white"
+              className="w-8 h-8 text-white"
               src={loader}
               alt="loader"
               width={32}

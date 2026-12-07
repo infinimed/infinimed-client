@@ -3,7 +3,6 @@ import Timeline from '@/components/Timeline';
 import { ITestOrder, ITestOrderStatus } from '@/interfaces/ITest';
 import { cancelTestOrder, getTestOrder } from '@/services/testOrders';
 import { IGetOrderStatusInfo } from '@/app/issue/past-issue/order/[orderId]/(components)/OrderDetails';
-import { Box, Flex } from '@radix-ui/themes';
 import { AlertCircle, Check, Clock } from 'lucide-react';
 import { useParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
@@ -73,75 +72,82 @@ const TestOrderDetails: React.FC = () => {
   const total = items.reduce((sum, item) => sum + item.price, 0);
 
   return (
-    <div className="p-[2vw] relative w-full flex flex-col items-center font-poppins pb-[12vh]">
-      {loading && <p>Fetching Order</p>}
-      {error && <p className="text-red-600">{error}</p>}
+    <div className="ui-page pb-24 lg:pb-0 relative">
+      {loading && <p className="ui-state">Fetching Order</p>}
+      {error && <p className="ui-state text-red-600">{error}</p>}
       {!loading && order?._id && (
-        <Flex className="flex-col lg:flex-row">
-          <Flex
-            direction={'column'}
-            className="p-3 rounded-md mb-2 shadow-md border-[#283891] border-solid border-2 h-fit w-[94vw] lg:w-[30vw]"
-          >
-            <p className="font-bold">Tests</p>
-            {items.map((item) => (
-              <Flex
-                key={item._id}
-                justify={'between'}
-                className="border-b-[1px] border-gray-400 py-2 gap-3"
+        <div className="w-full flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+          <section className="flex flex-col gap-3 min-w-0 lg:flex-[3]">
+            <h2 className="t-title">Tests</h2>
+            <div className="rounded-[14px] border-[1.5px] border-[#283891] px-4 py-1">
+              {items.map((item) => (
+                <div
+                  key={item._id}
+                  className="flex justify-between gap-3 py-3 border-b border-gray-400"
+                >
+                  <p className="t-body min-w-0">{item.name}</p>
+                  <p className="t-body t-num shrink-0">{item.price}Tk</p>
+                </div>
+              ))}
+              <div className="flex justify-between gap-3 py-3">
+                <p className="t-sub">Tests total</p>
+                <p className="t-sub t-num">{total}Tk</p>
+              </div>
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="t-body">
+                <span className="t-cap t-muted">Ordered </span>
+                <span className="t-num">
+                  {new Date(order.createdAt).toLocaleString('en-GB')}
+                </span>
+              </p>
+              <p className="t-body">
+                <span className="t-cap t-muted">Collect from </span>
+                {order.address?.detail}
+              </p>
+            </div>
+          </section>
+          <aside className="flex flex-col gap-6 min-w-0 lg:flex-[2] lg:max-w-[360px]">
+            <Timeline
+              currentStatus={order.status as never}
+              getStatusInfo={getStatusInfo as unknown as IGetOrderStatusInfo}
+              mainStatuses={mainStatuses}
+              finalStatuses={finalStatuses}
+            ></Timeline>
+            {order?.status === 'Order Placed' && !cancellationPrompt && (
+              <button
+                type="button"
+                onClick={() => setCancellationPrompt(true)}
+                className="ui-btn bg-red-900"
               >
-                <p>{item.name}</p>
-                <p className="flex-shrink-0">{item.price}Tk</p>
-              </Flex>
-            ))}
-            <Flex justify={'between'} className="pt-2 font-bold">
-              <p>Tests total</p>
-              <p>{total}Tk</p>
-            </Flex>
-            <p className="mt-3">
-              <span className="text-gray-500 font-bold">Ordered </span>
-              {new Date(order.createdAt).toLocaleString('en-GB')}
-            </p>
-            <p>
-              <span className="text-gray-500 font-bold">Collect from </span>
-              {order.address?.detail}
-            </p>
-          </Flex>
-          <Timeline
-            currentStatus={order.status as never}
-            getStatusInfo={getStatusInfo as unknown as IGetOrderStatusInfo}
-            mainStatuses={mainStatuses}
-            finalStatuses={finalStatuses}
-          ></Timeline>
-        </Flex>
-      )}
-      {order?.status === 'Order Placed' && !cancellationPrompt && (
-        <Box
-          onClick={() => setCancellationPrompt(true)}
-          className="w-[96vw] lg:w-[40vw] m-2 bg-red-900 text-white font-bold text-xl p-3 text-center rounded-md cursor-pointer"
-        >
-          Cancel Order
-        </Box>
-      )}
-      {cancellationPrompt && (
-        <Flex direction={'column'} className="w-[96vw] lg:w-[40vw] items-center">
-          <p className="font-bold text-xl">
-            Are you sure you want to cancel this order?
-          </p>
-          <Flex width={'100%'}>
-            <Box
-              onClick={cancelling ? undefined : handleCancel}
-              className="w-1/2 m-2 bg-indigo-900 text-white font-bold text-xl p-3 text-center rounded-md cursor-pointer"
-            >
-              {cancelling ? 'Cancelling…' : 'Yes'}
-            </Box>
-            <Box
-              onClick={() => setCancellationPrompt(false)}
-              className="w-1/2 m-2 bg-red-900 text-white font-bold text-xl p-3 text-center rounded-md cursor-pointer"
-            >
-              No
-            </Box>
-          </Flex>
-        </Flex>
+                Cancel Order
+              </button>
+            )}
+            {cancellationPrompt && (
+              <div className="flex flex-col gap-3">
+                <p className="t-sub">
+                  Are you sure you want to cancel this order?
+                </p>
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={cancelling ? undefined : handleCancel}
+                    className="ui-btn flex-1 bg-indigo-900"
+                  >
+                    {cancelling ? 'Cancelling…' : 'Yes'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCancellationPrompt(false)}
+                    className="ui-btn flex-1 bg-red-900"
+                  >
+                    No
+                  </button>
+                </div>
+              </div>
+            )}
+          </aside>
+        </div>
       )}
     </div>
   );

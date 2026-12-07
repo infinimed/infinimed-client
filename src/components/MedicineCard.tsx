@@ -33,12 +33,12 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ medicine }) => {
   const cart = useAppSelector((state) => state.addToCart.items);
 
   return (
-    <div className="w-[45vw] lg:w-[15vw] h-full flex flex-col bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-700">
+    <div className="ui-flat overflow-hidden h-full min-w-0 flex flex-col dark:bg-gray-800 dark:border-gray-700">
       <Link href={`/medicine/${medicine?._id}`}>
         <Image
           width={300}
           height={300}
-          className="w-full aspect-square object-contain rounded-t-lg p-2 bg-gray-400"
+          className="w-full aspect-square object-contain p-2 bg-gray-400"
           src={
             medicine.image ||
             'https://res.cloudinary.com/dsuiwxwkg/image/upload/v1727873184/medicine_883407_jolgrg.png'
@@ -46,51 +46,56 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ medicine }) => {
           alt="medicine image"
         />
       </Link>
-      <div className="p-5 w-full flex-1 flex flex-col bg-white rounded-b-lg">
+      <div className="p-3 w-full min-w-0 flex-1 flex flex-col gap-2 bg-white">
         <Link
           href={`/medicine/${medicine?._id}`}
-          className="flex-1 flex flex-col"
+          className="flex-1 min-w-0 flex flex-col gap-2"
         >
-          <h5 className="mb-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-            {/* {medicine?.generic?.name} */}
-            {medicine?.name} <br />
-          </h5>
+          <div className="min-w-0 flex flex-col gap-0.5">
+            <h5 className="t-sub truncate text-gray-900 dark:text-white">
+              {/* {medicine?.generic?.name} */}
+              {medicine?.name}
+            </h5>
 
-          <p className="mb-3 flex justify-between w-full font-normal text-gray-700 dark:text-gray-400">
-            {' '}
-            {medicine?.brand}
-          </p>
-          <p className="mt-auto font-poppins font-bold text-xl mb-4">
-            {medicine?.price}Tk
-          </p>
+            <p className="t-cap font-normal t-muted truncate">
+              {' '}
+              {medicine?.brand}
+            </p>
+          </div>
+          <p className="mt-auto t-sub t-num">{medicine?.price} Tk</p>
         </Link>
 
         {cart[medicine._id]?.quantity ? (
-          <div className="w-full inline-flex items-center justify-between">
-            <div
+          <div className="w-full h-11 flex items-center border border-gray-300 rounded-xl overflow-hidden">
+            <button
+              type="button"
+              aria-label="Decrease"
               onClick={() => handleAddToCart(-1)}
-              className="w-10 px-3 py-2 text-lg font-poppins text-center text-white bg-primary rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+              className="w-11 h-11 shrink-0 flex items-center justify-center text-lg leading-none text-white bg-primary hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
             >
               -
-            </div>
-            <div className="text-lg font-poppins">
+            </button>
+            <div className="flex-1 min-w-0 text-center text-sm font-medium t-num">
               {cart[medicine?._id as string]?.quantity}
             </div>
 
-            <div
+            <button
+              type="button"
+              aria-label="Increase"
               onClick={() => handleAddToCart(1)}
-              className="w-10 px-3 py-2 text-lg font-poppins text-center text-white bg-primary rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+              className="w-11 h-11 shrink-0 flex items-center justify-center text-lg leading-none text-white bg-primary hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
             >
               +
-            </div>
+            </button>
           </div>
         ) : (
-          <div
+          <button
+            type="button"
             onClick={() => handleAddToCart(1)}
-            className="w-full inline-flex items-center justify-center px-3 py-2 text-lg font-poppins text-center text-white bg-primary rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+            className="ui-btn ui-btn-sm w-full text-white bg-primary hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
           >
             Add
-          </div>
+          </button>
         )}
       </div>
     </div>

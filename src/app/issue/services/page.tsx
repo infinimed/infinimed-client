@@ -67,16 +67,14 @@ const RadioButtonList: React.FC = () => {
         title="Services"
         leftIcon={<IoIosArrowBack fontSize={'24px'} />}
       />
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="w-full p-4">
-          <RadioButton
-            options={options}
-            selectedValue={selectedOption}
-            onValueChange={handleValueChange}
-            buttonWidth="flex-1 h-10 p-3 w-full"
-            orientation="vertical"
-          />
-        </div>
+      <div className="ui-page pt-4 lg:pt-0 pb-24 lg:pb-0">
+        <RadioButton
+          options={options}
+          selectedValue={selectedOption}
+          onValueChange={handleValueChange}
+          buttonWidth="w-full"
+          orientation="vertical"
+        />
       </div>
     </>
   );

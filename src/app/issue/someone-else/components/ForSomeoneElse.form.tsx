@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { DatePicker } from '@/components/Calendar';
 import SelectComponent from '@/components/ui/select';
 import { validateSomeoneElse } from '@/lib/utils/validateSomeoneElseForm';
+import { X } from 'lucide-react';
 
 const options = [
   {
@@ -56,18 +57,30 @@ export default function LoginPage() {
 
   return (
     <Suspense>
-      <div className=" flex items-center justify-center bg-gray-100 pb-[40vh] pt-[20vh]">
-        <div className="bg-white p-8 rounded-lg shadow-md w-96 ">
-          <h1 className="text-2xl font-bold mb-6 text-center">
-            Enter Patient Details
-          </h1>
-          <Input
-            onChange={handleChange}
-            className="h-14 text-xl mb-3"
-            type="name"
-            placeholder="Name"
-          />
-          {/* <div>
+      <div className="ui-modal-backdrop lg:max-w-none">
+        <div
+          className="ui-modal lg:max-w-[440px]"
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => router.back()}
+            className="hidden lg:flex absolute top-4 right-4 w-11 h-11 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+          >
+            <X />
+          </button>
+          <div className="flex flex-col gap-6 px-6 pt-8 pb-24 lg:p-0">
+            <h1 className="t-display lg:pr-10">Enter Patient Details</h1>
+            <div className="flex flex-col gap-4">
+              <Input
+                onChange={handleChange}
+                className="h-[52px] px-4 rounded-xl text-base shadow-none"
+                type="name"
+                placeholder="Name"
+              />
+              {/* <div>
             <label htmlFor="gender" className="sr-only">
               Gender
             </label>
@@ -90,21 +103,25 @@ export default function LoginPage() {
               </option>
             </select>
           </div> */}
-          <SelectComponent
-            handleChange={handleSelectChange}
-            options={options}
-            placeholder="Select Gender"
-          />
-          <div>
-            <label htmlFor="dob" className="sr-only">
-              Date of Birth
-            </label>
-            <DatePicker selectedDate={dob} onDateChange={setDob} />
-          </div>
-          <div className="text-lg text-red-700 font-bold">{error}</div>
-          <div className="flex flex-col items-end">
+              <div className="[&>button]:h-[52px] [&>button]:mb-0 [&>button]:px-4 [&>button]:rounded-xl [&>button]:text-base">
+                <SelectComponent
+                  handleChange={handleSelectChange}
+                  options={options}
+                  placeholder="Select Gender"
+                />
+              </div>
+              <div>
+                <label htmlFor="dob" className="sr-only">
+                  Date of Birth
+                </label>
+                <DatePicker selectedDate={dob} onDateChange={setDob} />
+              </div>
+              {error && (
+                <div className="t-body font-medium text-red-700">{error}</div>
+              )}
+            </div>
             <Button
-              className="h-14 text-xl mt-2"
+              className="h-[52px] w-full rounded-xl text-base font-semibold"
               type="submit"
               onClick={handleSubmit}
             >

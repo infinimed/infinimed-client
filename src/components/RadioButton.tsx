@@ -15,7 +15,7 @@ const RadioButton: React.FC<RadioButtonProps> = ({
   buttonWidth = 'w-full',
   orientation = 'horizontal',
 }) => {
-  const containerClass = `flex ${orientation === 'horizontal' ? 'flex-row space-x-4 w-full' : 'flex-col space-y-4 w-full'}`;
+  const containerClass = `flex gap-3 w-full ${orientation === 'horizontal' ? 'flex-row' : 'flex-col'}`;
 
   return (
     <RadioGroup.Root
@@ -27,7 +27,7 @@ const RadioButton: React.FC<RadioButtonProps> = ({
       {options.map((option) => (
         <RadioGroup.Item
           key={option.value}
-          className={`h-10 border-2 rounded-md text-center flex items-center justify-center cursor-pointer ${buttonWidth} ${
+          className={`h-[52px] px-4 border-2 rounded-xl text-center flex items-center justify-center cursor-pointer ${buttonWidth} ${
             selectedValue === option.value
               ? 'bg-blue-500 text-white'
               : 'bg-white text-gray-700'
@@ -35,7 +35,7 @@ const RadioButton: React.FC<RadioButtonProps> = ({
           value={option.value}
           id={option.value}
         >
-          <label htmlFor={option.value} className="cursor-pointer text-2xl">
+          <label htmlFor={option.value} className="cursor-pointer t-sub">
             {option.label}
           </label>
         </RadioGroup.Item>

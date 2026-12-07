@@ -47,18 +47,18 @@ const LocationPicker = () => {
   };
 
   return (
-    <div>
-      <form onSubmit={searchLocation} className="mb-4">
+    <div className="flex flex-col gap-4">
+      <form onSubmit={searchLocation} className="flex flex-col gap-3">
         <input
           type="text"
           value={location}
           onChange={handleInputChange}
           placeholder="Search for a location"
-          className="border border-gray-300 rounded p-2 w-full"
+          className="ui-input"
         />
         <button
           type="submit"
-          className="mt-2 p-2 bg-blue-500 text-white rounded"
+          className="ui-btn bg-blue-500"
         >
           Search
         </button>
@@ -67,7 +67,7 @@ const LocationPicker = () => {
       <MapContainer
         center={position}
         zoom={13}
-        style={{ height: '400px', width: '100%' }}
+        className="w-full h-[280px] lg:h-[480px] rounded-[14px] overflow-hidden"
       >
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

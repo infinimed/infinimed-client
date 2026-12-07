@@ -18,8 +18,8 @@ const Counter: React.FC<CounterProps> = ({
   valuePrefix,
 }) => {
   return (
-    <form className="max-w-xs ">
-      <div className="relative flex items-center max-w-[8rem]">
+    <form className="shrink-0">
+      <div className="relative flex items-center h-11">
         <button
           type="button"
           id="decrement-button"
@@ -27,8 +27,8 @@ const Counter: React.FC<CounterProps> = ({
           data-input-counter-decrement="quantity-input"
           className={
             hideIncrement
-              ? 'bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 border border-gray-300 rounded-lg p-3 h-11 focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none'
-              : 'bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 border border-gray-300 rounded-s-lg p-3 h-11 focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none'
+              ? 'bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 border border-gray-300 rounded-xl w-11 h-11 flex items-center justify-center focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none'
+              : 'bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 border border-gray-300 rounded-s-xl w-11 h-11 flex items-center justify-center focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none'
           }
         >
           <svg
@@ -52,7 +52,7 @@ const Counter: React.FC<CounterProps> = ({
           id="quantity-input"
           data-input-counter
           aria-describedby="helper-text-explanation"
-          className="bg-gray-50 border-x-0 border-gray-300 h-11 text-center text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          className="bg-gray-50 border-y border-x-0 border-gray-300 h-11 min-w-[60px] w-[76px] px-2 text-center text-gray-900 text-sm font-medium t-num focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
           placeholder="0"
           required
           value={valuePrefix ? `${quantity} ${valuePrefix}` : quantity}
@@ -63,7 +63,7 @@ const Counter: React.FC<CounterProps> = ({
             id="increment-button"
             onClick={increment}
             data-input-counter-increment="quantity-input"
-            className="bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 border border-gray-300 rounded-e-lg p-3 h-11 focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none"
+            className="bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 border border-gray-300 rounded-e-xl w-11 h-11 flex items-center justify-center focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none"
           >
             <svg
               className="w-3 h-3 text-gray-900 dark:text-white"

@@ -1,5 +1,4 @@
 import ServiceSlider from './ServiceSlider';
-import { Box } from '@radix-ui/themes';
 import Link from 'next/link';
 import { config } from '@/config';
 import { categoryHref } from '@/lib/utils/categoryHref';
@@ -47,10 +46,7 @@ const ServiceSliders = async () => {
       acc[category._id].services.push(service);
       return acc;
     },
-    {} as Record<
-      string,
-      { id: string; title: string; services: Service[] }
-    >,
+    {} as Record<string, { id: string; title: string; services: Service[] }>,
   );
 
   const categories = Object.values(groupedByCategory).sort((a, b) =>
@@ -69,29 +65,26 @@ const ServiceSliders = async () => {
   ];
 
   return (
-    <Box className="mt-5 mb-10 w-full">
+    <div className="w-full flex flex-col gap-4 lg:gap-8 empty:hidden">
       {categories.map((category, index) => (
         <div
           key={category.id}
-          className={`${pastelBackgrounds[index % pastelBackgrounds.length]} rounded-lg p-4 mb-4`}
+          className={`${pastelBackgrounds[index % pastelBackgrounds.length]} rounded-2xl p-4 lg:p-5 flex flex-col gap-3 lg:gap-4 min-w-0`}
         >
-          <div className="flex justify-between">
-            <p className="font-poppins no-scrollbar font-bold text-xl">
-              {category.title}
-            </p>
+          <div className="flex justify-between items-baseline gap-3">
+            <h2 className="t-title min-w-0">{category.title}</h2>
             <Link
               href={categoryHref({ _id: category.id, name: category.title })}
+              className="ui-link text-red-700 shrink-0"
             >
-              <p className="font-poppins font-semibold text-red-700 text-xl cursor-pointer">
-                See More
-              </p>
+              See More
             </Link>
           </div>
 
           <ServiceSlider services={category.services}></ServiceSlider>
         </div>
       ))}
-    </Box>
+    </div>
   );
 };
 export default ServiceSliders;
