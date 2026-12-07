@@ -7,23 +7,14 @@ import Counter from './Counter';
 import { useAppDispatch, useAppSelector } from '@/lib/hooks';
 import { IMedicine } from '@/interfaces/IMedicine';
 import { IAppointment } from '@/interfaces/IAppointment';
-import { addToCart } from '@/lib/features/cart/addToCart';
+import {
+  addToCart,
+  AppointmentCartItem,
+  CartItem,
+  MedicineCartItem,
+} from '@/lib/features/cart/addToCart';
+import { TEST_FALLBACK_IMAGE } from '@/interfaces/ITest';
 
-type MedicineCartItem = IMedicine & {
-  id: string;
-  quantity: number;
-  type: 'medicine';
-  cartKey?: string;
-};
-
-type AppointmentCartItem = IAppointment & {
-  id: string;
-  quantity: number;
-  type: 'appointment';
-  cartKey?: string;
-};
-
-type CartItem = MedicineCartItem | AppointmentCartItem;
 
 type OrderItemListProps = {
   children?: string;
@@ -95,6 +86,43 @@ const OrderItemList: React.FC<OrderItemListProps> = () => {
                     )
                   }
                 />
+              </Flex>
+            );
+          }
+          if (item.type === 'test') {
+            return (
+              <Flex
+                align={'center'}
+                width={'full'}
+                justify={'between'}
+                className="border-2 p-2 rounded-md mb-2 shadow-md"
+                key={item.cartKey ?? item.id}
+              >
+                <Flex>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image || TEST_FALLBACK_IMAGE}
+                    width={50}
+                    height={50}
+                    alt={item.name}
+                    className="w-[50px] h-[50px] rounded-md flex-shrink-0"
+                    style={{ objectFit: 'cover' }}
+                  />
+                  <div className="ml-2">
+                    <p className="font-poppins font-semibold">Tests at Home</p>
+                    <p className="font-poppins">{item.name}</p>
+                    <p className="font-poppins text-sm text-gray-500">
+                      Price: {Number(item.price).toFixed(2)}Tk
+                    </p>
+                  </div>
+                </Flex>
+                <button
+                  type="button"
+                  onClick={() => dispatch(addToCart({ ...item, quantity: -1 }))}
+                  className="font-poppins text-primary border-2 border-primary rounded-lg px-3 py-2 flex-shrink-0"
+                >
+                  Remove
+                </button>
               </Flex>
             );
           }

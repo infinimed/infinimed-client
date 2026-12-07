@@ -4,9 +4,9 @@ import { IMedicine } from '@/interfaces/IMedicine';
 
 type IUnprocessedOrderItems = {
   items: {
-    [key: string]: (IMedicine | IAppointment) & {
+    [key: string]: (IMedicine | IAppointment | { id: string; price: number }) & {
       quantity: number;
-      type: 'appointment' | 'medicine';
+      type: 'appointment' | 'medicine' | 'test';
     };
   };
 };
@@ -17,6 +17,7 @@ export const changeOrderFormat = (
 ) => {
   const result = {
     medicine: [] as { medicine_id: string; quantity: number }[],
+    test: [] as { test_id: string }[],
     appointment: [] as {
       time_frame: { start_time: string; end_time: string };
       issue_id: string;
@@ -34,6 +35,9 @@ export const changeOrderFormat = (
         medicine_id: orderItem.id,
         quantity: orderItem.quantity,
       });
+    }
+    if (orderItem.type === 'test') {
+      result.test.push({ test_id: orderItem.id });
     }
     // 2022-12-16T02:33:24Z
     // date.toISOString().split('T')[0]

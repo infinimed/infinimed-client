@@ -57,6 +57,8 @@ const SearchBarSpecific: React.FC<SearchBarSpecificProps> = ({
   async function handleSelect(result: ISearchResult) {
     if (result.category === 'service') {
       router.push(`/issue/service/${result.id}`);
+    } else if (result.category === 'test') {
+      router.push(`/test/${result.id}`);
     } else {
       router.push(`/medicine/${result.id}`);
     }

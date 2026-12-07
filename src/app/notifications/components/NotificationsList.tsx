@@ -46,7 +46,11 @@ const PastAppointmentsList: React.FC<PastOrdersListProps> = () => {
             return (
               <Link
                 key={item?.id}
-                href={`/past-orders/appointment/${item?.payload.id}?notification_body=${notificationJSON}`}
+                href={
+                  item?.type === 'test order update'
+                    ? `/past-orders/test-order/${item?.payload.id}`
+                    : `/past-orders/appointment/${item?.payload.id}?notification_body=${notificationJSON}`
+                }
                 className="w-fit"
               >
                 <Flex
