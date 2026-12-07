@@ -2,6 +2,7 @@ import ServiceSlider from './ServiceSlider';
 import { Box } from '@radix-ui/themes';
 import Link from 'next/link';
 import { config } from '@/config';
+import { categoryHref } from '@/lib/utils/categoryHref';
 
 type ServiceCategory = {
   _id: string;
@@ -79,7 +80,7 @@ const ServiceSliders = async () => {
               {category.title}
             </p>
             <Link
-              href={`/issue/services/${category.title.split(' ').join('-')}?_id=${category.id}`}
+              href={categoryHref({ _id: category.id, name: category.title })}
             >
               <p className="font-poppins font-semibold text-red-700 text-xl cursor-pointer">
                 See More

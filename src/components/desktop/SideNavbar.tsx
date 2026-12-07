@@ -1,5 +1,6 @@
 'use client';
 import { config } from '@/config';
+import { categoryHref } from '@/lib/utils/categoryHref';
 import { IService } from '@/interfaces/IService';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -28,11 +29,7 @@ const SideNavbar: React.FC<SideNavbarProps> = () => {
       {services.map((service: IService) => (
         <Link
           key={service._id}
-          href={
-            service.name.includes('Pharmacy')
-              ? '/pharmacy'
-              : `/issue/services/${service.name.split(' ').join('-')}?_id=${service._id}`
-          }
+          href={categoryHref(service)}
         >
           <div
             key={service._id}

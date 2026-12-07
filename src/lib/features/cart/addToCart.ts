@@ -2,21 +2,33 @@ import { IAppointment } from '@/interfaces/IAppointment';
 import { IMedicine } from '@/interfaces/IMedicine';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-type MedicineCartItem = IMedicine & {
+export type MedicineCartItem = IMedicine & {
   id: string;
   quantity: number;
   type: 'medicine';
   cartKey?: string;
 };
 
-type AppointmentCartItem = IAppointment & {
+export type AppointmentCartItem = IAppointment & {
   id: string;
   quantity: number;
   type: 'appointment';
   cartKey?: string;
 };
 
-type CartItem = MedicineCartItem | AppointmentCartItem;
+// A lab test is either in the cart or not, so its quantity is always 1.
+export type TestCartItem = {
+  id: string;
+  name: string;
+  price: number;
+  image?: string;
+  category_name?: string;
+  quantity: number;
+  type: 'test';
+  cartKey?: string;
+};
+
+export type CartItem = MedicineCartItem | AppointmentCartItem | TestCartItem;
 
 type ICart = {
   items: Record<string, CartItem>;
@@ -36,6 +48,15 @@ const addToCartSlice = createSlice({
     ) {
       const payload = action.payload as CartItem;
       const delta = Number(payload.quantity) || 0;
+
+      if (payload.type === 'test') {
+        if (delta > 0) {
+          state.items[payload.id] = { ...payload, quantity: 1, cartKey: payload.id };
+        } else {
+          delete state.items[payload.id];
+        }
+        return;
+      }
 
       const makeAppointmentKey = (p: AppointmentCartItem) => {
         const datePart = p.time_frame?.date ?? '';

@@ -1,7 +1,7 @@
 export type INotificationBody = {
   id: string;
   message: string;
-  type: 'appointment update';
+  type: 'appointment update' | 'test order update';
   payload: {
     id: string;
   };

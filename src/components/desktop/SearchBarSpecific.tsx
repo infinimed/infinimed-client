@@ -44,6 +44,8 @@ const SearchBarSpecific: React.FC<
   async function handleSelect(result: ISearchResult) {
     if (result.category === 'service') {
       router.push(`/issue/service/${result.id}`);
+    } else if (result.category === 'test') {
+      router.push(`/test/${result.id}`);
     } else {
       router.push(`/medicine/${result.id}`);
     }
@@ -54,7 +56,7 @@ const SearchBarSpecific: React.FC<
     setError(null);
     try {
       const response = await axios.get(
-        `${config.backendURL}/api/search?searchTerm=${searchQuery}`,
+        `${config.backendURL}/api/search?searchTerm=${encodeURIComponent(searchQuery)}`,
       );
       // console.log(response);
       setResults(response.data);

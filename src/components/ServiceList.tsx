@@ -5,6 +5,7 @@ import { Flex, Box, Text } from '@radix-ui/themes';
 import { Label } from '@radix-ui/react-label';
 import Link from 'next/link';
 import { config } from '@/config';
+import { categoryHref } from '@/lib/utils/categoryHref';
 import Skeleton from './Skeleton';
 import { useNavigationLoader } from './NavigationLoaderProvider';
 
@@ -67,11 +68,7 @@ const ServiceList: React.FC<IServiceListProps> = () => {
         {services?.map((service: IService) => (
           <Link
             key={service._id}
-            href={
-              service.name.includes('Pharmacy')
-                ? '/pharmacy'
-                : `/issue/services/${service.name.split(' ').join('-')}?_id=${service._id}`
-            }
+            href={categoryHref(service)}
             onClick={() => startNavigation()}
           >
             <Box className="w-fit sm:w-[33vw] lg:w-[11vw] " key={service._id}>
