@@ -46,14 +46,14 @@ const ServiceList: React.FC<IServiceListProps> = () => {
       <Label className="t-title empty:hidden">
         {services.length > 0 && 'Services'}
       </Label>
-      <div className="w-full grid grid-cols-3 gap-x-3 gap-y-4 lg:flex lg:flex-wrap lg:justify-between lg:gap-6">
+      <div className="w-full grid grid-cols-3 gap-x-3 gap-y-4 lg:gap-4 2xl:grid-cols-6">
         {loading &&
           new Array(6)
             .fill(0)
             .map((item) => (
               <Skeleton
                 key={item}
-                className="w-full aspect-square rounded-2xl lg:w-[120px] lg:h-[120px]"
+                className="w-full aspect-square rounded-2xl lg:aspect-auto lg:h-20"
               />
             ))}
         {error && (
@@ -66,16 +66,16 @@ const ServiceList: React.FC<IServiceListProps> = () => {
             key={service._id}
             href={categoryHref(service)}
             onClick={() => startNavigation()}
-            className="flex flex-col items-center gap-2 min-w-0 lg:w-[120px]"
+            className="flex flex-col items-center gap-2 min-w-0 lg:flex-row lg:gap-3 lg:p-3 lg:ui-card lg:hover:bg-indigo-50"
           >
             <Image
               width={150}
               height={150}
-              className="ui-card rounded-2xl w-full h-auto aspect-square object-cover lg:w-[120px] lg:h-[120px]"
+              className="ui-card rounded-2xl w-full h-auto aspect-square object-cover lg:w-14 lg:h-14 lg:shrink-0 lg:rounded-xl lg:shadow-none"
               alt="service"
               src={service.icon}
             />
-            <p className="w-full text-black text-[13px] leading-[18px] font-medium text-center">
+            <p className="w-full text-black text-[13px] leading-[18px] font-medium text-center lg:min-w-0 lg:text-left lg:text-[15px] lg:leading-5">
               {service.name}
             </p>
           </Link>
