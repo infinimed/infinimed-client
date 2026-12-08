@@ -31,11 +31,16 @@ const ServiceList: React.FC<IServiceListProps> = () => {
         const response = await fetch(
           `${config.backendURL}/api/service/category/`,
         );
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
         const data = await response.json();
-        setServices(data.serviceCategories);
-        setLoading(false);
+        setServices(data.serviceCategories ?? []);
       } catch (error) {
-        setError(error as string);
+        console.log(error);
+        setError('Server Error please try again');
+      } finally {
+        setLoading(false);
       }
     }
     fetchServices();
@@ -48,14 +53,12 @@ const ServiceList: React.FC<IServiceListProps> = () => {
       </Label>
       <div className="w-full grid grid-cols-3 gap-x-3 gap-y-4 lg:gap-4 2xl:grid-cols-6">
         {loading &&
-          new Array(6)
-            .fill(0)
-            .map((item) => (
-              <Skeleton
-                key={item}
-                className="w-full aspect-square rounded-2xl lg:aspect-auto lg:h-20"
-              />
-            ))}
+          Array.from({ length: 6 }, (_, i) => i).map((i) => (
+            <Skeleton
+              key={`skeleton-${i}`}
+              className="w-full aspect-square rounded-2xl lg:aspect-auto lg:h-20"
+            />
+          ))}
         {error && (
           <>
             <p className="ui-state col-span-3">Server Error please try again</p>

@@ -1,13 +1,12 @@
 'use client';
 import { Box } from '@radix-ui/themes';
 import { TextField } from '@radix-ui/themes';
-import React, { ReactNode, useEffect, useState } from 'react';
+import React, { ReactNode, useState } from 'react';
 import magnifyingGlass from '@/icons/magnifyingGlass.svg';
 import Image from 'next/image';
 import { ISearchResult } from '@/interfaces/ISearchResult';
-import axios from 'axios';
-import { config } from '@/config';
 import { useRouter } from 'next/navigation';
+import { useSearch } from '@/hooks/use-search';
 
 type SearchBarSpecificProps = {
   children?: ReactNode;
@@ -17,27 +16,11 @@ type SearchBarSpecificProps = {
 const SearchBarSpecific: React.FC<
   SearchBarSpecificProps
 > = ({}: SearchBarSpecificProps) => {
-  const [results, setResults] = useState<ISearchResult[]>([]);
   const [query, setQuery] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { results, loading, error } = useSearch(query);
   const router = useRouter();
 
-  useEffect(() => {
-    if (query.trim() === '') {
-      setResults([]);
-      return;
-    }
-
-    const timeoutId = setTimeout(() => {
-      search(query);
-    }, 500);
-
-    return () => clearTimeout(timeoutId);
-  }, [query]);
-
   async function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    console.log(e.target.value);
     setQuery(e.target.value);
   }
 
@@ -50,24 +33,6 @@ const SearchBarSpecific: React.FC<
       router.push(`/medicine/${result.id}`);
     }
   }
-
-  const search = async (searchQuery: string) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await axios.get(
-        `${config.backendURL}/api/search?searchTerm=${encodeURIComponent(searchQuery)}`,
-      );
-      // console.log(response);
-      setResults(response.data);
-      setLoading(false);
-    } catch (err) {
-      console.log(err);
-      setError('Failed to fetch places. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <Box className="relative flex-1 min-w-[200px] max-w-[520px]">
