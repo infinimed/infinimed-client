@@ -1,15 +1,14 @@
 'use client';
 import { Box } from '@radix-ui/themes';
 import { TextField } from '@radix-ui/themes';
-import React, { ReactNode, useEffect, useState } from 'react';
+import React, { ReactNode, useState } from 'react';
 // import { Magnifying } from '@radix-ui/react-icons'
 // import magnifyingGlass from '@/icons/magnifyingGlass.svg';
 import Image from 'next/image';
 import { useAppSelector } from '@/lib/hooks';
 import { ISearchResult } from '@/interfaces/ISearchResult';
-import { config } from '@/config';
-import axios from 'axios';
 import { useRouter } from 'next/navigation';
+import { useSearch } from '@/hooks/use-search';
 
 type SearchBarProps = {
   children?: ReactNode;
@@ -22,39 +21,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ visibility }) => {
     (state) => state.searchBarVisibility,
   );
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<ISearchResult[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { results, loading, error } = useSearch(query);
   const router = useRouter();
-
-  useEffect(() => {
-    if (query.trim() === '') {
-      setResults([]);
-      return;
-    }
-    const timeoutId = setTimeout(() => {
-      search(query);
-    }, 500);
-
-    return () => clearTimeout(timeoutId);
-  }, [query]);
-
-  const search = async (query: string) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await axios.get(
-        `${config.backendURL}/api/search?searchTerm=${encodeURIComponent(query)}`,
-      );
-      setResults(response.data);
-      // console.log(response);
-    } catch (err: unknown) {
-      console.log(err);
-      setError('Failed to fetch place details. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   async function handleSelect(result: ISearchResult) {
     if (result.category === 'service') {
